@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Shared references directory (configurable via env var or first argument)
-REFS_DIR="${AGENT_REFS_DIR:-${1:-$HOME/code/references}}"
+REFS_DIR="${AGENT_REFS_DIR:-${1:-$HOME/dev/references}}"
 LOCAL_DIR="references"
 MAX_JOBS=4
 
