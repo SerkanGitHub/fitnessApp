@@ -1,0 +1,15 @@
+{
+	"app_title": "CUTTIME",
+	"app_description": "Il tuo assistente intelligente per le prenotazioni",
+	"chat_input_placeholder": "Scrivi un messaggio...",
+	"chat_send_aria_label": "Invia messaggio",
+	"chat_welcome_greeting": "Ciao! Come posso aiutarla? Può chiedermi informazioni sui nostri servizi o prenotare un appuntamento direttamente.",
+	"chat_tool_list_services": "Caricamento servizi...",
+	"chat_tool_list_staff": "Caricamento personale...",
+	"chat_tool_check_availability": "Verifica disponibilità...",
+	"chat_tool_create_appointment": "Creazione appuntamento...",
+	"chat_error_generic": "Mi dispiace, si è verificato un errore. Per favore, riprovi.",
+	"chat_error_connection": "Errore di connessione. Verifichi la connessione internet e riprovi.",
+	"chat_connection_error_title": "Errore di connessione",
+	"chat_messages_aria_label": "Messaggi della chat"
+}

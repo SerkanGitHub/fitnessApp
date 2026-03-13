@@ -1,4 +1,15 @@
 {
-	"app_title": "Meine App",
-	"app_description": "Eine moderne mobile Anwendung"
+	"app_title": "CUTTIME",
+	"app_description": "Ihr intelligenter Buchungsassistent",
+	"chat_input_placeholder": "Nachricht eingeben...",
+	"chat_send_aria_label": "Nachricht senden",
+	"chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
+	"chat_tool_list_services": "Lade Services...",
+	"chat_tool_list_staff": "Lade Mitarbeiter...",
+	"chat_tool_check_availability": "Prüfe Verfügbarkeit...",
+	"chat_tool_create_appointment": "Erstelle Termin...",
+	"chat_error_generic": "Es tut mir leid, es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+	"chat_error_connection": "Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+	"chat_connection_error_title": "Verbindungsfehler",
+	"chat_messages_aria_label": "Chat-Nachrichten"
 }

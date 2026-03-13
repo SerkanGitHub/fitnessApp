@@ -1,0 +1,33 @@
+<script lang="ts">
+	import { Spinner } from '@repo/ui/components/ui/spinner';
+	import CheckIcon from '@lucide/svelte/icons/check';
+	import { m } from '$lib/paraglide/messages';
+
+	interface Props {
+		toolName: string;
+		status: 'running' | 'complete';
+	}
+
+	let { toolName, status }: Props = $props();
+
+	/**
+	 * Map tool names to user-friendly i18n descriptions.
+	 */
+	const toolDescriptions: Record<string, () => string> = {
+		list_services: () => m.chat_tool_list_services(),
+		list_staff: () => m.chat_tool_list_staff(),
+		check_availability: () => m.chat_tool_check_availability(),
+		create_appointment: () => m.chat_tool_create_appointment()
+	};
+
+	const description = $derived(toolDescriptions[toolName]?.() ?? `${toolName}...`);
+</script>
+
+<div class="text-muted-foreground flex items-center gap-2 px-1 py-0.5 text-xs">
+	{#if status === 'running'}
+		<Spinner class="size-3" />
+	{:else}
+		<CheckIcon class="text-primary size-3" />
+	{/if}
+	<span>{description}</span>
+</div>

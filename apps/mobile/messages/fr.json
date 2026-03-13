@@ -1,0 +1,15 @@
+{
+	"app_title": "CUTTIME",
+	"app_description": "Votre assistant de réservation intelligent",
+	"chat_input_placeholder": "Saisissez un message...",
+	"chat_send_aria_label": "Envoyer le message",
+	"chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement.",
+	"chat_tool_list_services": "Chargement des services...",
+	"chat_tool_list_staff": "Chargement du personnel...",
+	"chat_tool_check_availability": "Vérification de la disponibilité...",
+	"chat_tool_create_appointment": "Création du rendez-vous...",
+	"chat_error_generic": "Je suis désolé, une erreur s'est produite. Veuillez réessayer.",
+	"chat_error_connection": "Erreur de connexion. Veuillez vérifier votre connexion internet et réessayer.",
+	"chat_connection_error_title": "Erreur de connexion",
+	"chat_messages_aria_label": "Messages du chat"
+}

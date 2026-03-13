@@ -6,6 +6,7 @@ export { services } from './services';
 export { staff, staffCapabilities } from './staff';
 export { appointmentStatusEnum, appointments } from './appointments';
 export { studioHours, holidays, staffShifts } from './hours';
+export { chatSessions, chatMessages } from './chat';
 
 // Relations
 export {
@@ -16,5 +17,7 @@ export {
 	appointmentsRelations,
 	studioHoursRelations,
 	holidaysRelations,
-	staffShiftsRelations
+	staffShiftsRelations,
+	chatSessionsRelations,
+	chatMessagesRelations
 } from './relations';

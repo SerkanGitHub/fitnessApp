@@ -2,6 +2,52 @@ import type { Handle } from "@sveltejs/kit";
 import { sequence } from "@sveltejs/kit/hooks";
 import { paraglideMiddleware } from "$lib/paraglide/server";
 
+const ALLOWED_ORIGINS = [
+  "capacitor://localhost",
+  "http://localhost",
+];
+
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  // Allow http://localhost:<any-port> for dev
+  if (/^http:\/\/localhost:\d+$/.test(origin)) return true;
+  return false;
+}
+
+const handleCors: Handle = async ({ event, resolve }) => {
+  const { pathname } = event.url;
+  if (!pathname.startsWith("/api/")) {
+    return resolve(event);
+  }
+
+  const origin = event.request.headers.get("origin");
+  const allowed = isAllowedOrigin(origin);
+
+  // Preflight
+  if (event.request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        ...(allowed && origin ? { "Access-Control-Allow-Origin": origin } : {}),
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "content-type, x-tenant-id",
+        "Access-Control-Max-Age": "86400",
+      },
+    });
+  }
+
+  const response = await resolve(event);
+
+  if (allowed && origin) {
+    response.headers.set("Access-Control-Allow-Origin", origin);
+    response.headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    response.headers.set("Access-Control-Allow-Headers", "content-type, x-tenant-id");
+  }
+
+  return response;
+};
+
 const handleTenant: Handle = async ({ event, resolve }) => {
   const tenantId = event.request.headers.get("x-tenant-id") ?? undefined;
   event.locals.tenantId = tenantId;
@@ -18,4 +64,4 @@ const handleParaglide: Handle = ({ event, resolve }) =>
     });
   });
 
-export const handle: Handle = sequence(handleTenant, handleParaglide);
+export const handle: Handle = sequence(handleCors, handleTenant, handleParaglide);

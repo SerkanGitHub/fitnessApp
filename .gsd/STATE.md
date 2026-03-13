@@ -1,7 +1,7 @@
 # GSD State
 
 **Active Milestone:** M002 — Conversational AI & Customer App
-**Active Slice:** S01 — AI Chat Booking — End-to-End
+**Active Slice:** S02 — Customer Identity, OTP & Preferences
 **Phase:** planning
 **Requirements Status:** 31 active · 0 validated · 5 deferred · 0 out of scope
 
@@ -17,4 +17,4 @@
 - None
 
 ## Next Action
-Plan slice S01 (AI Chat Booking — End-to-End).
+Plan slice S02 (Customer Identity, OTP & Preferences).
