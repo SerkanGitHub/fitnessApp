@@ -63,7 +63,7 @@ This milestone is complete only when all are true:
 - [x] **S02: Service Catalog & Staff Management API** `risk:medium` `depends:[S01]`
   > After this: CRUD API endpoints for services and staff members work end-to-end (create, read, update, delete) with capability assignments, proven via API tests.
 
-- [ ] **S03: Studio Hours, Shifts & Holiday System** `risk:medium` `depends:[S01,S02]`
+- [x] **S03: Studio Hours, Shifts & Holiday System** `risk:medium` `depends:[S01,S02]`
   > After this: API endpoints for studio weekly hours, per-stylist shifts, and holiday closures work. Availability queries respect all time constraints, proven via tests.
 
 - [ ] **S04: Scheduling Engine & Appointment API** `risk:high` `depends:[S01,S02,S03]`

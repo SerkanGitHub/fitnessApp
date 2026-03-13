@@ -55,6 +55,55 @@ export const assignCapabilitySchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// Studio Hours Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for a single studio-hour entry (one day of the week).
+ */
+export const studioHourSchema = z.object({
+	dayOfWeek: z.int().min(0).max(6),
+	openTime: z.string().regex(/^\d{2}:\d{2}$/),
+	closeTime: z.string().regex(/^\d{2}:\d{2}$/),
+	isClosed: z.boolean()
+});
+
+/**
+ * Schema for setting all 7 studio hours at once (one per day of week).
+ * Must contain exactly 7 entries.
+ */
+export const setStudioHoursSchema = z.array(studioHourSchema).length(7);
+
+/**
+ * Schema for adding a single holiday.
+ * `isClosed` defaults to true if not provided.
+ */
+export const addHolidaySchema = z.object({
+	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+	name: z.string().optional(),
+	isClosed: z.boolean().optional()
+});
+
+// ---------------------------------------------------------------------------
+// Staff Shift Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for a single staff shift entry (one time block on a day).
+ */
+export const staffShiftSchema = z.object({
+	dayOfWeek: z.int().min(0).max(6),
+	startTime: z.string().regex(/^\d{2}:\d{2}$/),
+	endTime: z.string().regex(/^\d{2}:\d{2}$/)
+});
+
+/**
+ * Schema for setting all shifts for a staff member at once.
+ * Can be empty (to clear all shifts) or contain multiple entries per day (split shifts).
+ */
+export const setStaffShiftsSchema = z.array(staffShiftSchema).min(0);
+
+// ---------------------------------------------------------------------------
 // Param Schemas
 // ---------------------------------------------------------------------------
 

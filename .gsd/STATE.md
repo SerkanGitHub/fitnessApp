@@ -1,7 +1,7 @@
 # GSD State
 
 **Active Milestone:** M001 — Core Booking Engine
-**Active Slice:** S03 — Studio Hours, Shifts & Holiday System
+**Active Slice:** S04 — Scheduling Engine & Appointment API
 **Phase:** planning
 **Requirements Status:** 31 active · 0 validated · 5 deferred · 0 out of scope
 
@@ -17,4 +17,4 @@
 - None
 
 ## Next Action
-Plan slice S03 (Studio Hours, Shifts & Holiday System).
+Plan slice S04 (Scheduling Engine & Appointment API).

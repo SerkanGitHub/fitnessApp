@@ -6,6 +6,8 @@ import {
 	staff,
 	staffCapabilities,
 	studioHours,
+	holidays,
+	staffShifts,
 	appointments
 } from './schema/index';
 
@@ -19,6 +21,8 @@ interface SeedSummary {
 	staff: number;
 	capabilities: number;
 	studioHours: number;
+	staffShifts: number;
+	holidays: number;
 	appointments: number;
 }
 
@@ -38,7 +42,9 @@ async function seed(): Promise<SeedSummary> {
 			const tenantId = existing[0].id;
 			await db.delete(appointments).where(eq(appointments.tenantId, tenantId));
 			await db.delete(staffCapabilities).where(eq(staffCapabilities.tenantId, tenantId));
+			await db.delete(staffShifts).where(eq(staffShifts.tenantId, tenantId));
 			await db.delete(studioHours).where(eq(studioHours.tenantId, tenantId));
+			await db.delete(holidays).where(eq(holidays.tenantId, tenantId));
 			await db.delete(services).where(eq(services.tenantId, tenantId));
 			await db.delete(staff).where(eq(staff.tenantId, tenantId));
 			await db.delete(tenants).where(eq(tenants.id, tenantId));
@@ -148,6 +154,29 @@ async function seed(): Promise<SeedSummary> {
 			])
 			.returning();
 
+		// --- Staff Shifts ---
+		// Anna: Mon-Fri 09:00-18:00
+		// Max: Mon-Fri 09:00-18:00
+		// Lisa: Mon-Fri 09:00-18:00 + Sat 09:00-14:00
+		const weekdays = [1, 2, 3, 4, 5]; // Mon-Fri
+		const insertedShifts = await db
+			.insert(staffShifts)
+			.values([
+				...weekdays.map((day) => ({ tenantId, staffId: anna.id, dayOfWeek: day, startTime: '09:00', endTime: '18:00' })),
+				...weekdays.map((day) => ({ tenantId, staffId: max.id, dayOfWeek: day, startTime: '09:00', endTime: '18:00' })),
+				...weekdays.map((day) => ({ tenantId, staffId: lisa.id, dayOfWeek: day, startTime: '09:00', endTime: '18:00' })),
+				{ tenantId, staffId: lisa.id, dayOfWeek: 6, startTime: '09:00', endTime: '14:00' }
+			])
+			.returning();
+
+		// --- Holidays ---
+		const insertedHolidays = await db
+			.insert(holidays)
+			.values([
+				{ tenantId, date: '2026-12-25', name: 'Weihnachten', isClosed: true }
+			])
+			.returning();
+
 		// --- Sample Appointments ---
 		// Next Monday at 10:00 and 14:00
 		const now = new Date();
@@ -200,6 +229,8 @@ async function seed(): Promise<SeedSummary> {
 			staff: insertedStaff.length,
 			capabilities: insertedCapabilities.length,
 			studioHours: insertedHours.length,
+			staffShifts: insertedShifts.length,
+			holidays: insertedHolidays.length,
 			appointments: insertedAppointments.length
 		};
 
