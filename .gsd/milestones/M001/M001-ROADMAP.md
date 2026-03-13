@@ -80,10 +80,11 @@ This milestone is complete only when all are true:
 ### S01 → S02
 
 Produces:
-- `drizzle/schema.ts` → `tenants`, `services`, `staff`, `staffCapabilities`, `appointments` table definitions
-- `src/lib/server/db.ts` → tenant-scoped database client / query wrapper
-- `src/lib/server/tenant.ts` → `getTenantId()`, tenant context middleware
-- Seed data: at least one tenant with basic test data
+- `@repo/db/schema` → `tenants`, `services`, `staff`, `staffCapabilities`, `appointments` table definitions (source: `packages/db/src/schema/`)
+- `@repo/db/client` → `getDb()`, `getSql()`, `createDb()` DB singletons (source: `packages/db/src/client.ts`)
+- `@repo/db/tenant` → `tenantDb(db, tenantId)` scoped query/insert helpers (source: `packages/db/src/tenant.ts`)
+- `apps/web/src/hooks.server.ts` → `handleTenant` middleware reading `x-tenant-id` header, sets `event.locals.tenantId`
+- Seed data: "Salon Bella" tenant with 3 services, 3 staff, 7 capabilities, 7 studio_hours, 2 appointments
 
 Consumes:
 - nothing (first slice)
@@ -91,8 +92,9 @@ Consumes:
 ### S01 → S03
 
 Produces:
-- `drizzle/schema.ts` → `studioHours`, `holidays`, `staffShifts` table definitions
-- `src/lib/server/db.ts` → tenant-scoped query wrapper
+- `@repo/db/schema` → `studioHours`, `holidays`, `staffShifts` table definitions
+- `@repo/db/client` → DB singletons
+- `@repo/db/tenant` → tenant-scoped query helpers
 
 Consumes:
 - nothing (first slice)
@@ -104,7 +106,7 @@ Produces:
 - `src/lib/server/staff/` → `createStaff()`, `getStaff()`, `updateStaff()`, `deleteStaff()`, `assignCapability()`, `getStaffForService()`
 
 Consumes from S01:
-- schema tables, tenant-scoped db client
+- `@repo/db/schema` tables, `@repo/db/client` DB singleton, `@repo/db/tenant` scoped helpers
 
 ### S02 → S05
 
@@ -112,7 +114,7 @@ Produces:
 - Same service and staff API functions as S02 → S04
 
 Consumes from S01:
-- schema tables, tenant-scoped db client
+- `@repo/db/schema` tables, `@repo/db/client` DB singleton, `@repo/db/tenant` scoped helpers
 
 ### S03 → S04
 
@@ -121,7 +123,7 @@ Produces:
 - `src/lib/server/shifts/` → `getStaffShifts()`, `setStaffShift()`, `isStaffAvailable(date, time, staffId)`
 
 Consumes from S01:
-- schema tables, tenant-scoped db client
+- `@repo/db/schema` tables, `@repo/db/client` DB singleton, `@repo/db/tenant` scoped helpers
 Consumes from S02:
 - staff records (shifts reference staff IDs)
 
@@ -131,7 +133,7 @@ Produces:
 - Same hours and shifts API functions as S03 → S04
 
 Consumes from S01, S02:
-- schema tables, staff records
+- `@repo/db` schema tables, staff records
 
 ### S04 → S06
 
@@ -141,7 +143,7 @@ Produces:
 - Concurrent booking safety: database-level locking on slot creation
 
 Consumes from S01:
-- schema, tenant-scoped db client
+- `@repo/db` schema, tenant-scoped db client
 Consumes from S02:
 - service durations, staff capabilities
 Consumes from S03:
