@@ -56,6 +56,56 @@ function formatDate(d: Date): string {
 }
 
 // ---------------------------------------------------------------------------
+// Customer context type for authenticated customers
+// ---------------------------------------------------------------------------
+
+export type CustomerContext = {
+	customerId?: string;
+	name: string;
+	phone: string;
+	preferredStaffName?: string | null;
+	preferredServiceName?: string | null;
+	bookingCount: number;
+};
+
+// ---------------------------------------------------------------------------
+// Customer section builder (internal)
+// ---------------------------------------------------------------------------
+
+/**
+ * Build the "Returning Customer" section for the system prompt.
+ * Included only when a customer is authenticated via device token.
+ */
+function buildCustomerSection(ctx: CustomerContext): string {
+	const lines: string[] = [
+		'',
+		'## Returning Customer',
+		`This customer is authenticated. Their name is ${ctx.name}.`
+	];
+
+	if (ctx.bookingCount === 0) {
+		lines.push('This is their first booking — no prior history yet. Welcome them warmly.');
+	} else {
+		lines.push(`They have ${ctx.bookingCount} previous booking${ctx.bookingCount > 1 ? 's' : ''}.`);
+
+		if (ctx.preferredStaffName) {
+			lines.push(`They usually book with ${ctx.preferredStaffName}.`);
+		}
+		if (ctx.preferredServiceName) {
+			lines.push(`Their preferred service is ${ctx.preferredServiceName}.`);
+		}
+		if (ctx.preferredStaffName || ctx.preferredServiceName) {
+			lines.push('If they ask for "the usual" or "wie beim letzten Mal", suggest their preferred staff and service.');
+		}
+	}
+
+	lines.push('Do NOT ask for their name or phone — these are already known.');
+	lines.push('');
+
+	return lines.join('\n');
+}
+
+// ---------------------------------------------------------------------------
 // System prompt builder
 // ---------------------------------------------------------------------------
 
@@ -65,11 +115,13 @@ function formatDate(d: Date): string {
  * @param tenantName - Name of the salon/business
  * @param currentDate - Current date in YYYY-MM-DD format (for date resolution context)
  * @param locale - Optional locale hint (e.g., 'de', 'en'). If omitted, AI auto-detects.
+ * @param customerContext - Optional authenticated customer data for personalization
  */
 export function buildSystemPrompt(
 	tenantName: string,
 	currentDate: string,
-	locale?: string
+	locale?: string,
+	customerContext?: CustomerContext
 ): string {
 	const localeHint = locale
 		? `The customer's preferred language is ${locale === 'de' ? 'German' : locale === 'en' ? 'English' : locale === 'fr' ? 'French' : locale === 'es' ? 'Spanish' : locale === 'it' ? 'Italian' : locale}. Respond in that language.`
@@ -93,15 +145,15 @@ When the customer mentions a relative date, calculate the specific YYYY-MM-DD da
 - If you don't have information, call the appropriate tool or ask the customer.
 - NEVER confirm a booking without actually calling create_appointment and receiving a successful result.
 - If a tool call fails, explain the error honestly to the customer.
-
+${customerContext ? buildCustomerSection(customerContext) : ''}
 ## Conversation Flow
 Guide the customer through booking step by step:
-1. **Service**: What service do they need? If unclear, call list_services and present options.
-2. **Staff preference**: Any preferred stylist? Optional — skip if the customer has no preference.
+1. **Service**: What service do they need? If unclear, call list_services and present options.${customerContext?.preferredServiceName ? ` If they say "the usual" or similar, suggest ${customerContext.preferredServiceName}.` : ''}
+2. **Staff preference**: Any preferred stylist? Optional — skip if the customer has no preference.${customerContext?.preferredStaffName ? ` You may suggest ${customerContext.preferredStaffName} since that's who they usually book with.` : ''}
 3. **When**: What date/time? Resolve relative dates, then call check_availability.
 4. **Confirm**: Present the specific slot (staff name, time, service) and ask for confirmation.
-5. **Customer name**: Before booking, you MUST collect the customer's full name. Ask if not provided.
-6. **Book**: Only after explicit confirmation, call create_appointment.
+5. **Customer name**: ${customerContext ? `Already known: ${customerContext.name}. Do NOT ask for their name again.` : 'Before booking, you MUST collect the customer\'s full name. Ask if not provided.'}
+6. **Book**: Only after explicit confirmation, call create_appointment.${customerContext ? ` Use the customer's known name and phone — do not ask for these.` : ''}
 
 ## Behavior
 - Be conversational but efficient. Don't overwhelm with too many options at once.

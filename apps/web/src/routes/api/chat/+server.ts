@@ -23,18 +23,21 @@ import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { getDb } from '@repo/db/client';
-import { eq } from 'drizzle-orm';
-import { tenants } from '@repo/db/schema';
-import { requireTenantId, validateBody } from '$lib/server/api/utils';
+import { eq, and, sql as drizzleSql } from 'drizzle-orm';
+import { tenants, appointments as appointmentsTable } from '@repo/db/schema';
+import { requireTenantId, validateBody, validateUuid } from '$lib/server/api/utils';
 import { handleChatTurn } from '$lib/server/ai/index';
 import type { ChatStreamEvent } from '$lib/server/ai/types';
+import type { CustomerContext } from '$lib/server/ai/system-prompt';
 import type { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
 import {
 	getOrCreateSession,
 	getSessionMessages,
 	saveUserMessage,
-	saveAssistantMessage
+	saveAssistantMessage,
+	linkSessionToCustomer
 } from '$lib/server/ai/session';
+import { getByDeviceToken, getCustomerPreferences } from '$lib/server/customers/index';
 
 // ---------------------------------------------------------------------------
 // Request Schema (zod v4)
@@ -93,6 +96,50 @@ export const POST: RequestHandler = async (event) => {
 		return json({ error: 'Tenant not found' }, { status: 404 });
 	}
 
+	// 3b. Resolve authenticated customer from device token (optional — anonymous chat still works)
+	let customerContext: CustomerContext | undefined;
+	const deviceToken = event.request.headers.get('x-device-token');
+	if (deviceToken) {
+		const [validToken] = validateUuid(deviceToken);
+		if (validToken) {
+			try {
+				const customer = await getByDeviceToken(db, tenantId, validToken);
+				if (customer) {
+					const preferences = await getCustomerPreferences(db, tenantId, customer.id);
+
+					// Count total completed bookings for this customer
+					const bookingCount = await db
+						.select({ count: drizzleSql`count(*)::int` })
+						.from(appointmentsTable)
+						.where(
+							and(
+								eq(appointmentsTable.tenantId, tenantId),
+								eq(appointmentsTable.customerId, customer.id),
+								eq(appointmentsTable.status, 'completed')
+							)
+						);
+
+					const phoneMasked = customer.phone.slice(-4).padStart(customer.phone.length, '*');
+					console.log(`[chat] Authenticated customer: ${customer.name} (${phoneMasked})`);
+
+					customerContext = {
+						customerId: customer.id,
+						name: customer.name,
+						phone: customer.phone,
+						preferredStaffName: preferences.preferredStaffName,
+						preferredServiceName: preferences.preferredServiceName,
+						bookingCount: (bookingCount[0]?.count as number) ?? 0
+					};
+				} else {
+					console.log('[chat] Device token present but no matching customer — continuing as anonymous');
+				}
+			} catch (err) {
+				// Customer resolution failure should not block chat — fall back to anonymous
+				console.error('[chat] Customer resolution failed:', err);
+			}
+		}
+	}
+
 	// 4. Session management
 	let session;
 	try {
@@ -100,6 +147,16 @@ export const POST: RequestHandler = async (event) => {
 	} catch (err) {
 		console.error('[chat] Session creation failed:', err);
 		return json({ error: 'Failed to create chat session' }, { status: 500 });
+	}
+
+	// 4b. Link session to customer if authenticated and not yet linked
+	if (customerContext?.customerId && !session.customerId) {
+		try {
+			await linkSessionToCustomer(db, session.id, customerContext.customerId);
+		} catch (err) {
+			// Non-fatal — session still works, just not linked
+			console.error('[chat] Failed to link session to customer:', err);
+		}
 	}
 
 	// 5. Load conversation history
@@ -141,7 +198,8 @@ export const POST: RequestHandler = async (event) => {
 					tenantId,
 					history,
 					tenant.name,
-					data.locale
+					data.locale,
+					customerContext
 				);
 
 				for await (const event of generator) {

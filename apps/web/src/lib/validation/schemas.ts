@@ -154,6 +154,27 @@ export const rescheduleAppointmentSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// Auth Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for requesting an OTP code.
+ * Phone is normalized server-side before use.
+ */
+export const requestOtpSchema = z.object({
+	phone: z.string().min(1)
+});
+
+/**
+ * Schema for verifying an OTP code.
+ * Code must be exactly 6 digits.
+ */
+export const verifyOtpSchema = z.object({
+	phone: z.string().min(1),
+	code: z.string().length(6)
+});
+
+// ---------------------------------------------------------------------------
 // Param Schemas
 // ---------------------------------------------------------------------------
 

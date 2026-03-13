@@ -1,6 +1,20 @@
 {
 	"app_title": "CUTTIME",
 	"app_description": "Ihr intelligenter Buchungsassistent",
+	"auth_phone_title": "Willkommen bei CUTTIME",
+	"auth_phone_description": "Geben Sie Ihre Telefonnummer ein, um sich anzumelden.",
+	"auth_phone_placeholder": "+49 151 12345678",
+	"auth_phone_submit": "Code anfordern",
+	"auth_phone_submitting": "Code wird gesendet...",
+	"auth_otp_title": "Code eingeben",
+	"auth_otp_description": "Wir haben einen 6-stelligen Code an {phone} gesendet.",
+	"auth_otp_resend": "Code erneut senden",
+	"auth_otp_resend_countdown": "Erneut senden in {seconds} Sekunden",
+	"auth_otp_back": "Andere Nummer verwenden",
+	"auth_otp_verifying": "Code wird geprüft...",
+	"auth_error_rate_limited": "Zu viele Versuche. Bitte warten Sie {seconds} Sekunden.",
+	"auth_error_invalid_code": "Ungültiger Code. Bitte versuchen Sie es erneut.",
+	"auth_error_generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
 	"chat_input_placeholder": "Nachricht eingeben...",
 	"chat_send_aria_label": "Nachricht senden",
 	"chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
@@ -11,5 +25,7 @@
 	"chat_error_generic": "Es tut mir leid, es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
 	"chat_error_connection": "Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
 	"chat_connection_error_title": "Verbindungsfehler",
-	"chat_messages_aria_label": "Chat-Nachrichten"
+	"chat_messages_aria_label": "Chat-Nachrichten",
+	"chat_auth_required_title": "Anmeldung erforderlich",
+	"chat_auth_required_description": "Bitte melden Sie sich mit Ihrer Telefonnummer an, um fortzufahren."
 }

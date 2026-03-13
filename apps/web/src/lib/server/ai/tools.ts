@@ -13,6 +13,7 @@ import {
 	checkAvailabilityParams,
 	createAppointmentParams
 } from './tool-schemas';
+import type { CustomerContext } from './system-prompt';
 import { getServices, getServiceById } from '../services/index';
 import { getStaff, getStaffForService, getStaffById } from '../staff/index';
 import { getAvailableSlots } from '../scheduling/index';
@@ -81,7 +82,8 @@ export async function executeToolCall(
 	db: Database,
 	tenantId: string,
 	toolName: string,
-	args: Record<string, unknown>
+	args: Record<string, unknown>,
+	customerContext?: CustomerContext
 ): Promise<ToolResult> {
 	try {
 		switch (toolName) {
@@ -107,7 +109,8 @@ export async function executeToolCall(
 						customerName: string;
 						customerPhone?: string;
 						bufferMinutes?: number;
-					}
+					},
+					customerContext
 				);
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
@@ -217,17 +220,24 @@ async function handleCreateAppointment(
 		customerName: string;
 		customerPhone?: string | null;
 		bufferMinutes?: number | null;
-	}
+	},
+	customerContext?: CustomerContext
 ): Promise<ToolResult> {
 	try {
+		// When customer is authenticated, auto-populate name and phone from their profile
+		const effectiveName = customerContext?.name ?? args.customerName;
+		const effectivePhone = customerContext?.phone ?? args.customerPhone ?? undefined;
+		const effectiveCustomerId = customerContext?.customerId ?? undefined;
+
 		const appointment = await createAppointment(db, tenantId, {
 			staffId: args.staffId,
 			serviceId: args.serviceId,
 			startTime: new Date(args.startTime),
 			endTime: new Date(args.endTime),
-			customerName: args.customerName,
-			customerPhone: args.customerPhone ?? undefined,
-			bufferMinutes: args.bufferMinutes ?? 0
+			customerName: effectiveName,
+			customerPhone: effectivePhone,
+			bufferMinutes: args.bufferMinutes ?? 0,
+			customerId: effectiveCustomerId
 		});
 
 		// Enrich with human-readable names

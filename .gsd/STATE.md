@@ -1,7 +1,7 @@
 # GSD State
 
 **Active Milestone:** M002 — Conversational AI & Customer App
-**Active Slice:** S02 — Customer Identity, OTP & Preferences
+**Active Slice:** S03 — Conversational Reschedule & Cancel
 **Phase:** planning
 **Requirements Status:** 31 active · 0 validated · 5 deferred · 0 out of scope
 
@@ -17,4 +17,4 @@
 - None
 
 ## Next Action
-Plan slice S02 (Customer Identity, OTP & Preferences).
+Plan slice S03 (Conversational Reschedule & Cancel).

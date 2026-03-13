@@ -54,6 +54,7 @@ export type CreateAppointmentInput = {
 	serviceId: string;
 	customerName: string;
 	customerPhone?: string;
+	customerId?: string;
 	startTime: Date;
 	endTime: Date;
 	bufferMinutes?: number;
@@ -139,6 +140,7 @@ export async function createAppointment(
 		serviceId,
 		customerName,
 		customerPhone,
+		customerId,
 		startTime,
 		endTime,
 		bufferMinutes = 0,
@@ -220,6 +222,7 @@ export async function createAppointment(
 				serviceId,
 				customerName,
 				customerPhone: customerPhone ?? null,
+				customerId: customerId ?? null,
 				startTime,
 				endTime,
 				status: 'scheduled',

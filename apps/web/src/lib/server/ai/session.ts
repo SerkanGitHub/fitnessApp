@@ -145,3 +145,27 @@ export async function saveAssistantMessage(
 	});
 	return msg;
 }
+
+// ---------------------------------------------------------------------------
+// Customer Linking
+// ---------------------------------------------------------------------------
+
+/**
+ * Link a chat session to a customer by setting the customerId column.
+ *
+ * Called from the chat endpoint when an authenticated customer's session
+ * doesn't yet have a customerId — enables retroactive linking of sessions
+ * that were started anonymously before the customer authenticated.
+ *
+ * No-op if the session is already linked (checked by caller).
+ */
+export async function linkSessionToCustomer(
+	db: Database,
+	sessionId: string,
+	customerId: string
+): Promise<void> {
+	await db
+		.update(chatSessions)
+		.set({ customerId })
+		.where(eq(chatSessions.id, sessionId));
+}

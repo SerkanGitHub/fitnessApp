@@ -2,6 +2,7 @@ import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uuid } from 
 import { tenants } from './tenants';
 import { staff } from './staff';
 import { services } from './services';
+import { customers } from './customers';
 
 export const appointmentStatusEnum = pgEnum('appointment_status', [
 	'scheduled',
@@ -27,6 +28,7 @@ export const appointments = pgTable(
 			.references(() => services.id),
 		customerName: text('customer_name').notNull(),
 		customerPhone: text('customer_phone'),
+		customerId: uuid('customer_id').references(() => customers.id),
 		startTime: timestamp('start_time', { withTimezone: true }).notNull(),
 		endTime: timestamp('end_time', { withTimezone: true }).notNull(),
 		status: appointmentStatusEnum().notNull().default('scheduled'),
@@ -43,6 +45,7 @@ export const appointments = pgTable(
 			table.startTime,
 			table.endTime
 		),
-		index('appointments_tenant_id_idx').on(table.tenantId)
+		index('appointments_tenant_id_idx').on(table.tenantId),
+		index('appointments_customer_id_idx').on(table.customerId)
 	]
 );

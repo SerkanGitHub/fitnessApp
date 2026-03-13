@@ -42,20 +42,27 @@ export async function resolveTenant(slug: string): Promise<TenantInfo> {
 }
 
 /**
- * Perform an API request with tenant ID injection.
+ * Perform an API request with tenant ID injection and optional auth.
  *
- * @param path     - API path (e.g. `/api/services`)
- * @param tenantId - Tenant UUID to inject as `x-tenant-id` header
- * @param options  - Standard fetch RequestInit (method, body, headers, etc.)
+ * @param path        - API path (e.g. `/api/services`)
+ * @param tenantId    - Tenant UUID to inject as `x-tenant-id` header
+ * @param options     - Standard fetch RequestInit (method, body, headers, etc.)
+ * @param deviceToken - Optional device token for `x-device-token` auth header
  * @returns The fetch Response object
  */
 export async function mobileFetch(
 	path: string,
 	tenantId: string,
-	options: RequestInit = {}
+	options: RequestInit = {},
+	deviceToken?: string | null
 ): Promise<Response> {
 	const headers = new Headers(options.headers);
 	headers.set('x-tenant-id', tenantId);
+
+	// Inject device token for authenticated requests
+	if (deviceToken) {
+		headers.set('x-device-token', deviceToken);
+	}
 
 	// Default to JSON content type for mutation requests
 	if (options.body && !headers.has('Content-Type')) {
@@ -75,9 +82,10 @@ export async function mobileFetch(
 export async function mobileFetchJSON<T = unknown>(
 	path: string,
 	tenantId: string,
-	options: RequestInit = {}
+	options: RequestInit = {},
+	deviceToken?: string | null
 ): Promise<T> {
-	const res = await mobileFetch(path, tenantId, options);
+	const res = await mobileFetch(path, tenantId, options, deviceToken);
 	const body = await res.json();
 
 	if (!res.ok) {
@@ -96,17 +104,19 @@ export async function mobileFetchJSON<T = unknown>(
  * This is the key function for the chat UI — it consumes the `/api/chat`
  * streaming endpoint.
  *
- * @param path     - API path (e.g. `/api/chat`)
- * @param tenantId - Tenant UUID
- * @param options  - Standard fetch RequestInit
+ * @param path        - API path (e.g. `/api/chat`)
+ * @param tenantId    - Tenant UUID
+ * @param options     - Standard fetch RequestInit
+ * @param deviceToken - Optional device token for `x-device-token` auth header
  * @yields Parsed JSON objects from each line of the stream
  */
 export async function* mobileFetchStream<T = unknown>(
 	path: string,
 	tenantId: string,
-	options: RequestInit = {}
+	options: RequestInit = {},
+	deviceToken?: string | null
 ): AsyncGenerator<T, void, undefined> {
-	const res = await mobileFetch(path, tenantId, options);
+	const res = await mobileFetch(path, tenantId, options, deviceToken);
 
 	if (!res.ok) {
 		const body = await res.json().catch(() => ({ error: 'Unknown error' }));
@@ -149,4 +159,37 @@ export async function* mobileFetchStream<T = unknown>(
 	} finally {
 		reader.releaseLock();
 	}
+}
+
+/** Bound fetch functions returned by createAuthenticatedFetch. */
+export interface AuthenticatedFetch {
+	fetch: (path: string, options?: RequestInit) => Promise<Response>;
+	fetchJSON: <T = unknown>(path: string, options?: RequestInit) => Promise<T>;
+	fetchStream: <T = unknown>(
+		path: string,
+		options?: RequestInit
+	) => AsyncGenerator<T, void, undefined>;
+}
+
+/**
+ * Create bound fetch functions with tenant ID and device token pre-injected.
+ *
+ * Returns convenience wrappers so callers don't have to pass tenantId and
+ * deviceToken on every request.
+ *
+ * @param tenantId    - Tenant UUID
+ * @param deviceToken - Optional device token for auth
+ */
+export function createAuthenticatedFetch(
+	tenantId: string,
+	deviceToken?: string | null
+): AuthenticatedFetch {
+	return {
+		fetch: (path: string, options?: RequestInit) =>
+			mobileFetch(path, tenantId, options, deviceToken),
+		fetchJSON: <T = unknown>(path: string, options?: RequestInit) =>
+			mobileFetchJSON<T>(path, tenantId, options, deviceToken),
+		fetchStream: <T = unknown>(path: string, options?: RequestInit) =>
+			mobileFetchStream<T>(path, tenantId, options, deviceToken)
+	};
 }

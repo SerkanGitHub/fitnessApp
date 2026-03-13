@@ -20,11 +20,14 @@ const { db, sql } = createDb(DATABASE_URL);
 async function cleanDb(): Promise<void> {
 	await db.execute(
 		drizzleSql`TRUNCATE 
+			chat_messages,
+			chat_sessions,
 			appointments,
 			staff_capabilities,
 			staff_shifts,
 			studio_hours,
 			holidays,
+			customers,
 			services,
 			staff,
 			tenants

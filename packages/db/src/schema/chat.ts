@@ -1,5 +1,6 @@
 import { index, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { tenants } from './tenants';
+import { customers } from './customers';
 
 export const chatSessions = pgTable(
 	'chat_sessions',
@@ -8,12 +9,16 @@ export const chatSessions = pgTable(
 		tenantId: uuid('tenant_id')
 			.notNull()
 			.references(() => tenants.id),
+		customerId: uuid('customer_id').references(() => customers.id),
 		status: text().notNull().default('active'),
 		locale: text(),
 		createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 		updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
 	},
-	(table) => [index('chat_sessions_tenant_id_idx').on(table.tenantId)]
+	(table) => [
+		index('chat_sessions_tenant_id_idx').on(table.tenantId),
+		index('chat_sessions_customer_id_idx').on(table.customerId)
+	]
 );
 
 export const chatMessages = pgTable(

@@ -56,7 +56,7 @@ This milestone is complete only when all are true:
 
 - [x] **S01: AI Chat Booking — End-to-End** `risk:high` `depends:[]`
   > After this: A user can open the mobile app, type "I need a haircut Thursday afternoon" in the chat, see the AI check availability and suggest slots via streaming response, confirm a choice, and have a real appointment created in the database — proven on mobile via Capacitor with the web API running locally.
-- [ ] **S02: Customer Identity, OTP & Preferences** `risk:medium` `depends:[S01]`
+- [x] **S02: Customer Identity, OTP & Preferences** `risk:medium` `depends:[S01]`
   > After this: A new user verifies their phone number via OTP (Twilio in prod, bypass code in dev), gets a device token for future sessions, and their booking history informs personalized suggestions — "Wie beim letzten Mal bei Anna?" — when they return.
 - [ ] **S03: Conversational Reschedule & Cancel** `risk:medium` `depends:[S01,S02]`
   > After this: A returning customer can say "move my Thursday appointment to Friday" or "cancel my appointment" and the AI finds their bookings, confirms the action, and executes it — with proper error handling for edge cases like no upcoming appointments or no availability.

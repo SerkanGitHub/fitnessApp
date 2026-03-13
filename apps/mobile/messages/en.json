@@ -1,6 +1,20 @@
 {
 	"app_title": "CUTTIME",
 	"app_description": "Your intelligent booking assistant",
+	"auth_phone_title": "Welcome to CUTTIME",
+	"auth_phone_description": "Enter your phone number to sign in.",
+	"auth_phone_placeholder": "+49 151 12345678",
+	"auth_phone_submit": "Request code",
+	"auth_phone_submitting": "Sending code...",
+	"auth_otp_title": "Enter code",
+	"auth_otp_description": "We sent a 6-digit code to {phone}.",
+	"auth_otp_resend": "Resend code",
+	"auth_otp_resend_countdown": "Resend in {seconds} seconds",
+	"auth_otp_back": "Use a different number",
+	"auth_otp_verifying": "Verifying code...",
+	"auth_error_rate_limited": "Too many attempts. Please wait {seconds} seconds.",
+	"auth_error_invalid_code": "Invalid code. Please try again.",
+	"auth_error_generic": "An error occurred. Please try again.",
 	"chat_input_placeholder": "Type a message...",
 	"chat_send_aria_label": "Send message",
 	"chat_welcome_greeting": "Hello! How can I help you? You can ask me about our services or book an appointment directly.",
@@ -11,5 +25,7 @@
 	"chat_error_generic": "I'm sorry, an error occurred. Please try again.",
 	"chat_error_connection": "Connection error. Please check your internet connection and try again.",
 	"chat_connection_error_title": "Connection error",
-	"chat_messages_aria_label": "Chat messages"
+	"chat_messages_aria_label": "Chat messages",
+	"chat_auth_required_title": "Sign in required",
+	"chat_auth_required_description": "Please sign in with your phone number to continue."
 }

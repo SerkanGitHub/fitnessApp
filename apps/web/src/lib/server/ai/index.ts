@@ -11,7 +11,7 @@ import type { ChatCompletionMessageParam } from 'openai/resources/chat/completio
 import { zodFunction } from 'openai/helpers/zod';
 import type { Database } from '@repo/db/client';
 import { getOpenAIClient, CHAT_MODEL } from './client';
-import { buildSystemPrompt } from './system-prompt';
+import { buildSystemPrompt, type CustomerContext } from './system-prompt';
 import { executeToolCall } from './tools';
 import {
 	listServicesParams,
@@ -62,7 +62,7 @@ function applySlidingWindow(
  * The function must return a string (serialized JSON) — this is what the SDK
  * feeds back to the model as the tool result.
  */
-function buildRunnableTools(db: Database, tenantId: string) {
+function buildRunnableTools(db: Database, tenantId: string, customerContext?: CustomerContext) {
 	return [
 		zodFunction({
 			name: 'list_services',
@@ -108,7 +108,7 @@ function buildRunnableTools(db: Database, tenantId: string) {
 				customerPhone?: string | null;
 				bufferMinutes?: number | null;
 			}) => {
-				const result = await executeToolCall(db, tenantId, 'create_appointment', args);
+				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
 			}
 		})
@@ -134,18 +134,20 @@ function buildRunnableTools(db: Database, tenantId: string) {
  * @param messages - Conversation history (user + assistant messages, no system prompt)
  * @param tenantName - Business name for the system prompt
  * @param locale - Optional locale hint
+ * @param customerContext - Optional authenticated customer data for personalization
  */
 export async function* handleChatTurn(
 	db: Database,
 	tenantId: string,
 	messages: ChatCompletionMessageParam[],
 	tenantName: string,
-	locale?: string
+	locale?: string,
+	customerContext?: CustomerContext
 ): AsyncGenerator<ChatStreamEvent> {
 	const currentDate = new Date().toISOString().slice(0, 10);
 
-	// Build system prompt
-	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale);
+	// Build system prompt (with customer context if authenticated)
+	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale, customerContext);
 	const systemMessage: ChatCompletionMessageParam = {
 		role: 'system',
 		content: systemPrompt
@@ -155,8 +157,8 @@ export async function* handleChatTurn(
 	const allMessages = [systemMessage, ...messages];
 	const windowedMessages = applySlidingWindow(allMessages);
 
-	// Build tools with function implementations
-	const tools = buildRunnableTools(db, tenantId);
+	// Build tools with function implementations (including customer context for appointment auto-population)
+	const tools = buildRunnableTools(db, tenantId, customerContext);
 
 	// Get OpenAI client
 	let client;

@@ -5,6 +5,7 @@ import { staff, staffCapabilities } from './staff';
 import { appointments } from './appointments';
 import { studioHours, holidays, staffShifts } from './hours';
 import { chatSessions, chatMessages } from './chat';
+import { customers } from './customers';
 
 // --- Tenants ---
 export const tenantsRelations = relations(tenants, ({ many }) => ({
@@ -16,7 +17,8 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 	staffShifts: many(staffShifts),
 	staffCapabilities: many(staffCapabilities),
 	chatSessions: many(chatSessions),
-	chatMessages: many(chatMessages)
+	chatMessages: many(chatMessages),
+	customers: many(customers)
 }));
 
 // --- Services ---
@@ -69,6 +71,10 @@ export const appointmentsRelations = relations(appointments, ({ one }) => ({
 	service: one(services, {
 		fields: [appointments.serviceId],
 		references: [services.id]
+	}),
+	customer: one(customers, {
+		fields: [appointments.customerId],
+		references: [customers.id]
 	})
 }));
 
@@ -106,6 +112,10 @@ export const chatSessionsRelations = relations(chatSessions, ({ one, many }) => 
 		fields: [chatSessions.tenantId],
 		references: [tenants.id]
 	}),
+	customer: one(customers, {
+		fields: [chatSessions.customerId],
+		references: [customers.id]
+	}),
 	messages: many(chatMessages)
 }));
 
@@ -119,4 +129,22 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
 		fields: [chatMessages.tenantId],
 		references: [tenants.id]
 	})
+}));
+
+// --- Customers ---
+export const customersRelations = relations(customers, ({ one, many }) => ({
+	tenant: one(tenants, {
+		fields: [customers.tenantId],
+		references: [tenants.id]
+	}),
+	preferredStaff: one(staff, {
+		fields: [customers.preferredStaffId],
+		references: [staff.id]
+	}),
+	preferredService: one(services, {
+		fields: [customers.preferredServiceId],
+		references: [services.id]
+	}),
+	appointments: many(appointments),
+	chatSessions: many(chatSessions)
 }));
