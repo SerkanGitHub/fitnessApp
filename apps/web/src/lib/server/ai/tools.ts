@@ -11,7 +11,10 @@ import {
 	listServicesParams,
 	listStaffParams,
 	checkAvailabilityParams,
-	createAppointmentParams
+	createAppointmentParams,
+	listMyAppointmentsParams,
+	rescheduleAppointmentParams,
+	cancelAppointmentParams
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
 import { getServices, getServiceById } from '../services/index';
@@ -19,7 +22,11 @@ import { getStaff, getStaffForService, getStaffById } from '../staff/index';
 import { getAvailableSlots } from '../scheduling/index';
 import {
 	createAppointment,
-	SlotConflictError
+	getAppointments,
+	rescheduleAppointment,
+	cancelAppointment,
+	SlotConflictError,
+	AppointmentNotFoundError
 } from '../appointments/index';
 
 // ---------------------------------------------------------------------------
@@ -55,6 +62,24 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Book an appointment. Requires staffId, serviceId, start/end times, and customerName. Always confirm details with the customer before calling this.',
 			parameters: createAppointmentParams
+		}),
+		zodFunction({
+			name: 'list_my_appointments',
+			description:
+				'List the authenticated customer\'s upcoming appointments. No parameters needed — the customer is identified from their session. Returns appointments with staff and service names.',
+			parameters: listMyAppointmentsParams
+		}),
+		zodFunction({
+			name: 'reschedule_appointment',
+			description:
+				'Reschedule an existing appointment to a new date/time. Requires appointmentId and the new slot details. Optionally change the staff member. Always confirm with the customer before calling.',
+			parameters: rescheduleAppointmentParams
+		}),
+		zodFunction({
+			name: 'cancel_appointment',
+			description:
+				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
+			parameters: cancelAppointmentParams
 		})
 	];
 }
@@ -110,6 +135,28 @@ export async function executeToolCall(
 						customerPhone?: string;
 						bufferMinutes?: number;
 					},
+					customerContext
+				);
+			case 'list_my_appointments':
+				return await handleListMyAppointments(db, tenantId, customerContext);
+			case 'reschedule_appointment':
+				return await handleRescheduleAppointment(
+					db,
+					tenantId,
+					args as {
+						appointmentId: string;
+						date: string;
+						startTime: string;
+						endTime: string;
+						staffId?: string | null;
+					},
+					customerContext
+				);
+			case 'cancel_appointment':
+				return await handleCancelAppointment(
+					db,
+					tenantId,
+					args as { appointmentId: string },
 					customerContext
 				);
 			default:
@@ -269,5 +316,238 @@ async function handleCreateAppointment(
 			};
 		}
 		throw err; // Re-throw unexpected errors for the outer catch
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Reschedule & Cancel handlers (S03)
+// ---------------------------------------------------------------------------
+
+async function handleListMyAppointments(
+	db: Database,
+	tenantId: string,
+	customerContext?: CustomerContext
+): Promise<ToolResult> {
+	if (!customerContext?.customerId) {
+		return {
+			success: false,
+			error: 'You need to verify your phone number first so I can look up your appointments.',
+			code: 'NOT_AUTHENTICATED'
+		};
+	}
+
+	const allAppointments = await getAppointments(db, tenantId, {
+		customerId: customerContext.customerId,
+		from: new Date()
+	});
+
+	// Only show active appointments (scheduled or confirmed)
+	const upcoming = allAppointments.filter(
+		(a) => a.status === 'scheduled' || a.status === 'confirmed'
+	);
+
+	if (upcoming.length === 0) {
+		return {
+			success: false,
+			error: 'No upcoming appointments found.',
+			code: 'NO_UPCOMING_APPOINTMENTS'
+		};
+	}
+
+	// Enrich with staff and service names
+	const staffCache = new Map<string, string>();
+	const serviceCache = new Map<string, string>();
+
+	const enriched = await Promise.all(
+		upcoming.map(async (appt) => {
+			let staffName = staffCache.get(appt.staffId);
+			if (!staffName) {
+				const member = await getStaffById(db, tenantId, appt.staffId);
+				staffName = member?.name ?? 'Unknown';
+				staffCache.set(appt.staffId, staffName);
+			}
+
+			let serviceName = serviceCache.get(appt.serviceId);
+			if (!serviceName) {
+				const svc = await getServiceById(db, tenantId, appt.serviceId);
+				serviceName = svc?.name ?? 'Unknown';
+				serviceCache.set(appt.serviceId, serviceName);
+			}
+
+			return {
+				id: appt.id,
+				staffName,
+				serviceName,
+				startTime: appt.startTime.toISOString(),
+				endTime: appt.endTime.toISOString(),
+				status: appt.status
+			};
+		})
+	);
+
+	return {
+		success: true,
+		data: { appointments: enriched }
+	};
+}
+
+async function handleRescheduleAppointment(
+	db: Database,
+	tenantId: string,
+	args: {
+		appointmentId: string;
+		date: string;
+		startTime: string;
+		endTime: string;
+		staffId?: string | null;
+	},
+	customerContext?: CustomerContext
+): Promise<ToolResult> {
+	if (!customerContext?.customerId) {
+		return {
+			success: false,
+			error: 'You need to verify your phone number first so I can modify your appointments.',
+			code: 'NOT_AUTHENTICATED'
+		};
+	}
+
+	try {
+		// Verify the appointment belongs to this customer
+		const existing = await getAppointments(db, tenantId, {
+			customerId: customerContext.customerId
+		});
+		const appt = existing.find((a) => a.id === args.appointmentId);
+
+		if (!appt) {
+			return {
+				success: false,
+				error: 'Appointment not found or does not belong to you.',
+				code: 'APPOINTMENT_NOT_FOUND'
+			};
+		}
+
+		// Guard against past appointments
+		if (appt.startTime.getTime() < Date.now()) {
+			return {
+				success: false,
+				error: 'This appointment is in the past and cannot be rescheduled.',
+				code: 'APPOINTMENT_IN_PAST'
+			};
+		}
+
+		const rescheduled = await rescheduleAppointment(db, tenantId, args.appointmentId, {
+			startTime: new Date(args.startTime),
+			endTime: new Date(args.endTime),
+			staffId: args.staffId ?? undefined
+		});
+
+		// Enrich with human-readable names
+		const [staffMember, service] = await Promise.all([
+			getStaffById(db, tenantId, rescheduled.staffId),
+			getServiceById(db, tenantId, rescheduled.serviceId)
+		]);
+
+		return {
+			success: true,
+			data: {
+				appointment: {
+					id: rescheduled.id,
+					staffName: staffMember?.name ?? 'Unknown',
+					serviceName: service?.name ?? 'Unknown',
+					startTime: rescheduled.startTime.toISOString(),
+					endTime: rescheduled.endTime.toISOString(),
+					status: rescheduled.status,
+					customerName: rescheduled.customerName
+				}
+			}
+		};
+	} catch (err) {
+		if (err instanceof SlotConflictError) {
+			return {
+				success: false,
+				error: 'The requested time slot is no longer available. Please choose a different time.',
+				code: 'SLOT_CONFLICT'
+			};
+		}
+		if (err instanceof AppointmentNotFoundError) {
+			return {
+				success: false,
+				error: 'Appointment not found.',
+				code: 'APPOINTMENT_NOT_FOUND'
+			};
+		}
+		throw err;
+	}
+}
+
+async function handleCancelAppointment(
+	db: Database,
+	tenantId: string,
+	args: { appointmentId: string },
+	customerContext?: CustomerContext
+): Promise<ToolResult> {
+	if (!customerContext?.customerId) {
+		return {
+			success: false,
+			error: 'You need to verify your phone number first so I can modify your appointments.',
+			code: 'NOT_AUTHENTICATED'
+		};
+	}
+
+	try {
+		// Verify the appointment belongs to this customer
+		const existing = await getAppointments(db, tenantId, {
+			customerId: customerContext.customerId
+		});
+		const appt = existing.find((a) => a.id === args.appointmentId);
+
+		if (!appt) {
+			return {
+				success: false,
+				error: 'Appointment not found or does not belong to you.',
+				code: 'APPOINTMENT_NOT_FOUND'
+			};
+		}
+
+		// Guard against past appointments
+		if (appt.startTime.getTime() < Date.now()) {
+			return {
+				success: false,
+				error: 'This appointment is in the past and cannot be cancelled.',
+				code: 'APPOINTMENT_IN_PAST'
+			};
+		}
+
+		const cancelled = await cancelAppointment(db, tenantId, args.appointmentId);
+
+		// Enrich with human-readable names
+		const [staffMember, service] = await Promise.all([
+			getStaffById(db, tenantId, cancelled.staffId),
+			getServiceById(db, tenantId, cancelled.serviceId)
+		]);
+
+		return {
+			success: true,
+			data: {
+				appointment: {
+					id: cancelled.id,
+					staffName: staffMember?.name ?? 'Unknown',
+					serviceName: service?.name ?? 'Unknown',
+					startTime: cancelled.startTime.toISOString(),
+					endTime: cancelled.endTime.toISOString(),
+					status: cancelled.status,
+					customerName: cancelled.customerName
+				}
+			}
+		};
+	} catch (err) {
+		if (err instanceof AppointmentNotFoundError) {
+			return {
+				success: false,
+				error: 'Appointment not found.',
+				code: 'APPOINTMENT_NOT_FOUND'
+			};
+		}
+		throw err;
 	}
 }

@@ -17,7 +17,10 @@
 		list_services: () => m.chat_tool_list_services(),
 		list_staff: () => m.chat_tool_list_staff(),
 		check_availability: () => m.chat_tool_check_availability(),
-		create_appointment: () => m.chat_tool_create_appointment()
+		create_appointment: () => m.chat_tool_create_appointment(),
+		list_my_appointments: () => m.chat_tool_list_my_appointments(),
+		reschedule_appointment: () => m.chat_tool_reschedule_appointment(),
+		cancel_appointment: () => m.chat_tool_cancel_appointment()
 	};
 
 	const description = $derived(toolDescriptions[toolName]?.() ?? `${toolName}...`);

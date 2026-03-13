@@ -83,3 +83,43 @@ export const createAppointmentParams = z.object({
 		.optional()
 		.describe('Buffer time after appointment in minutes. Defaults to 0.')
 });
+
+// ---------------------------------------------------------------------------
+// list_my_appointments — no parameters (customerId comes from context)
+// ---------------------------------------------------------------------------
+
+export const listMyAppointmentsParams = z.object({});
+
+// ---------------------------------------------------------------------------
+// reschedule_appointment — move an existing appointment to a new slot
+// ---------------------------------------------------------------------------
+
+export const rescheduleAppointmentParams = z.object({
+	appointmentId: z.string().uuid().describe('ID of the appointment to reschedule.'),
+	date: z
+		.string()
+		.regex(/^\d{4}-\d{2}-\d{2}$/)
+		.describe('Target date in YYYY-MM-DD format.'),
+	startTime: z
+		.string()
+		.datetime()
+		.describe('New appointment start in ISO 8601 format.'),
+	endTime: z
+		.string()
+		.datetime()
+		.describe('New appointment end in ISO 8601 format.'),
+	staffId: z
+		.string()
+		.uuid()
+		.nullable()
+		.optional()
+		.describe('New staff member ID. Omit or null to keep the same staff.')
+});
+
+// ---------------------------------------------------------------------------
+// cancel_appointment — cancel an existing appointment
+// ---------------------------------------------------------------------------
+
+export const cancelAppointmentParams = z.object({
+	appointmentId: z.string().uuid().describe('ID of the appointment to cancel.')
+});

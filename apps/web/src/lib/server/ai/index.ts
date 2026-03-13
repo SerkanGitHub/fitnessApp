@@ -17,7 +17,10 @@ import {
 	listServicesParams,
 	listStaffParams,
 	checkAvailabilityParams,
-	createAppointmentParams
+	createAppointmentParams,
+	listMyAppointmentsParams,
+	rescheduleAppointmentParams,
+	cancelAppointmentParams
 } from './tool-schemas';
 import type { ChatStreamEvent } from './types';
 
@@ -110,6 +113,42 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 			}) => {
 				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
+			}
+		}),
+		zodFunction({
+			name: 'list_my_appointments',
+			description:
+				'List the authenticated customer\'s upcoming appointments. No parameters needed — the customer is identified from their session. Returns appointments with staff and service names.',
+			parameters: listMyAppointmentsParams,
+			function: async (args: Record<string, unknown>) => {
+				const result = await executeToolCall(db, tenantId, 'list_my_appointments', args, customerContext);
+				return JSON.stringify({ ...result, _toolName: 'list_my_appointments' });
+			}
+		}),
+		zodFunction({
+			name: 'reschedule_appointment',
+			description:
+				'Reschedule an existing appointment to a new date/time. Requires appointmentId and the new slot details. Optionally change the staff member. Always confirm with the customer before calling.',
+			parameters: rescheduleAppointmentParams,
+			function: async (args: {
+				appointmentId: string;
+				date: string;
+				startTime: string;
+				endTime: string;
+				staffId?: string | null;
+			}) => {
+				const result = await executeToolCall(db, tenantId, 'reschedule_appointment', args, customerContext);
+				return JSON.stringify({ ...result, _toolName: 'reschedule_appointment' });
+			}
+		}),
+		zodFunction({
+			name: 'cancel_appointment',
+			description:
+				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
+			parameters: cancelAppointmentParams,
+			function: async (args: { appointmentId: string }) => {
+				const result = await executeToolCall(db, tenantId, 'cancel_appointment', args, customerContext);
+				return JSON.stringify({ ...result, _toolName: 'cancel_appointment' });
 			}
 		})
 	];

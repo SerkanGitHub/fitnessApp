@@ -17,7 +17,8 @@ import {
 	services,
 	staffCapabilities,
 	staffShifts,
-	appointments
+	appointments,
+	customers
 } from '../schema/index';
 
 import {
@@ -41,6 +42,8 @@ let staffA: { id: string };
 let staffB: { id: string };
 let service30: { id: string };
 let service60: { id: string };
+let customerX: { id: string };
+let customerY: { id: string };
 
 // 2026-03-16 is a Monday (UTC day-of-week = 1)
 const MONDAY = '2026-03-16';
@@ -76,6 +79,18 @@ beforeAll(async () => {
 		.returning();
 	staffA = sa;
 	staffB = sb;
+
+	// --- Customers (tenant A) ---
+	const [cx] = await db
+		.insert(customers)
+		.values({ tenantId, phone: '+49111000001', name: 'Customer X' })
+		.returning();
+	const [cy] = await db
+		.insert(customers)
+		.values({ tenantId, phone: '+49111000002', name: 'Customer Y' })
+		.returning();
+	customerX = cx;
+	customerY = cy;
 
 	// --- Staff (tenant B) — for isolation test ---
 	const [sbTenantB] = await db
@@ -470,5 +485,140 @@ describe('appointment helpers', () => {
 		// Must be a valid numeric string for PG bigint
 		expect(Number(key1)).toBeGreaterThan(0);
 		expect(Number.isFinite(Number(key1))).toBe(true);
+	});
+});
+
+describe('rescheduleAppointment — customerId propagation', () => {
+	test('reschedule copies customerId from old appointment to new appointment', async () => {
+		// Create an appointment with a customerId
+		const original = await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Customer X',
+			customerPhone: '+49111000001',
+			customerId: customerX.id,
+			startTime: new Date(MONDAY + 'T10:00:00Z'),
+			endTime: new Date(MONDAY + 'T10:30:00Z')
+		});
+
+		expect(original.customerId).toBe(customerX.id);
+
+		// Reschedule to a new time
+		const rescheduled = await rescheduleAppointment(db, tenantId, original.id, {
+			startTime: new Date(MONDAY + 'T16:00:00Z'),
+			endTime: new Date(MONDAY + 'T16:30:00Z')
+		});
+
+		// New appointment must carry the same customerId
+		expect(rescheduled.id).not.toBe(original.id);
+		expect(rescheduled.customerId).toBe(customerX.id);
+		expect(rescheduled.customerName).toBe('Customer X');
+		expect(rescheduled.status).toBe('scheduled');
+	});
+
+	test('reschedule preserves null customerId when original has none', async () => {
+		// Create an appointment without customerId (walk-in scenario)
+		const original = await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Walk-In',
+			startTime: new Date(MONDAY + 'T10:00:00Z'),
+			endTime: new Date(MONDAY + 'T10:30:00Z')
+		});
+
+		expect(original.customerId).toBeNull();
+
+		const rescheduled = await rescheduleAppointment(db, tenantId, original.id, {
+			startTime: new Date(MONDAY + 'T17:00:00Z'),
+			endTime: new Date(MONDAY + 'T17:30:00Z')
+		});
+
+		expect(rescheduled.customerId).toBeNull();
+	});
+});
+
+describe('getAppointments — customerId filter', () => {
+	test('filters appointments by customerId, returning only matching customer', async () => {
+		// Create appointments for two different customers
+		await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Customer X',
+			customerId: customerX.id,
+			startTime: new Date(MONDAY + 'T09:00:00Z'),
+			endTime: new Date(MONDAY + 'T09:30:00Z')
+		});
+
+		await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Customer X Again',
+			customerId: customerX.id,
+			startTime: new Date(MONDAY + 'T11:00:00Z'),
+			endTime: new Date(MONDAY + 'T11:30:00Z')
+		});
+
+		await createAppointment(db, tenantId, {
+			staffId: staffB.id,
+			serviceId: service30.id,
+			customerName: 'Customer Y',
+			customerId: customerY.id,
+			startTime: new Date(MONDAY + 'T10:00:00Z'),
+			endTime: new Date(MONDAY + 'T10:30:00Z')
+		});
+
+		// Filter by customerX → should return 2 appointments
+		const xAppts = await getAppointments(db, tenantId, { customerId: customerX.id });
+		expect(xAppts).toHaveLength(2);
+		expect(xAppts.every((a) => a.customerId === customerX.id)).toBe(true);
+		// Sorted by startTime
+		expect(xAppts[0].customerName).toBe('Customer X');
+		expect(xAppts[1].customerName).toBe('Customer X Again');
+
+		// Filter by customerY → should return 1 appointment
+		const yAppts = await getAppointments(db, tenantId, { customerId: customerY.id });
+		expect(yAppts).toHaveLength(1);
+		expect(yAppts[0].customerId).toBe(customerY.id);
+		expect(yAppts[0].customerName).toBe('Customer Y');
+	});
+
+	test('customerId filter with no matches returns empty array', async () => {
+		const fakeCustomerId = '00000000-0000-0000-0000-999999999999';
+
+		await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Someone Else',
+			customerId: customerX.id,
+			startTime: new Date(MONDAY + 'T09:00:00Z'),
+			endTime: new Date(MONDAY + 'T09:30:00Z')
+		});
+
+		const results = await getAppointments(db, tenantId, { customerId: fakeCustomerId });
+		expect(results).toHaveLength(0);
+	});
+
+	test('without customerId filter, all appointments returned', async () => {
+		await createAppointment(db, tenantId, {
+			staffId: staffA.id,
+			serviceId: service30.id,
+			customerName: 'Customer X',
+			customerId: customerX.id,
+			startTime: new Date(MONDAY + 'T09:00:00Z'),
+			endTime: new Date(MONDAY + 'T09:30:00Z')
+		});
+
+		await createAppointment(db, tenantId, {
+			staffId: staffB.id,
+			serviceId: service30.id,
+			customerName: 'Customer Y',
+			customerId: customerY.id,
+			startTime: new Date(MONDAY + 'T10:00:00Z'),
+			endTime: new Date(MONDAY + 'T10:30:00Z')
+		});
+
+		// No customerId filter → both returned
+		const all = await getAppointments(db, tenantId);
+		expect(all).toHaveLength(2);
 	});
 });

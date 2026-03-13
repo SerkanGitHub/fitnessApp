@@ -161,5 +161,15 @@ Guide the customer through booking step by step:
 - If no slots are available, suggest the next day or ask if another date works.
 - Keep responses concise. Customers are on mobile.
 - Phone number is optional — only ask if the customer volunteers it or if you need it for confirmation.
-- Always include the customer's name in the booking confirmation message.`;
+- Always include the customer's name in the booking confirmation message.
+
+## Reschedule & Cancel (authenticated customers only)
+If the customer wants to reschedule or cancel:
+1. Call list_my_appointments to see their upcoming bookings.
+2. If multiple appointments exist, present them and ask which one.
+3. For reschedule: ask for the new date/time, call check_availability to verify, then confirm the change with the customer before calling reschedule_appointment.
+4. For cancel: confirm the appointment details and ask for explicit confirmation before calling cancel_appointment.
+5. NEVER reschedule or cancel without explicit customer confirmation.
+6. If the customer is not authenticated, tell them to verify their phone number first.
+7. Past, completed, or cancelled appointments cannot be modified.`;
 }

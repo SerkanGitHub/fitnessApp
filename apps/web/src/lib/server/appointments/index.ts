@@ -73,6 +73,7 @@ export type GetAppointmentsOpts = {
 	to?: Date;
 	staffId?: string;
 	status?: string;
+	customerId?: string;
 };
 
 type AppointmentRow = typeof appointments.$inferSelect;
@@ -320,6 +321,7 @@ export async function rescheduleAppointment(
 				serviceId: oldAppt.serviceId,
 				customerName: oldAppt.customerName,
 				customerPhone: oldAppt.customerPhone,
+				customerId: oldAppt.customerId,
 				startTime: newSlot.startTime,
 				endTime: newSlot.endTime,
 				status: 'scheduled',
@@ -386,6 +388,9 @@ export async function getAppointments(
 	}
 	if (opts.status) {
 		conditions.push(eq(appointments.status, opts.status));
+	}
+	if (opts.customerId) {
+		conditions.push(eq(appointments.customerId, opts.customerId));
 	}
 
 	const rows = await db
