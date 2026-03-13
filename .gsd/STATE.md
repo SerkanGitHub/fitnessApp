@@ -11,10 +11,10 @@
 - 🔄 **M003:** Notifications, Payments & Launch Readiness
 
 ## Recent Decisions
-- None recorded
+- D093: pg-boss v12 API uses named export, createQueue required, fetch returns array, cancel(queue, id)
 
 ## Blockers
 - None
 
 ## Next Action
-Execute T01: Schema, pg-boss setup, and notification test scaffolding in slice S01.
+Execute T02: Notification service layer — push, SMS, and scheduling functions in slice S01.

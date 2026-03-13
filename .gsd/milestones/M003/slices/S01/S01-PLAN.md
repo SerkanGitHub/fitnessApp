@@ -72,7 +72,7 @@
 
 ## Tasks
 
-- [ ] **T01: Schema, pg-boss setup, and notification test scaffolding** `est:2h`
+- [x] **T01: Schema, pg-boss setup, and notification test scaffolding** `est:2h`
   - Why: Foundation for everything else — the notifications table, pushToken column, pg-boss lifecycle, and test files that define the acceptance criteria for the slice.
   - Files: `packages/db/src/schema/notifications.ts`, `packages/db/src/schema/customers.ts`, `packages/db/src/schema/index.ts`, `packages/db/src/schema/relations.ts`, `packages/db/src/__tests__/setup.ts`, `packages/db/src/__tests__/notification-layer.test.ts`, `packages/db/src/__tests__/pg-boss-integration.test.ts`, `apps/web/package.json`, `apps/web/src/lib/server/jobs/boss.ts`, `apps/web/src/hooks.server.ts`
   - Do: (1) Add `pushToken` text column to customers table. (2) Create `notifications` table with id, tenantId, customerId, staffId, appointmentId, type (booking_confirmation, reminder_24h, reminder_1h, reschedule, cancellation, new_booking_staff), channel (push, sms, in_app), status (pending, sent, failed, cancelled), body, failureReason, scheduledAt, sentAt, createdAt. (3) Update schema barrel and relations. (4) Install `pg-boss` and `firebase-admin` in apps/web. (5) Create `boss.ts` with singleton pg-boss instance using `DATABASE_URL`, `max:5` connections, `schema:'pgboss'`. Export `getBoss()`, `startBoss()`, `stopBoss()`. (6) Wire pg-boss startup in `hooks.server.ts` using a `handleInit` hook that runs once. (7) Update test setup.ts to include `notifications` in TRUNCATE. (8) Create test files with initial failing tests for notification CRUD and pg-boss job scheduling. (9) Run `pnpm --filter @repo/db db:push` to sync schema.

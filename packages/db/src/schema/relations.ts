@@ -6,6 +6,7 @@ import { appointments } from './appointments';
 import { studioHours, holidays, staffShifts } from './hours';
 import { chatSessions, chatMessages } from './chat';
 import { customers } from './customers';
+import { notifications } from './notifications';
 
 // --- Tenants ---
 export const tenantsRelations = relations(tenants, ({ many }) => ({
@@ -18,7 +19,8 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 	staffCapabilities: many(staffCapabilities),
 	chatSessions: many(chatSessions),
 	chatMessages: many(chatMessages),
-	customers: many(customers)
+	customers: many(customers),
+	notifications: many(notifications)
 }));
 
 // --- Services ---
@@ -39,7 +41,8 @@ export const staffRelations = relations(staff, ({ one, many }) => ({
 	}),
 	capabilities: many(staffCapabilities),
 	appointments: many(appointments),
-	shifts: many(staffShifts)
+	shifts: many(staffShifts),
+	notifications: many(notifications)
 }));
 
 // --- Staff Capabilities ---
@@ -59,7 +62,7 @@ export const staffCapabilitiesRelations = relations(staffCapabilities, ({ one })
 }));
 
 // --- Appointments ---
-export const appointmentsRelations = relations(appointments, ({ one }) => ({
+export const appointmentsRelations = relations(appointments, ({ one, many }) => ({
 	tenant: one(tenants, {
 		fields: [appointments.tenantId],
 		references: [tenants.id]
@@ -75,7 +78,8 @@ export const appointmentsRelations = relations(appointments, ({ one }) => ({
 	customer: one(customers, {
 		fields: [appointments.customerId],
 		references: [customers.id]
-	})
+	}),
+	notifications: many(notifications)
 }));
 
 // --- Studio Hours ---
@@ -146,5 +150,26 @@ export const customersRelations = relations(customers, ({ one, many }) => ({
 		references: [services.id]
 	}),
 	appointments: many(appointments),
-	chatSessions: many(chatSessions)
+	chatSessions: many(chatSessions),
+	notifications: many(notifications)
+}));
+
+// --- Notifications ---
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [notifications.tenantId],
+		references: [tenants.id]
+	}),
+	customer: one(customers, {
+		fields: [notifications.customerId],
+		references: [customers.id]
+	}),
+	staff: one(staff, {
+		fields: [notifications.staffId],
+		references: [staff.id]
+	}),
+	appointment: one(appointments, {
+		fields: [notifications.appointmentId],
+		references: [appointments.id]
+	})
 }));

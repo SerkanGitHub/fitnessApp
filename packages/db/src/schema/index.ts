@@ -8,6 +8,7 @@ export { appointmentStatusEnum, appointments } from './appointments';
 export { studioHours, holidays, staffShifts } from './hours';
 export { chatSessions, chatMessages } from './chat';
 export { customers } from './customers';
+export { notifications } from './notifications';
 
 // Relations
 export {
@@ -21,5 +22,6 @@ export {
 	staffShiftsRelations,
 	chatSessionsRelations,
 	chatMessagesRelations,
-	customersRelations
+	customersRelations,
+	notificationsRelations
 } from './relations';
