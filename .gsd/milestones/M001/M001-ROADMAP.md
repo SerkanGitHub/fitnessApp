@@ -66,7 +66,7 @@ This milestone is complete only when all are true:
 - [x] **S03: Studio Hours, Shifts & Holiday System** `risk:medium` `depends:[S01,S02]`
   > After this: API endpoints for studio weekly hours, per-stylist shifts, and holiday closures work. Availability queries respect all time constraints, proven via tests.
 
-- [ ] **S04: Scheduling Engine & Appointment API** `risk:high` `depends:[S01,S02,S03]`
+- [x] **S04: Scheduling Engine & Appointment API** `risk:high` `depends:[S01,S02,S03]`
   > After this: Available slots are computed correctly intersecting all constraints. Appointments can be booked, rescheduled, canceled with conflict prevention, buffer time, and walk-in awareness. Concurrent safety proven via parallel tests.
 
 - [ ] **S05: Admin Dashboard — Services & Staff** `risk:medium` `depends:[S02,S03]`

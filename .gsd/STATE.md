@@ -1,7 +1,7 @@
 # GSD State
 
 **Active Milestone:** M001 — Core Booking Engine
-**Active Slice:** S04 — Scheduling Engine & Appointment API
+**Active Slice:** S05 — Admin Dashboard — Services & Staff
 **Phase:** planning
 **Requirements Status:** 31 active · 0 validated · 5 deferred · 0 out of scope
 
@@ -17,4 +17,4 @@
 - None
 
 ## Next Action
-Plan slice S04 (Scheduling Engine & Appointment API).
+Plan slice S05 (Admin Dashboard — Services & Staff).
