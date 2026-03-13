@@ -60,7 +60,7 @@ This milestone is complete only when all are true:
 - [x] **S01: Database & Multi-Tenant Foundation** `risk:high` `depends:[]`
   > After this: PostgreSQL schema exists with tenant-scoped tables for tenants, services, staff, appointments. Drizzle ORM configured and proven with seed data via tests.
 
-- [ ] **S02: Service Catalog & Staff Management API** `risk:medium` `depends:[S01]`
+- [x] **S02: Service Catalog & Staff Management API** `risk:medium` `depends:[S01]`
   > After this: CRUD API endpoints for services and staff members work end-to-end (create, read, update, delete) with capability assignments, proven via API tests.
 
 - [ ] **S03: Studio Hours, Shifts & Holiday System** `risk:medium` `depends:[S01,S02]`

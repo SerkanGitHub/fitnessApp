@@ -11,6 +11,14 @@ type TenantTable = PgTable<TableConfig> & {
 };
 
 /**
+ * A tenant table that also has an `id` column.
+ * Required for update/delete operations that target a specific row by primary key.
+ */
+type TenantTableWithId = TenantTable & {
+	id: PgTable<TableConfig>['_']['columns'][string];
+};
+
+/**
  * Create tenant-scoped query helpers.
  *
  * This is the "boring but correct" approach — explicit tenant_id
@@ -59,6 +67,37 @@ export function tenantDb(db: Database, tenantId: string) {
 		) {
 			const withTenant = { ...data, tenantId } as T['$inferInsert'];
 			return db.insert(table).values(withTenant).returning();
+		},
+
+		/**
+		 * UPDATE a row in a tenant-scoped table by id.
+		 * Automatically adds `WHERE tenant_id = ? AND id = ?`.
+		 * Returns the array of affected rows — empty array means the id
+		 * doesn't exist for this tenant (observable 404 signal).
+		 */
+		update<T extends TenantTableWithId>(
+			table: T,
+			id: string,
+			data: Partial<Omit<T['$inferInsert'], 'tenantId' | 'id'>>
+		) {
+			return db
+				.update(table)
+				.set(data as T['$inferInsert'])
+				.where(and(eq(table.tenantId, tenantId), eq(table.id, id)))
+				.returning();
+		},
+
+		/**
+		 * DELETE a row from a tenant-scoped table by id.
+		 * Automatically adds `WHERE tenant_id = ? AND id = ?`.
+		 * Returns the array of deleted rows — empty array means the id
+		 * doesn't exist for this tenant (observable 404 signal).
+		 */
+		delete<T extends TenantTableWithId>(table: T, id: string) {
+			return db
+				.delete(table)
+				.where(and(eq(table.tenantId, tenantId), eq(table.id, id)))
+				.returning();
 		},
 
 		/**
