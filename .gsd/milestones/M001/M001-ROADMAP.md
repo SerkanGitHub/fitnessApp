@@ -57,7 +57,7 @@ This milestone is complete only when all are true:
 
 ## Slices
 
-- [ ] **S01: Database & Multi-Tenant Foundation** `risk:high` `depends:[]`
+- [x] **S01: Database & Multi-Tenant Foundation** `risk:high` `depends:[]`
   > After this: PostgreSQL schema exists with tenant-scoped tables for tenants, services, staff, appointments. Drizzle ORM configured and proven with seed data via tests.
 
 - [ ] **S02: Service Catalog & Staff Management API** `risk:medium` `depends:[S01]`

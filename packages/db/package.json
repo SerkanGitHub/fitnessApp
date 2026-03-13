@@ -1,0 +1,32 @@
+{
+	"name": "@repo/db",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./schema": "./src/schema/index.ts",
+		"./client": "./src/client.ts",
+		"./tenant": "./src/tenant.ts"
+	},
+	"scripts": {
+		"build": "tsc",
+		"db:push": "drizzle-kit push",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:seed": "tsx src/seed.ts",
+		"db:studio": "drizzle-kit studio",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.44.2",
+		"postgres": "^3.4.7"
+	},
+	"devDependencies": {
+		"@repo/typescript-config": "workspace:*",
+		"drizzle-kit": "^0.31.1",
+		"tsx": "^4.19.4",
+		"typescript": "^5.9.3",
+		"vitest": "^4.0.17"
+	}
+}

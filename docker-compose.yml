@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: cuttime
+      POSTGRES_USER: cuttime
+      POSTGRES_PASSWORD: cuttime
+    volumes:
+      - cuttime-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'cuttime', '-d', 'cuttime']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  cuttime-pgdata:

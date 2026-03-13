@@ -12,6 +12,9 @@
 		"preview": "vite preview",
 		"paraglide:compile": "paraglide-js compile --outdir src/lib/paraglide"
 	},
+	"dependencies": {
+		"@repo/db": "workspace:*"
+	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "^2.6.0",
 		"@lucide/svelte": "^0.562.0",

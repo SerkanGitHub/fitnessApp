@@ -1,0 +1,98 @@
+import { relations } from 'drizzle-orm';
+import { tenants } from './tenants';
+import { services } from './services';
+import { staff, staffCapabilities } from './staff';
+import { appointments } from './appointments';
+import { studioHours, holidays, staffShifts } from './hours';
+
+// --- Tenants ---
+export const tenantsRelations = relations(tenants, ({ many }) => ({
+	services: many(services),
+	staff: many(staff),
+	appointments: many(appointments),
+	studioHours: many(studioHours),
+	holidays: many(holidays),
+	staffShifts: many(staffShifts),
+	staffCapabilities: many(staffCapabilities)
+}));
+
+// --- Services ---
+export const servicesRelations = relations(services, ({ one, many }) => ({
+	tenant: one(tenants, {
+		fields: [services.tenantId],
+		references: [tenants.id]
+	}),
+	staffCapabilities: many(staffCapabilities),
+	appointments: many(appointments)
+}));
+
+// --- Staff ---
+export const staffRelations = relations(staff, ({ one, many }) => ({
+	tenant: one(tenants, {
+		fields: [staff.tenantId],
+		references: [tenants.id]
+	}),
+	capabilities: many(staffCapabilities),
+	appointments: many(appointments),
+	shifts: many(staffShifts)
+}));
+
+// --- Staff Capabilities ---
+export const staffCapabilitiesRelations = relations(staffCapabilities, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [staffCapabilities.tenantId],
+		references: [tenants.id]
+	}),
+	staff: one(staff, {
+		fields: [staffCapabilities.staffId],
+		references: [staff.id]
+	}),
+	service: one(services, {
+		fields: [staffCapabilities.serviceId],
+		references: [services.id]
+	})
+}));
+
+// --- Appointments ---
+export const appointmentsRelations = relations(appointments, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [appointments.tenantId],
+		references: [tenants.id]
+	}),
+	staff: one(staff, {
+		fields: [appointments.staffId],
+		references: [staff.id]
+	}),
+	service: one(services, {
+		fields: [appointments.serviceId],
+		references: [services.id]
+	})
+}));
+
+// --- Studio Hours ---
+export const studioHoursRelations = relations(studioHours, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [studioHours.tenantId],
+		references: [tenants.id]
+	})
+}));
+
+// --- Holidays ---
+export const holidaysRelations = relations(holidays, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [holidays.tenantId],
+		references: [tenants.id]
+	})
+}));
+
+// --- Staff Shifts ---
+export const staffShiftsRelations = relations(staffShifts, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [staffShifts.tenantId],
+		references: [tenants.id]
+	}),
+	staff: one(staff, {
+		fields: [staffShifts.staffId],
+		references: [staff.id]
+	})
+}));
