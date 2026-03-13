@@ -11,7 +11,7 @@
 - 🔄 **M003:** Notifications, Payments & Launch Readiness
 
 ## Recent Decisions
-- D093: pg-boss v12 API uses named export, createQueue required, fetch returns array, cancel(queue, id)
+- None recorded
 
 ## Blockers
 - None
