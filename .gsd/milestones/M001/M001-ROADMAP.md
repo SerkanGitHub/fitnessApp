@@ -72,7 +72,7 @@ This milestone is complete only when all are true:
 - [x] **S05: Admin Dashboard — Services & Staff** `risk:medium` `depends:[S02,S03]`
   > After this: Admin can manage services, staff, capabilities, shifts, studio hours, and holidays through a web dashboard UI. Mobile-responsive with premium styling.
 
-- [ ] **S06: Admin Dashboard — Appointments & Calendar** `risk:medium` `depends:[S04,S05]`
+- [x] **S06: Admin Dashboard — Appointments & Calendar** `risk:medium` `depends:[S04,S05]`
   > After this: Admin can view appointments on a calendar, create new appointments, reschedule and cancel existing ones, and see walk-in slot availability — all through the web dashboard.
 
 ## Boundary Map

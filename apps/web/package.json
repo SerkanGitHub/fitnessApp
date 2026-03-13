@@ -13,7 +13,9 @@
 		"paraglide:compile": "paraglide-js compile --outdir src/lib/paraglide"
 	},
 	"dependencies": {
+		"@internationalized/date": "^3.12.0",
 		"@repo/db": "workspace:*",
+		"bits-ui": "^2.16.3",
 		"drizzle-orm": "^0.44.7",
 		"sveltekit-superforms": "^2.30.0",
 		"zod": "^4.3.6"
