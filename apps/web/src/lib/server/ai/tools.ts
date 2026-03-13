@@ -14,7 +14,8 @@ import {
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
-	cancelAppointmentParams
+	cancelAppointmentParams,
+	showCalendarParams
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
 import { getServices, getServiceById } from '../services/index';
@@ -80,6 +81,12 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
 			parameters: cancelAppointmentParams
+		}),
+		zodFunction({
+			name: 'show_calendar',
+			description:
+				'Show an interactive calendar with available time slots. Call when the customer asks to see the calendar, says "show me available times", or when the conversation hasn\'t converged on a specific slot after 2-3 turns. Pre-filters by service/staff if known from the conversation.',
+			parameters: showCalendarParams
 		})
 	];
 }
@@ -158,6 +165,12 @@ export async function executeToolCall(
 					tenantId,
 					args as { appointmentId: string },
 					customerContext
+				);
+			case 'show_calendar':
+				return await handleShowCalendar(
+					db,
+					tenantId,
+					args as { serviceId?: string | null; staffId?: string | null; date?: string | null }
 				);
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
@@ -550,4 +563,85 @@ async function handleCancelAppointment(
 		}
 		throw err;
 	}
+}
+
+// ---------------------------------------------------------------------------
+// Calendar fallback handler (S04)
+// ---------------------------------------------------------------------------
+
+async function handleShowCalendar(
+	db: Database,
+	tenantId: string,
+	args: { serviceId?: string | null; staffId?: string | null; date?: string | null }
+): Promise<ToolResult> {
+	// Resolve date — default to today if omitted or null
+	const today = new Date().toISOString().slice(0, 10);
+	const baseDate = args.date ?? today;
+
+	// Compute +1 and +2 days from base date
+	const baseDateObj = new Date(baseDate + 'T00:00:00Z');
+	const date1 = new Date(baseDateObj);
+	date1.setUTCDate(date1.getUTCDate() + 1);
+	const date2 = new Date(baseDateObj);
+	date2.setUTCDate(date2.getUTCDate() + 2);
+
+	const dateStrings = [
+		baseDate,
+		date1.toISOString().slice(0, 10),
+		date2.toISOString().slice(0, 10)
+	];
+
+	// Fetch slots for all 3 dates in parallel
+	const serviceId = args.serviceId ?? undefined;
+	const staffId = args.staffId ?? undefined;
+
+	const [slotsDay0, slotsDay1, slotsDay2, allServices, allStaff] = await Promise.all([
+		getAvailableSlots(db, tenantId, dateStrings[0], serviceId, staffId),
+		getAvailableSlots(db, tenantId, dateStrings[1], serviceId, staffId),
+		getAvailableSlots(db, tenantId, dateStrings[2], serviceId, staffId),
+		getServices(db, tenantId),
+		getStaff(db, tenantId)
+	]);
+
+	// Build a staff name cache from the full staff list
+	const staffNameMap = new Map(allStaff.map((s) => [s.id, s.name]));
+
+	// Enrich slots with staff names for each day
+	function enrichSlots(slots: Awaited<ReturnType<typeof getAvailableSlots>>) {
+		return slots.map((slot) => ({
+			staffId: slot.staffId,
+			staffName: staffNameMap.get(slot.staffId) ?? 'Unknown',
+			startTime: slot.startTime.toISOString(),
+			endTime: slot.endTime.toISOString()
+		}));
+	}
+
+	const dates = [
+		{ date: dateStrings[0], slots: enrichSlots(slotsDay0) },
+		{ date: dateStrings[1], slots: enrichSlots(slotsDay1) },
+		{ date: dateStrings[2], slots: enrichSlots(slotsDay2) }
+	];
+
+	return {
+		success: true,
+		data: {
+			dates,
+			services: allServices.map((s) => ({
+				id: s.id,
+				name: s.name,
+				durationMinutes: s.durationMinutes,
+				price: s.price,
+				currency: s.currency
+			})),
+			staff: allStaff.map((s) => ({
+				id: s.id,
+				name: s.name
+			})),
+			preSelected: {
+				serviceId: args.serviceId ?? undefined,
+				staffId: args.staffId ?? undefined,
+				date: baseDate
+			}
+		}
+	};
 }

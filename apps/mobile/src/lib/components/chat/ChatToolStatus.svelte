@@ -20,7 +20,8 @@
 		create_appointment: () => m.chat_tool_create_appointment(),
 		list_my_appointments: () => m.chat_tool_list_my_appointments(),
 		reschedule_appointment: () => m.chat_tool_reschedule_appointment(),
-		cancel_appointment: () => m.chat_tool_cancel_appointment()
+		cancel_appointment: () => m.chat_tool_cancel_appointment(),
+		show_calendar: () => m.chat_tool_show_calendar()
 	};
 
 	const description = $derived(toolDescriptions[toolName]?.() ?? `${toolName}...`);

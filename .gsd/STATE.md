@@ -1,8 +1,8 @@
 # GSD State
 
 **Active Milestone:** M002 — Conversational AI & Customer App
-**Active Slice:** S04 — Visual Calendar Fallback
-**Phase:** planning
+**Active Slice:** None
+**Phase:** completing-milestone
 **Requirements Status:** 31 active · 0 validated · 5 deferred · 0 out of scope
 
 ## Milestone Registry
@@ -17,4 +17,4 @@
 - None
 
 ## Next Action
-Plan slice S04 (Visual Calendar Fallback).
+All slices complete in M002. Write milestone summary.

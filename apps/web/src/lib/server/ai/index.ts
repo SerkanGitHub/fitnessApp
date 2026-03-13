@@ -20,7 +20,8 @@ import {
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
-	cancelAppointmentParams
+	cancelAppointmentParams,
+	showCalendarParams
 } from './tool-schemas';
 import type { ChatStreamEvent } from './types';
 
@@ -149,6 +150,16 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 			function: async (args: { appointmentId: string }) => {
 				const result = await executeToolCall(db, tenantId, 'cancel_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'cancel_appointment' });
+			}
+		}),
+		zodFunction({
+			name: 'show_calendar',
+			description:
+				'Show an interactive calendar with available time slots. Call when the customer asks to see the calendar, says "show me available times", or when the conversation hasn\'t converged on a specific slot after 2-3 turns. Pre-filters by service/staff if known from the conversation.',
+			parameters: showCalendarParams,
+			function: async (args: { serviceId?: string | null; staffId?: string | null; date?: string | null }) => {
+				const result = await executeToolCall(db, tenantId, 'show_calendar', args);
+				return JSON.stringify({ ...result, _toolName: 'show_calendar' });
 			}
 		})
 	];

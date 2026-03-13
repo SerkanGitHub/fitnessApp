@@ -1,12 +1,21 @@
 <script lang="ts">
-	import { mobileFetchStream } from '$lib/api';
+	import { mobileFetchStream, mobileFetchJSON } from '$lib/api';
 	import { getTenantContext } from '$lib/tenant-context';
 	import { getCustomerContext } from '$lib/customer-context';
 	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime.js';
 	import ChatMessage from '$lib/components/chat/ChatMessage.svelte';
 	import ChatInput from '$lib/components/chat/ChatInput.svelte';
+	import CalendarSlotPicker from '$lib/components/chat/CalendarSlotPicker.svelte';
 	import { ScrollArea } from '@repo/ui/components/ui/scroll-area';
-	import type { ChatMessageData, StreamEvent } from '$lib/components/chat/types';
+	import type {
+		ChatMessageData,
+		StreamEvent,
+		CalendarContext,
+		CalendarBookParams,
+		CalendarService,
+		CalendarStaff
+	} from '$lib/components/chat/types';
 
 	const tenant = getTenantContext();
 	const customerCtx = getCustomerContext();
@@ -15,6 +24,18 @@
 	let isLoading = $state(false);
 	let sessionId = $state<string | null>(null);
 	let scrollViewport = $state<HTMLElement | null>(null);
+
+	// ---------------------------------------------------------------------------
+	// Calendar state (S04)
+	// ---------------------------------------------------------------------------
+	let calendarOpen = $state(false);
+	let calendarContext = $state<CalendarContext>({
+		services: [],
+		staff: [],
+		preSelected: {}
+	});
+	/** Incremented when availability should be re-fetched (e.g. after SLOT_CONFLICT). */
+	let calendarReloadSignal = $state(0);
 
 	// Unique message ID counter
 	let nextId = 0;
@@ -54,6 +75,98 @@
 		scrollTrigger; // track dependency
 		scrollToBottom();
 	});
+
+	// ---------------------------------------------------------------------------
+	// Calendar handlers (S04)
+	// ---------------------------------------------------------------------------
+
+	/**
+	 * Handle the AI tool result for show_calendar:
+	 * extract data and open the calendar drawer.
+	 */
+	function handleShowCalendarResult(result: unknown) {
+		const data = result as {
+			dates?: unknown[];
+			services?: CalendarService[];
+			staff?: CalendarStaff[];
+			preSelected?: { serviceId?: string; staffId?: string; date?: string };
+		};
+
+		calendarContext = {
+			services: data.services ?? [],
+			staff: data.staff ?? [],
+			preSelected: {
+				serviceId: data.preSelected?.serviceId,
+				staffId: data.preSelected?.staffId,
+				date: data.preSelected?.date
+			}
+		};
+		calendarOpen = true;
+	}
+
+	/**
+	 * User-initiated calendar open (tap on calendar icon).
+	 * Fetches services and staff lists if not already cached.
+	 */
+	async function handleCalendarButtonTap() {
+		// If we already have context from a previous AI call, reuse it
+		if (calendarContext.services.length > 0) {
+			calendarContext = { ...calendarContext, preSelected: {} };
+			calendarOpen = true;
+			return;
+		}
+
+		try {
+			const [services, staff] = await Promise.all([
+				mobileFetchJSON<CalendarService[]>(
+					'/api/services',
+					tenant.id,
+					{},
+					customerCtx.deviceToken
+				),
+				mobileFetchJSON<CalendarStaff[]>(
+					'/api/staff',
+					tenant.id,
+					{},
+					customerCtx.deviceToken
+				)
+			]);
+
+			calendarContext = {
+				services,
+				staff,
+				preSelected: {}
+			};
+			calendarOpen = true;
+		} catch (err) {
+			console.error('[chat] Failed to load calendar data:', err);
+		}
+	}
+
+	/**
+	 * Handle booking from the calendar slot picker.
+	 * Sends a booking instruction to the chat (T03 will implement the actual booking).
+	 */
+	function handleCalendarBook(params: CalendarBookParams) {
+		calendarOpen = false;
+
+		// Format the time for display
+		const startTime = new Date(params.startTime);
+		const timeStr = startTime.toLocaleTimeString(getLocale(), {
+			hour: '2-digit',
+			minute: '2-digit',
+			hour12: false
+		});
+
+		// Send a user message instructing the AI to create the booking
+		const bookingMessage = m.calendar_booking_message({
+			serviceName: params.serviceName,
+			staffName: params.staffName,
+			date: params.date,
+			time: timeStr
+		});
+		handleSend(bookingMessage);
+	}
 
 	/**
 	 * Handle sending a user message.
@@ -114,6 +227,20 @@
 						assistantMsg.toolStatuses = assistantMsg.toolStatuses.map((t) =>
 							t.name === event.name ? { ...t, status: 'complete' as const } : t
 						);
+						// S04: detect show_calendar tool result → open drawer
+						if (event.name === 'show_calendar' && event.result) {
+							const toolResult = event.result as { success?: boolean; data?: unknown };
+							if (toolResult.success && toolResult.data) {
+								handleShowCalendarResult(toolResult.data);
+							}
+						}
+						// S04/T03: detect create_appointment SLOT_CONFLICT → signal calendar reload
+						if (event.name === 'create_appointment' && event.result) {
+							const toolResult = event.result as { success?: boolean; code?: string };
+							if (!toolResult.success && toolResult.code === 'SLOT_CONFLICT') {
+								calendarReloadSignal++;
+							}
+						}
 						break;
 
 					case 'done':
@@ -157,5 +284,21 @@
 		</div>
 	</ScrollArea>
 
-	<ChatInput disabled={isLoading} onsend={handleSend} />
+	<ChatInput disabled={isLoading} onsend={handleSend} oncalendar={handleCalendarButtonTap} />
+
+	<CalendarSlotPicker
+		bind:open={calendarOpen}
+		tenantId={tenant.id}
+		deviceToken={customerCtx.deviceToken}
+		services={calendarContext.services}
+		staff={calendarContext.staff}
+		locale={getLocale()}
+		isAuthenticated={customerCtx.isAuthenticated}
+		bookingDisabled={isLoading}
+		reloadSignal={calendarReloadSignal}
+		preSelectedServiceId={calendarContext.preSelected.serviceId}
+		preSelectedStaffId={calendarContext.preSelected.staffId}
+		preSelectedDate={calendarContext.preSelected.date}
+		onbook={handleCalendarBook}
+	/>
 </div>

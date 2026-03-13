@@ -123,3 +123,28 @@ export const rescheduleAppointmentParams = z.object({
 export const cancelAppointmentParams = z.object({
 	appointmentId: z.string().uuid().describe('ID of the appointment to cancel.')
 });
+
+// ---------------------------------------------------------------------------
+// show_calendar — visual calendar fallback with optional pre-filters
+// ---------------------------------------------------------------------------
+
+export const showCalendarParams = z.object({
+	serviceId: z
+		.string()
+		.uuid()
+		.nullable()
+		.optional()
+		.describe('Pre-filter calendar by service. Omit or null to show all services.'),
+	staffId: z
+		.string()
+		.uuid()
+		.nullable()
+		.optional()
+		.describe('Pre-filter calendar by staff member. Omit or null to show all staff.'),
+	date: z
+		.string()
+		.regex(/^\d{4}-\d{2}-\d{2}$/)
+		.nullable()
+		.optional()
+		.describe('Initial date to show in YYYY-MM-DD format. Defaults to today if omitted or null.')
+});

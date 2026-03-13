@@ -1,14 +1,16 @@
 <script lang="ts">
 	import { Button } from '@repo/ui/components/ui/button';
 	import SendIcon from '@lucide/svelte/icons/send-horizontal';
+	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 	import { m } from '$lib/paraglide/messages';
 
 	interface Props {
 		disabled?: boolean;
 		onsend: (message: string) => void;
+		oncalendar?: () => void;
 	}
 
-	let { disabled = false, onsend }: Props = $props();
+	let { disabled = false, onsend, oncalendar }: Props = $props();
 
 	let inputValue = $state('');
 	let textareaRef = $state<HTMLTextAreaElement | null>(null);
@@ -56,6 +58,18 @@
 		class="border-input bg-muted/50 placeholder:text-muted-foreground focus-visible:ring-ring/50 flex-1 resize-none rounded-xl border px-4 py-2.5 text-sm leading-normal outline-none transition-shadow focus-visible:ring-2"
 		style="max-height: 6rem;"
 	></textarea>
+
+	{#if oncalendar}
+		<Button
+			size="icon"
+			variant="ghost"
+			onclick={oncalendar}
+			class="shrink-0 rounded-xl"
+			aria-label={m.calendar_open_aria_label()}
+		>
+			<CalendarDaysIcon class="size-4" />
+		</Button>
+	{/if}
 
 	<Button
 		size="icon"
