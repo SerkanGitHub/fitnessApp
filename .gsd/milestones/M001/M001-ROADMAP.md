@@ -69,7 +69,7 @@ This milestone is complete only when all are true:
 - [x] **S04: Scheduling Engine & Appointment API** `risk:high` `depends:[S01,S02,S03]`
   > After this: Available slots are computed correctly intersecting all constraints. Appointments can be booked, rescheduled, canceled with conflict prevention, buffer time, and walk-in awareness. Concurrent safety proven via parallel tests.
 
-- [ ] **S05: Admin Dashboard — Services & Staff** `risk:medium` `depends:[S02,S03]`
+- [x] **S05: Admin Dashboard — Services & Staff** `risk:medium` `depends:[S02,S03]`
   > After this: Admin can manage services, staff, capabilities, shifts, studio hours, and holidays through a web dashboard UI. Mobile-responsive with premium styling.
 
 - [ ] **S06: Admin Dashboard — Appointments & Calendar** `risk:medium` `depends:[S04,S05]`

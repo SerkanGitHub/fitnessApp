@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { z } from 'zod';
-import { uuidParamSchema } from '$lib/server/validation/schemas';
+import { uuidParamSchema } from '$lib/validation/schemas';
 
 // ---------------------------------------------------------------------------
 // Tenant Extraction
