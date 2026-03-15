@@ -12,10 +12,14 @@ import { zodFunction } from 'openai/helpers/zod';
 import type { Database } from '@repo/db/client';
 import { getOpenAIClient, CHAT_MODEL } from './client';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { buildSystemPrompt, type CustomerContext } from './system-prompt';
 =======
 import { buildSystemPrompt } from './system-prompt';
 >>>>>>> gsd/M002/S01
+=======
+import { buildSystemPrompt, type CustomerContext } from './system-prompt';
+>>>>>>> gsd/M002/S02
 import { executeToolCall } from './tools';
 import {
 	listServicesParams,
@@ -75,10 +79,14 @@ function applySlidingWindow(
  * feeds back to the model as the tool result.
  */
 <<<<<<< HEAD
+<<<<<<< HEAD
 function buildRunnableTools(db: Database, tenantId: string, customerContext?: CustomerContext) {
 =======
 function buildRunnableTools(db: Database, tenantId: string) {
 >>>>>>> gsd/M002/S01
+=======
+function buildRunnableTools(db: Database, tenantId: string, customerContext?: CustomerContext) {
+>>>>>>> gsd/M002/S02
 	return [
 		zodFunction({
 			name: 'list_services',
@@ -124,6 +132,7 @@ function buildRunnableTools(db: Database, tenantId: string) {
 				customerPhone?: string | null;
 				bufferMinutes?: number | null;
 			}) => {
+<<<<<<< HEAD
 <<<<<<< HEAD
 				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
@@ -176,6 +185,9 @@ function buildRunnableTools(db: Database, tenantId: string) {
 			}
 =======
 				const result = await executeToolCall(db, tenantId, 'create_appointment', args);
+=======
+				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
+>>>>>>> gsd/M002/S02
 				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
 			}
 >>>>>>> gsd/M002/S01
@@ -203,15 +215,20 @@ function buildRunnableTools(db: Database, tenantId: string) {
  * @param tenantName - Business name for the system prompt
  * @param locale - Optional locale hint
 <<<<<<< HEAD
+<<<<<<< HEAD
  * @param customerContext - Optional authenticated customer data for personalization
 =======
 >>>>>>> gsd/M002/S01
+=======
+ * @param customerContext - Optional authenticated customer data for personalization
+>>>>>>> gsd/M002/S02
  */
 export async function* handleChatTurn(
 	db: Database,
 	tenantId: string,
 	messages: ChatCompletionMessageParam[],
 	tenantName: string,
+<<<<<<< HEAD
 <<<<<<< HEAD
 	locale?: string,
 	customerContext?: CustomerContext
@@ -228,6 +245,15 @@ export async function* handleChatTurn(
 	// Build system prompt
 	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale);
 >>>>>>> gsd/M002/S01
+=======
+	locale?: string,
+	customerContext?: CustomerContext
+): AsyncGenerator<ChatStreamEvent> {
+	const currentDate = new Date().toISOString().slice(0, 10);
+
+	// Build system prompt (with customer context if authenticated)
+	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale, customerContext);
+>>>>>>> gsd/M002/S02
 	const systemMessage: ChatCompletionMessageParam = {
 		role: 'system',
 		content: systemPrompt
@@ -238,12 +264,17 @@ export async function* handleChatTurn(
 	const windowedMessages = applySlidingWindow(allMessages);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	// Build tools with function implementations (including customer context for appointment auto-population)
 	const tools = buildRunnableTools(db, tenantId, customerContext);
 =======
 	// Build tools with function implementations
 	const tools = buildRunnableTools(db, tenantId);
 >>>>>>> gsd/M002/S01
+=======
+	// Build tools with function implementations (including customer context for appointment auto-population)
+	const tools = buildRunnableTools(db, tenantId, customerContext);
+>>>>>>> gsd/M002/S02
 
 	// Get OpenAI client
 	let client;

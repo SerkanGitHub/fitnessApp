@@ -8,9 +8,13 @@ export { appointmentStatusEnum, appointments } from './appointments';
 export { studioHours, holidays, staffShifts } from './hours';
 export { chatSessions, chatMessages } from './chat';
 <<<<<<< HEAD
+<<<<<<< HEAD
 export { customers } from './customers';
 =======
 >>>>>>> gsd/M002/S01
+=======
+export { customers } from './customers';
+>>>>>>> gsd/M002/S02
 
 // Relations
 export {
@@ -24,9 +28,14 @@ export {
 	staffShiftsRelations,
 	chatSessionsRelations,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	chatMessagesRelations,
 	customersRelations
 =======
 	chatMessagesRelations
 >>>>>>> gsd/M002/S01
+=======
+	chatMessagesRelations,
+	customersRelations
+>>>>>>> gsd/M002/S02
 } from './relations';

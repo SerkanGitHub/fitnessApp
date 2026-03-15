@@ -43,6 +43,7 @@ export async function resolveTenant(slug: string): Promise<TenantInfo> {
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
  * Perform an API request with tenant ID injection and optional auth.
  *
  * @param path        - API path (e.g. `/api/services`)
@@ -56,29 +57,48 @@ export async function resolveTenant(slug: string): Promise<TenantInfo> {
  * @param tenantId - Tenant UUID to inject as `x-tenant-id` header
  * @param options  - Standard fetch RequestInit (method, body, headers, etc.)
 >>>>>>> gsd/M002/S01
+=======
+ * Perform an API request with tenant ID injection and optional auth.
+ *
+ * @param path        - API path (e.g. `/api/services`)
+ * @param tenantId    - Tenant UUID to inject as `x-tenant-id` header
+ * @param options     - Standard fetch RequestInit (method, body, headers, etc.)
+ * @param deviceToken - Optional device token for `x-device-token` auth header
+>>>>>>> gsd/M002/S02
  * @returns The fetch Response object
  */
 export async function mobileFetch(
 	path: string,
 	tenantId: string,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	options: RequestInit = {},
 	deviceToken?: string | null
 =======
 	options: RequestInit = {}
 >>>>>>> gsd/M002/S01
+=======
+	options: RequestInit = {},
+	deviceToken?: string | null
+>>>>>>> gsd/M002/S02
 ): Promise<Response> {
 	const headers = new Headers(options.headers);
 	headers.set('x-tenant-id', tenantId);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
 	// Inject device token for authenticated requests
 	if (deviceToken) {
 		headers.set('x-device-token', deviceToken);
 	}
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02
 	// Default to JSON content type for mutation requests
 	if (options.body && !headers.has('Content-Type')) {
 		headers.set('Content-Type', 'application/json');
@@ -98,6 +118,7 @@ export async function mobileFetchJSON<T = unknown>(
 	path: string,
 	tenantId: string,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	options: RequestInit = {},
 	deviceToken?: string | null
 ): Promise<T> {
@@ -107,6 +128,12 @@ export async function mobileFetchJSON<T = unknown>(
 ): Promise<T> {
 	const res = await mobileFetch(path, tenantId, options);
 >>>>>>> gsd/M002/S01
+=======
+	options: RequestInit = {},
+	deviceToken?: string | null
+): Promise<T> {
+	const res = await mobileFetch(path, tenantId, options, deviceToken);
+>>>>>>> gsd/M002/S02
 	const body = await res.json();
 
 	if (!res.ok) {
@@ -126,20 +153,27 @@ export async function mobileFetchJSON<T = unknown>(
  * streaming endpoint.
  *
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
  * @param path        - API path (e.g. `/api/chat`)
  * @param tenantId    - Tenant UUID
  * @param options     - Standard fetch RequestInit
  * @param deviceToken - Optional device token for `x-device-token` auth header
+<<<<<<< HEAD
 =======
  * @param path     - API path (e.g. `/api/chat`)
  * @param tenantId - Tenant UUID
  * @param options  - Standard fetch RequestInit
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02
  * @yields Parsed JSON objects from each line of the stream
  */
 export async function* mobileFetchStream<T = unknown>(
 	path: string,
 	tenantId: string,
+<<<<<<< HEAD
 <<<<<<< HEAD
 	options: RequestInit = {},
 	deviceToken?: string | null
@@ -150,6 +184,12 @@ export async function* mobileFetchStream<T = unknown>(
 ): AsyncGenerator<T, void, undefined> {
 	const res = await mobileFetch(path, tenantId, options);
 >>>>>>> gsd/M002/S01
+=======
+	options: RequestInit = {},
+	deviceToken?: string | null
+): AsyncGenerator<T, void, undefined> {
+	const res = await mobileFetch(path, tenantId, options, deviceToken);
+>>>>>>> gsd/M002/S02
 
 	if (!res.ok) {
 		const body = await res.json().catch(() => ({ error: 'Unknown error' }));
@@ -194,6 +234,9 @@ export async function* mobileFetchStream<T = unknown>(
 	}
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
 
 /** Bound fetch functions returned by createAuthenticatedFetch. */
 export interface AuthenticatedFetch {
@@ -227,5 +270,8 @@ export function createAuthenticatedFetch(
 			mobileFetchStream<T>(path, tenantId, options, deviceToken)
 	};
 }
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02

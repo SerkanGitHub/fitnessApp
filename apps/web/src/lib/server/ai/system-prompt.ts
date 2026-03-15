@@ -57,6 +57,9 @@ function formatDate(d: Date): string {
 
 // ---------------------------------------------------------------------------
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
 // Customer context type for authenticated customers
 // ---------------------------------------------------------------------------
 
@@ -107,8 +110,11 @@ function buildCustomerSection(ctx: CustomerContext): string {
 }
 
 // ---------------------------------------------------------------------------
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02
 // System prompt builder
 // ---------------------------------------------------------------------------
 
@@ -119,19 +125,28 @@ function buildCustomerSection(ctx: CustomerContext): string {
  * @param currentDate - Current date in YYYY-MM-DD format (for date resolution context)
  * @param locale - Optional locale hint (e.g., 'de', 'en'). If omitted, AI auto-detects.
 <<<<<<< HEAD
+<<<<<<< HEAD
  * @param customerContext - Optional authenticated customer data for personalization
 =======
 >>>>>>> gsd/M002/S01
+=======
+ * @param customerContext - Optional authenticated customer data for personalization
+>>>>>>> gsd/M002/S02
  */
 export function buildSystemPrompt(
 	tenantName: string,
 	currentDate: string,
+<<<<<<< HEAD
 <<<<<<< HEAD
 	locale?: string,
 	customerContext?: CustomerContext
 =======
 	locale?: string
 >>>>>>> gsd/M002/S01
+=======
+	locale?: string,
+	customerContext?: CustomerContext
+>>>>>>> gsd/M002/S02
 ): string {
 	const localeHint = locale
 		? `The customer's preferred language is ${locale === 'de' ? 'German' : locale === 'en' ? 'English' : locale === 'fr' ? 'French' : locale === 'es' ? 'Spanish' : locale === 'it' ? 'Italian' : locale}. Respond in that language.`
@@ -156,6 +171,7 @@ When the customer mentions a relative date, calculate the specific YYYY-MM-DD da
 - NEVER confirm a booking without actually calling create_appointment and receiving a successful result.
 - If a tool call fails, explain the error honestly to the customer.
 <<<<<<< HEAD
+<<<<<<< HEAD
 ${customerContext ? buildCustomerSection(customerContext) : ''}
 ## Conversation Flow
 Guide the customer through booking step by step:
@@ -167,15 +183,23 @@ Guide the customer through booking step by step:
 6. **Book**: Only after explicit confirmation, call create_appointment.${customerContext ? ` Use the customer's known name and phone — do not ask for these.` : ''}
 =======
 
+=======
+${customerContext ? buildCustomerSection(customerContext) : ''}
+>>>>>>> gsd/M002/S02
 ## Conversation Flow
 Guide the customer through booking step by step:
-1. **Service**: What service do they need? If unclear, call list_services and present options.
-2. **Staff preference**: Any preferred stylist? Optional — skip if the customer has no preference.
+1. **Service**: What service do they need? If unclear, call list_services and present options.${customerContext?.preferredServiceName ? ` If they say "the usual" or similar, suggest ${customerContext.preferredServiceName}.` : ''}
+2. **Staff preference**: Any preferred stylist? Optional — skip if the customer has no preference.${customerContext?.preferredStaffName ? ` You may suggest ${customerContext.preferredStaffName} since that's who they usually book with.` : ''}
 3. **When**: What date/time? Resolve relative dates, then call check_availability.
 4. **Confirm**: Present the specific slot (staff name, time, service) and ask for confirmation.
+<<<<<<< HEAD
 5. **Customer name**: Before booking, you MUST collect the customer's full name. Ask if not provided.
 6. **Book**: Only after explicit confirmation, call create_appointment.
 >>>>>>> gsd/M002/S01
+=======
+5. **Customer name**: ${customerContext ? `Already known: ${customerContext.name}. Do NOT ask for their name again.` : 'Before booking, you MUST collect the customer\'s full name. Ask if not provided.'}
+6. **Book**: Only after explicit confirmation, call create_appointment.${customerContext ? ` Use the customer's known name and phone — do not ask for these.` : ''}
+>>>>>>> gsd/M002/S02
 
 ## Behavior
 - Be conversational but efficient. Don't overwhelm with too many options at once.

@@ -48,6 +48,20 @@
 =======
 	"app_title": "CUTTIME",
 	"app_description": "Il tuo assistente intelligente per le prenotazioni",
+	"auth_phone_title": "Benvenuto su CUTTIME",
+	"auth_phone_description": "Inserisca il suo numero di telefono per accedere.",
+	"auth_phone_placeholder": "+49 151 12345678",
+	"auth_phone_submit": "Richiedi codice",
+	"auth_phone_submitting": "Invio del codice...",
+	"auth_otp_title": "Inserire il codice",
+	"auth_otp_description": "Abbiamo inviato un codice a 6 cifre a {phone}.",
+	"auth_otp_resend": "Rinvia codice",
+	"auth_otp_resend_countdown": "Rinviare tra {seconds} secondi",
+	"auth_otp_back": "Usare un altro numero",
+	"auth_otp_verifying": "Verifica del codice...",
+	"auth_error_rate_limited": "Troppi tentativi. Per favore, attenda {seconds} secondi.",
+	"auth_error_invalid_code": "Codice non valido. Per favore, riprovi.",
+	"auth_error_generic": "Si è verificato un errore. Per favore, riprovi.",
 	"chat_input_placeholder": "Scrivi un messaggio...",
 	"chat_send_aria_label": "Invia messaggio",
 	"chat_welcome_greeting": "Ciao! Come posso aiutarla? Può chiedermi informazioni sui nostri servizi o prenotare un appuntamento direttamente.",
@@ -58,6 +72,12 @@
 	"chat_error_generic": "Mi dispiace, si è verificato un errore. Per favore, riprovi.",
 	"chat_error_connection": "Errore di connessione. Verifichi la connessione internet e riprovi.",
 	"chat_connection_error_title": "Errore di connessione",
+<<<<<<< HEAD
 	"chat_messages_aria_label": "Messaggi della chat"
 >>>>>>> gsd/M002/S01
+=======
+	"chat_messages_aria_label": "Messaggi della chat",
+	"chat_auth_required_title": "Accesso richiesto",
+	"chat_auth_required_description": "Per favore, acceda con il suo numero di telefono per continuare."
+>>>>>>> gsd/M002/S02
 }

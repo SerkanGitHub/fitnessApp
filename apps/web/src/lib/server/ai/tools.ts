@@ -22,7 +22,11 @@ import type { CustomerContext } from './system-prompt';
 =======
 	createAppointmentParams
 } from './tool-schemas';
+<<<<<<< HEAD
 >>>>>>> gsd/M002/S01
+=======
+import type { CustomerContext } from './system-prompt';
+>>>>>>> gsd/M002/S02
 import { getServices, getServiceById } from '../services/index';
 import { getStaff, getStaffForService, getStaffById } from '../staff/index';
 import { getAvailableSlots } from '../scheduling/index';
@@ -127,11 +131,16 @@ export async function executeToolCall(
 	tenantId: string,
 	toolName: string,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	args: Record<string, unknown>,
 	customerContext?: CustomerContext
 =======
 	args: Record<string, unknown>
 >>>>>>> gsd/M002/S01
+=======
+	args: Record<string, unknown>,
+	customerContext?: CustomerContext
+>>>>>>> gsd/M002/S02
 ): Promise<ToolResult> {
 	try {
 		switch (toolName) {
@@ -157,6 +166,7 @@ export async function executeToolCall(
 						customerName: string;
 						customerPhone?: string;
 						bufferMinutes?: number;
+<<<<<<< HEAD
 <<<<<<< HEAD
 					},
 					customerContext
@@ -191,6 +201,10 @@ export async function executeToolCall(
 =======
 					}
 >>>>>>> gsd/M002/S01
+=======
+					},
+					customerContext
+>>>>>>> gsd/M002/S02
 				);
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
@@ -301,6 +315,7 @@ async function handleCreateAppointment(
 		customerPhone?: string | null;
 		bufferMinutes?: number | null;
 <<<<<<< HEAD
+<<<<<<< HEAD
 	},
 	customerContext?: CustomerContext
 ): Promise<ToolResult> {
@@ -315,21 +330,38 @@ async function handleCreateAppointment(
 ): Promise<ToolResult> {
 	try {
 >>>>>>> gsd/M002/S01
+=======
+	},
+	customerContext?: CustomerContext
+): Promise<ToolResult> {
+	try {
+		// When customer is authenticated, auto-populate name and phone from their profile
+		const effectiveName = customerContext?.name ?? args.customerName;
+		const effectivePhone = customerContext?.phone ?? args.customerPhone ?? undefined;
+		const effectiveCustomerId = customerContext?.customerId ?? undefined;
+
+>>>>>>> gsd/M002/S02
 		const appointment = await createAppointment(db, tenantId, {
 			staffId: args.staffId,
 			serviceId: args.serviceId,
 			startTime: new Date(args.startTime),
 			endTime: new Date(args.endTime),
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
 			customerName: effectiveName,
 			customerPhone: effectivePhone,
 			bufferMinutes: args.bufferMinutes ?? 0,
 			customerId: effectiveCustomerId
+<<<<<<< HEAD
 =======
 			customerName: args.customerName,
 			customerPhone: args.customerPhone ?? undefined,
 			bufferMinutes: args.bufferMinutes ?? 0
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02
 		});
 
 		// Enrich with human-readable names

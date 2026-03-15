@@ -55,9 +55,13 @@ export type CreateAppointmentInput = {
 	customerName: string;
 	customerPhone?: string;
 <<<<<<< HEAD
+<<<<<<< HEAD
 	customerId?: string;
 =======
 >>>>>>> gsd/M001/S04
+=======
+	customerId?: string;
+>>>>>>> gsd/M002/S02
 	startTime: Date;
 	endTime: Date;
 	bufferMinutes?: number;
@@ -148,9 +152,13 @@ export async function createAppointment(
 		customerName,
 		customerPhone,
 <<<<<<< HEAD
+<<<<<<< HEAD
 		customerId,
 =======
 >>>>>>> gsd/M001/S04
+=======
+		customerId,
+>>>>>>> gsd/M002/S02
 		startTime,
 		endTime,
 		bufferMinutes = 0,
@@ -233,9 +241,13 @@ export async function createAppointment(
 				customerName,
 				customerPhone: customerPhone ?? null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 				customerId: customerId ?? null,
 =======
 >>>>>>> gsd/M001/S04
+=======
+				customerId: customerId ?? null,
+>>>>>>> gsd/M002/S02
 				startTime,
 				endTime,
 				status: 'scheduled',

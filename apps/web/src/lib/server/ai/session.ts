@@ -146,6 +146,9 @@ export async function saveAssistantMessage(
 	return msg;
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S02
 
 // ---------------------------------------------------------------------------
 // Customer Linking
@@ -170,5 +173,8 @@ export async function linkSessionToCustomer(
 		.set({ customerId })
 		.where(eq(chatSessions.id, sessionId));
 }
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S02
