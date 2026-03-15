@@ -13,12 +13,16 @@
 		"paraglide:compile": "paraglide-js compile --outdir src/lib/paraglide"
 	},
 	"dependencies": {
+<<<<<<< HEAD
 		"@internationalized/date": "^3.12.0",
 		"@repo/db": "workspace:*",
 		"bits-ui": "^2.16.3",
 		"drizzle-orm": "^0.44.7",
 		"openai": "^6.27.0",
 		"sveltekit-superforms": "^2.30.0",
+=======
+		"@repo/db": "workspace:*",
+>>>>>>> gsd/M001/S02
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {
