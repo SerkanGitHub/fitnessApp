@@ -22,8 +22,13 @@ import {
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
+<<<<<<< HEAD
 	cancelAppointmentParams
 >>>>>>> gsd/M002/S03
+=======
+	cancelAppointmentParams,
+	showCalendarParams
+>>>>>>> gsd/M002/S04
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
 =======
@@ -112,16 +117,22 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
 			parameters: cancelAppointmentParams
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 		}),
 		zodFunction({
 			name: 'show_calendar',
 			description:
 				'Show an interactive calendar with available time slots. Call when the customer asks to see the calendar, says "show me available times", or when the conversation hasn\'t converged on a specific slot after 2-3 turns. Pre-filters by service/staff if known from the conversation.',
 			parameters: showCalendarParams
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
 		})
 	];
 }
@@ -213,11 +224,15 @@ export async function executeToolCall(
 					customerContext
 				);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 			case 'show_calendar':
 				return await handleShowCalendar(
 					db,
 					tenantId,
 					args as { serviceId?: string | null; staffId?: string | null; date?: string | null }
+<<<<<<< HEAD
 =======
 					}
 >>>>>>> gsd/M002/S01
@@ -228,6 +243,9 @@ export async function executeToolCall(
 				);
 =======
 >>>>>>> gsd/M002/S03
+=======
+				);
+>>>>>>> gsd/M002/S04
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
 		}
@@ -655,6 +673,9 @@ async function handleCancelAppointment(
 	}
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 
 // ---------------------------------------------------------------------------
 // Calendar fallback handler (S04)
@@ -736,7 +757,10 @@ async function handleShowCalendar(
 		}
 	};
 }
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04

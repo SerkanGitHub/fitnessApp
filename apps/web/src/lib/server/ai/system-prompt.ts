@@ -222,6 +222,9 @@ If the customer wants to reschedule or cancel:
 5. NEVER reschedule or cancel without explicit customer confirmation.
 6. If the customer is not authenticated, tell them to verify their phone number first.
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 7. Past, completed, or cancelled appointments cannot be modified.
 
 ## Calendar Fallback
@@ -231,10 +234,13 @@ Call \`show_calendar\` to display an interactive visual calendar when:
 3. The customer expresses constraints that are better served by visual selection (e.g. "I need something between Tuesday and Thursday, not too early, not too late").
 Pass any known serviceId and/or staffId from the conversation context so the calendar pre-filters results. Omit the date parameter to default to today, or pass a specific date if the customer mentioned one.
 After calling show_calendar, briefly tell the customer they can pick a slot from the calendar that appeared.`;
+<<<<<<< HEAD
 =======
 - Always include the customer's name in the booking confirmation message.`;
 >>>>>>> gsd/M002/S01
 =======
 7. Past, completed, or cancelled appointments cannot be modified.`;
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
 }

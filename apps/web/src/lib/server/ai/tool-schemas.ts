@@ -128,6 +128,9 @@ export const cancelAppointmentParams = z.object({
 	appointmentId: z.string().uuid().describe('ID of the appointment to cancel.')
 });
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 
 // ---------------------------------------------------------------------------
 // show_calendar — visual calendar fallback with optional pre-filters
@@ -153,7 +156,10 @@ export const showCalendarParams = z.object({
 		.optional()
 		.describe('Initial date to show in YYYY-MM-DD format. Defaults to today if omitted or null.')
 });
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04

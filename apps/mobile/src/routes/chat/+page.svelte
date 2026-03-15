@@ -1,5 +1,6 @@
 <script lang="ts">
 <<<<<<< HEAD
+<<<<<<< HEAD
 	import { mobileFetchStream, mobileFetchJSON } from '$lib/api';
 	import { getTenantContext } from '$lib/tenant-context';
 	import { getCustomerContext } from '$lib/customer-context';
@@ -22,13 +23,25 @@
 	const customerCtx = getCustomerContext();
 =======
 	import { mobileFetchStream } from '$lib/api';
+=======
+	import { mobileFetchStream, mobileFetchJSON } from '$lib/api';
+>>>>>>> gsd/M002/S04
 	import { getTenantContext } from '$lib/tenant-context';
 	import { getCustomerContext } from '$lib/customer-context';
 	import { m } from '$lib/paraglide/messages';
+	import { getLocale } from '$lib/paraglide/runtime.js';
 	import ChatMessage from '$lib/components/chat/ChatMessage.svelte';
 	import ChatInput from '$lib/components/chat/ChatInput.svelte';
+	import CalendarSlotPicker from '$lib/components/chat/CalendarSlotPicker.svelte';
 	import { ScrollArea } from '@repo/ui/components/ui/scroll-area';
-	import type { ChatMessageData, StreamEvent } from '$lib/components/chat/types';
+	import type {
+		ChatMessageData,
+		StreamEvent,
+		CalendarContext,
+		CalendarBookParams,
+		CalendarService,
+		CalendarStaff
+	} from '$lib/components/chat/types';
 
 	const tenant = getTenantContext();
 <<<<<<< HEAD
@@ -43,6 +56,9 @@
 	let scrollViewport = $state<HTMLElement | null>(null);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 	// ---------------------------------------------------------------------------
 	// Calendar state (S04)
 	// ---------------------------------------------------------------------------
@@ -55,8 +71,11 @@
 	/** Incremented when availability should be re-fetched (e.g. after SLOT_CONFLICT). */
 	let calendarReloadSignal = $state(0);
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S04
 	// Unique message ID counter
 	let nextId = 0;
 	function genId(): string {
@@ -97,6 +116,9 @@
 	});
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 	// ---------------------------------------------------------------------------
 	// Calendar handlers (S04)
 	// ---------------------------------------------------------------------------
@@ -189,8 +211,11 @@
 		handleSend(bookingMessage);
 	}
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S04
 	/**
 	 * Handle sending a user message.
 	 * Creates user bubble, streams AI response, updates UI incrementally.
@@ -259,6 +284,9 @@
 							t.name === event.name ? { ...t, status: 'complete' as const } : t
 						);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 						// S04: detect show_calendar tool result → open drawer
 						if (event.name === 'show_calendar' && event.result) {
 							const toolResult = event.result as { success?: boolean; data?: unknown };
@@ -273,8 +301,11 @@
 								calendarReloadSignal++;
 							}
 						}
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S04
 						break;
 
 					case 'done':
@@ -319,6 +350,9 @@
 	</ScrollArea>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 	<ChatInput disabled={isLoading} onsend={handleSend} oncalendar={handleCalendarButtonTap} />
 
 	<CalendarSlotPicker
@@ -336,7 +370,10 @@
 		preSelectedDate={calendarContext.preSelected.date}
 		onbook={handleCalendarBook}
 	/>
+<<<<<<< HEAD
 =======
 	<ChatInput disabled={isLoading} onsend={handleSend} />
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S04
 </div>

@@ -31,8 +31,13 @@
 		create_appointment: () => m.chat_tool_create_appointment(),
 		list_my_appointments: () => m.chat_tool_list_my_appointments(),
 		reschedule_appointment: () => m.chat_tool_reschedule_appointment(),
+<<<<<<< HEAD
 		cancel_appointment: () => m.chat_tool_cancel_appointment()
 >>>>>>> gsd/M002/S03
+=======
+		cancel_appointment: () => m.chat_tool_cancel_appointment(),
+		show_calendar: () => m.chat_tool_show_calendar()
+>>>>>>> gsd/M002/S04
 	};
 
 	const description = $derived(toolDescriptions[toolName]?.() ?? `${toolName}...`);

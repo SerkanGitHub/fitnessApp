@@ -20,6 +20,9 @@
   "auth_phone_submitting": "Enviando código...",
   "auth_phone_title": "Bienvenido a CUTTIME",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "calendar_auth_required": "Inicie sesión para reservar una cita",
   "calendar_booking_message": "Por favor, reserva: {serviceName} con {staffName} el {date} a las {time}",
   "calendar_description": "Elija una fecha y hora",
@@ -32,8 +35,11 @@
   "calendar_select_staff": "Seleccionar personal",
   "calendar_slots_error": "Error al cargar la disponibilidad. Por favor, inténtelo de nuevo.",
   "calendar_title": "Reservar cita",
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Por favor, inicie sesión con su número de teléfono para continuar.",
   "chat_auth_required_title": "Inicio de sesión necesario",
   "chat_connection_error_title": "Error de conexión",
@@ -50,6 +56,9 @@
   "chat_tool_list_staff": "Cargando personal...",
   "chat_tool_reschedule_appointment": "Reprogramando cita...",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Cargando calendario...",
   "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente."
 =======

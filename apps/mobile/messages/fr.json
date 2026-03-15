@@ -20,6 +20,9 @@
   "auth_phone_submitting": "Envoi du code...",
   "auth_phone_title": "Bienvenue chez CUTTIME",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "calendar_auth_required": "Veuillez vous connecter pour réserver un rendez-vous",
   "calendar_booking_message": "Veuillez réserver : {serviceName} avec {staffName} le {date} à {time}",
   "calendar_description": "Choisissez une date et une heure",
@@ -32,8 +35,11 @@
   "calendar_select_staff": "Choisir un membre",
   "calendar_slots_error": "Erreur lors du chargement des disponibilités. Veuillez réessayer.",
   "calendar_title": "Prendre rendez-vous",
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Veuillez vous connecter avec votre numéro de téléphone pour continuer.",
   "chat_auth_required_title": "Connexion requise",
   "chat_connection_error_title": "Erreur de connexion",
@@ -50,6 +56,9 @@
   "chat_tool_list_staff": "Chargement du personnel...",
   "chat_tool_reschedule_appointment": "Reprogrammation du rendez-vous...",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Chargement du calendrier...",
   "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement."
 =======

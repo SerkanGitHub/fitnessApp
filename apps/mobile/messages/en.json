@@ -20,6 +20,9 @@
   "auth_phone_submitting": "Sending code...",
   "auth_phone_title": "Welcome to CUTTIME",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "calendar_auth_required": "Please sign in to book an appointment",
   "calendar_booking_message": "Please book: {serviceName} with {staffName} on {date} at {time}",
   "calendar_description": "Choose a date and time",
@@ -32,8 +35,11 @@
   "calendar_select_staff": "Select staff",
   "calendar_slots_error": "Failed to load availability. Please try again.",
   "calendar_title": "Book appointment",
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Please sign in with your phone number to continue.",
   "chat_auth_required_title": "Sign in required",
   "chat_connection_error_title": "Connection error",
@@ -50,6 +56,9 @@
   "chat_tool_list_staff": "Loading staff...",
   "chat_tool_reschedule_appointment": "Rescheduling appointment...",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Loading calendar...",
   "chat_welcome_greeting": "Hello! How can I help you? You can ask me about our services or book an appointment directly."
 =======

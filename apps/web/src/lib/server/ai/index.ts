@@ -39,8 +39,13 @@ import {
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
+<<<<<<< HEAD
 	cancelAppointmentParams
 >>>>>>> gsd/M002/S03
+=======
+	cancelAppointmentParams,
+	showCalendarParams
+>>>>>>> gsd/M002/S04
 } from './tool-schemas';
 import type { ChatStreamEvent } from './types';
 
@@ -181,6 +186,9 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 				return JSON.stringify({ ...result, _toolName: 'cancel_appointment' });
 			}
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 		}),
 		zodFunction({
 			name: 'show_calendar',
@@ -191,6 +199,7 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 				const result = await executeToolCall(db, tenantId, 'show_calendar', args);
 				return JSON.stringify({ ...result, _toolName: 'show_calendar' });
 			}
+<<<<<<< HEAD
 =======
 				const result = await executeToolCall(db, tenantId, 'create_appointment', args);
 =======
@@ -201,6 +210,8 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 >>>>>>> gsd/M002/S01
 =======
 >>>>>>> gsd/M002/S03
+=======
+>>>>>>> gsd/M002/S04
 		})
 	];
 }

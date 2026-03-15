@@ -2,14 +2,19 @@
 	import { Button } from '@repo/ui/components/ui/button';
 	import SendIcon from '@lucide/svelte/icons/send-horizontal';
 <<<<<<< HEAD
+<<<<<<< HEAD
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 =======
 >>>>>>> gsd/M002/S01
+=======
+	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
+>>>>>>> gsd/M002/S04
 	import { m } from '$lib/paraglide/messages';
 
 	interface Props {
 		disabled?: boolean;
 		onsend: (message: string) => void;
+<<<<<<< HEAD
 <<<<<<< HEAD
 		oncalendar?: () => void;
 	}
@@ -20,6 +25,12 @@
 
 	let { disabled = false, onsend }: Props = $props();
 >>>>>>> gsd/M002/S01
+=======
+		oncalendar?: () => void;
+	}
+
+	let { disabled = false, onsend, oncalendar }: Props = $props();
+>>>>>>> gsd/M002/S04
 
 	let inputValue = $state('');
 	let textareaRef = $state<HTMLTextAreaElement | null>(null);
@@ -69,6 +80,9 @@
 	></textarea>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S04
 	{#if oncalendar}
 		<Button
 			size="icon"
@@ -81,8 +95,11 @@
 		</Button>
 	{/if}
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S04
 	<Button
 		size="icon"
 		variant="default"
