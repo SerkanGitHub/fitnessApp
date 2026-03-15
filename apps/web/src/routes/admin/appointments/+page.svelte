@@ -19,6 +19,7 @@
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 	import CalendarClockIcon from '@lucide/svelte/icons/calendar-clock';
 	import XIcon from '@lucide/svelte/icons/x';
+	import UserXIcon from '@lucide/svelte/icons/user-x';
 	import UserIcon from '@lucide/svelte/icons/user';
 	import EmptyState from '$lib/components/admin/EmptyState.svelte';
 	import AppointmentForm from '$lib/components/admin/AppointmentForm.svelte';
@@ -43,6 +44,11 @@
 	let cancelDialogOpen = $state(false);
 	let cancellingAppointment = $state<AppointmentRow | null>(null);
 	let cancelLoading = $state(false);
+
+	// No-Show state
+	let noShowDialogOpen = $state(false);
+	let noShowAppointment = $state<AppointmentRow | null>(null);
+	let noShowLoading = $state(false);
 
 	// Build lookup maps for services and staff
 	const serviceMap = $derived(
@@ -208,6 +214,50 @@
 			cancelLoading = false;
 			cancelDialogOpen = false;
 			cancellingAppointment = null;
+		}
+	}
+
+	// ---------------------------------------------------------------------------
+	// No-Show
+	// ---------------------------------------------------------------------------
+
+	function openNoShow(appt: AppointmentRow) {
+		noShowAppointment = appt;
+		noShowDialogOpen = true;
+	}
+
+	async function handleNoShowConfirm() {
+		if (!noShowAppointment) return;
+
+		noShowLoading = true;
+		try {
+			const res = await adminFetch(
+				`/api/appointments/${noShowAppointment.id}/status`,
+				data.tenantId,
+				{
+					method: 'PATCH',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ status: 'no_show' })
+				}
+			);
+			if (!res.ok) {
+				const body = await res.json().catch(() => ({ error: 'Unknown error' }));
+				if (res.status === 404) {
+					toast.error(m.admin_appointments_no_show_not_found());
+				} else {
+					toast.error(m.admin_toast_error({ message: body.error ?? `API error ${res.status}` }));
+				}
+				return;
+			}
+			toast.success(m.admin_appointments_no_show_success());
+			refetchAppointments();
+		} catch (err) {
+			const message = err instanceof Error ? err.message : String(err);
+			toast.error(m.admin_toast_error({ message }));
+		} finally {
+			noShowLoading = false;
+			noShowDialogOpen = false;
+			noShowAppointment = null;
 		}
 	}
 
@@ -385,6 +435,15 @@
 											<Button
 												variant="ghost"
 												size="icon"
+												class="text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 size-7"
+												title={m.admin_appointments_no_show_action()}
+												onclick={() => openNoShow(appt)}
+											>
+												<UserXIcon class="size-3.5" />
+											</Button>
+											<Button
+												variant="ghost"
+												size="icon"
 												class="text-destructive hover:text-destructive size-7"
 												title={m.admin_appointments_cancel_action()}
 												onclick={() => openCancel(appt)}
@@ -455,6 +514,34 @@
 				disabled={cancelLoading}
 			>
 				{m.admin_appointments_cancel_action()}
+			</AlertDialog.Action>
+		</AlertDialog.Footer>
+	</AlertDialog.Content>
+</AlertDialog.Root>
+
+<!-- No-Show Confirmation AlertDialog -->
+<AlertDialog.Root bind:open={noShowDialogOpen}>
+	<AlertDialog.Content>
+		<AlertDialog.Header>
+			<AlertDialog.Title>{m.admin_appointments_no_show_title()}</AlertDialog.Title>
+			<AlertDialog.Description>
+				{#if noShowAppointment}
+					{m.admin_appointments_no_show_confirm({
+						customerName: noShowAppointment.customerName,
+						date: formatDateShort(noShowAppointment.startTime),
+						time: formatTime(noShowAppointment.startTime)
+					})}
+				{/if}
+			</AlertDialog.Description>
+		</AlertDialog.Header>
+		<AlertDialog.Footer>
+			<AlertDialog.Cancel>{m.admin_action_cancel()}</AlertDialog.Cancel>
+			<AlertDialog.Action
+				class={buttonVariants({ variant: 'destructive' })}
+				onclick={handleNoShowConfirm}
+				disabled={noShowLoading}
+			>
+				{m.admin_appointments_no_show_action()}
 			</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>

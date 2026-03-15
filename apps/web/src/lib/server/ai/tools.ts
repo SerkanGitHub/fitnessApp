@@ -43,6 +43,7 @@ import {
 	notifyDepositForfeited
 } from '../notifications/index';
 import { createDepositIntent, refundDeposit, forfeitDeposit, canCancelFree } from '../payments/index';
+import { isDepositRequired } from '../customers/reputation';
 
 // ---------------------------------------------------------------------------
 // Tool Definitions
@@ -400,7 +401,7 @@ async function handleCreateAppointment(
 				);
 		}
 
-		// --- S02: Deposit intent creation (when tenant requires deposit) ---
+		// --- S02/S03: Deposit intent creation (when deposit is required) ---
 		let depositData: {
 			depositRequired: true;
 			clientSecret: string;
@@ -411,40 +412,45 @@ async function handleCreateAppointment(
 
 		if (effectiveCustomerId) {
 			try {
-				const [tenantRow] = await db
-					.select({
-						depositRequired: tenants.depositRequired,
-						depositAmountCents: tenants.depositAmountCents
-					})
-					.from(tenants)
-					.where(eq(tenants.id, tenantId))
-					.limit(1);
+				// Check reputation-aware deposit requirement (tenant default + customer override)
+				const depositRequired = await isDepositRequired(db, tenantId, effectiveCustomerId);
 
-				if (tenantRow?.depositRequired && tenantRow.depositAmountCents >= 50) {
-					const depositResult = await createDepositIntent(
-						db,
-						tenantId,
-						effectiveCustomerId,
-						appointment.id,
-						tenantRow.depositAmountCents,
-						'eur'
-					);
+				if (depositRequired) {
+					// Still need depositAmountCents from tenant settings
+					const [tenantRow] = await db
+						.select({
+							depositAmountCents: tenants.depositAmountCents
+						})
+						.from(tenants)
+						.where(eq(tenants.id, tenantId))
+						.limit(1);
 
-					if (depositResult.success) {
-						depositData = {
-							depositRequired: true,
-							clientSecret: depositResult.clientSecret,
-							depositAmount: tenantRow.depositAmountCents,
-							depositCurrency: 'eur',
-							depositId: depositResult.depositId
-						};
-						console.log(
-							`[payments] Deposit intent for appointment: apptId=${appointment.id} depositId=${depositResult.depositId} amount=${tenantRow.depositAmountCents}`
+					if (tenantRow && tenantRow.depositAmountCents >= 50) {
+						const depositResult = await createDepositIntent(
+							db,
+							tenantId,
+							effectiveCustomerId,
+							appointment.id,
+							tenantRow.depositAmountCents,
+							'eur'
 						);
-					} else {
-						console.error(
-							`[payments] Deposit intent failed for appointment=${appointment.id}: ${depositResult.error}`
-						);
+
+						if (depositResult.success) {
+							depositData = {
+								depositRequired: true,
+								clientSecret: depositResult.clientSecret,
+								depositAmount: tenantRow.depositAmountCents,
+								depositCurrency: 'eur',
+								depositId: depositResult.depositId
+							};
+							console.log(
+								`[payments] Deposit intent for appointment: apptId=${appointment.id} depositId=${depositResult.depositId} amount=${tenantRow.depositAmountCents}`
+							);
+						} else {
+							console.error(
+								`[payments] Deposit intent failed for appointment=${appointment.id}: ${depositResult.error}`
+							);
+						}
 					}
 				}
 			} catch (err) {

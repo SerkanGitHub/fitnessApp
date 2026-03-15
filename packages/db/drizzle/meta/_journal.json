@@ -15,6 +15,13 @@
       "when": 1773699000000,
       "tag": "0001_deposit_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1773785369000,
+      "tag": "0002_reputation_columns",
+      "breakpoints": true
     }
   ]
 }

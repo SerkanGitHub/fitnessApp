@@ -19,7 +19,8 @@ export type NotificationType =
 	| 'new_booking_staff'
 	| 'deposit_confirmation'
 	| 'deposit_refunded'
-	| 'deposit_forfeited';
+	| 'deposit_forfeited'
+	| 'no_show_warning';
 
 export type NotificationParams = {
 	serviceName: string;
@@ -74,6 +75,10 @@ const templates: Record<string, LocaleTemplates> = {
 		deposit_forfeited: {
 			title: 'Anzahlung einbehalten',
 			body: 'Deine Anzahlung von {amount} für {serviceName} wurde aufgrund einer verspäteten Stornierung einbehalten.'
+		},
+		no_show_warning: {
+			title: 'Hinweis zur Anzahlungspflicht',
+			body: 'Aufgrund nicht wahrgenommener Termine ist ab sofort bei jeder neuen Buchung eine Anzahlung erforderlich.'
 		}
 	},
 	en: {
@@ -112,6 +117,10 @@ const templates: Record<string, LocaleTemplates> = {
 		deposit_forfeited: {
 			title: 'Deposit Forfeited',
 			body: 'Your deposit of {amount} for {serviceName} was forfeited due to late cancellation.'
+		},
+		no_show_warning: {
+			title: 'Deposit Requirement Notice',
+			body: 'Due to missed appointments, a deposit is now required for all future bookings.'
 		}
 	}
 };

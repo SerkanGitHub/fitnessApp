@@ -64,7 +64,7 @@ This milestone is complete only when all are true:
 - [x] **S02: Stripe Deposits & Cancellation Policy** `risk:medium` `depends:[S01]`
   > After this: A studio can configure deposit requirements. A customer booking an appointment with a deposit-required service sees a Stripe payment form in the mobile app, pays a deposit, and receives a payment confirmation notification. Cancelling before the cutoff triggers an automatic Stripe refund. Cancelling after the cutoff forfeits the deposit. Stripe webhooks update payment status in the database. The AI chat cancellation tool enforces the cancellation policy. Verified with real Stripe test-mode payments on a real device.
 
-- [ ] **S03: No-Show Reputation & Deposit Escalation** `risk:low` `depends:[S01, S02]`
+- [x] **S03: No-Show Reputation & Deposit Escalation** `risk:low` `depends:[S01, S02]`
   > After this: When a stylist marks an appointment as no-show, the customer's no-show counter increments. After 3 no-shows, the customer is automatically required to pay a deposit on their next booking (even for services that don't normally require one). Admin dashboard shows per-customer no-show history and reputation status. The AI booking flow checks reputation and routes to the deposit payment flow when required. Verified by contract tests and admin UI inspection.
 
 - [ ] **S04: App Store Submission & Launch Polish** `risk:low` `depends:[S01, S02, S03]`

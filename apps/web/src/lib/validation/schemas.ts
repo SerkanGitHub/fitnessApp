@@ -207,3 +207,23 @@ export const createIntentSchema = z.object({
 	appointmentId: z.uuid()
 });
 
+// ---------------------------------------------------------------------------
+// Reputation Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for updating an appointment's status.
+ * Status must be one of the valid appointment statuses.
+ */
+export const updateAppointmentStatusSchema = z.object({
+	status: z.enum(['scheduled', 'confirmed', 'in_progress', 'completed', 'cancelled', 'no_show'])
+});
+
+/**
+ * Schema for resetting a customer's reputation.
+ * `clearOverride` is optional — if true, also clears `depositRequiredOverride`.
+ */
+export const resetReputationSchema = z.object({
+	clearOverride: z.boolean().optional()
+});
+

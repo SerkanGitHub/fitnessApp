@@ -5,6 +5,7 @@
 	import * as Sidebar from '@repo/ui/components/ui/sidebar';
 	import ScissorsIcon from '@lucide/svelte/icons/scissors';
 	import UsersIcon from '@lucide/svelte/icons/users';
+	import UsersRoundIcon from '@lucide/svelte/icons/users-round';
 	import ClockIcon from '@lucide/svelte/icons/clock';
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 	import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
@@ -43,6 +44,12 @@
 			icon: CalendarDaysIcon,
 			exact: false
 
+		},
+		{
+			href: '/admin/customers',
+			label: m.admin_nav_customers(),
+			icon: UsersRoundIcon,
+			exact: false
 		},
 		{
 			href: '/admin/settings',

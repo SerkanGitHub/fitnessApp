@@ -1,4 +1,13 @@
-import { index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import {
+	boolean,
+	index,
+	integer,
+	pgTable,
+	text,
+	timestamp,
+	uniqueIndex,
+	uuid
+} from 'drizzle-orm/pg-core';
 import { tenants } from './tenants.js';
 import { staff } from './staff.js';
 import { services } from './services.js';
@@ -18,6 +27,9 @@ export const customers = pgTable(
 		preferredServiceId: uuid('preferred_service_id').references(() => services.id),
 		locale: text(),
 		stripeCustomerId: text('stripe_customer_id'),
+		noShowCount: integer('no_show_count').notNull().default(0),
+		lastNoShowAt: timestamp('last_no_show_at', { withTimezone: true }),
+		depositRequiredOverride: boolean('deposit_required_override').notNull().default(false),
 		createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 		updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
 	},

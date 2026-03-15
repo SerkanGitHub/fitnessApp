@@ -1072,3 +1072,131 @@ export async function notifyDepositForfeited(
 		);
 	}
 }
+
+// ---------------------------------------------------------------------------
+// No-Show Warning Notification
+// ---------------------------------------------------------------------------
+
+/**
+ * Send a no-show warning to a customer (push + SMS).
+ * Warns the customer that they now require deposits for future bookings.
+ * Fire-and-forget — never throws.
+ *
+ * Signal: [notifications] Created no-show warning for customer <id>
+ */
+export async function notifyNoShowWarning(
+	db: Database,
+	tenantId: string,
+	customerId: string
+): Promise<void> {
+	try {
+		// Load customer
+		const [customer] = await db
+			.select()
+			.from(customers)
+			.where(and(eq(customers.id, customerId), eq(customers.tenantId, tenantId)))
+			.limit(1);
+
+		if (!customer) {
+			console.error(
+				`[notifications] Cannot send no-show warning: customer ${customerId} not found`
+			);
+			return;
+		}
+
+		// No-show warning doesn't need appointment/service/staff context
+		const params = {
+			serviceName: '',
+			staffName: '',
+			customerName: customer.name,
+			date: '',
+			time: ''
+		};
+
+		const { title, body } = getNotificationBody('no_show_warning', customer.locale, params);
+
+		// Create push notification record
+		const [pushRecord] = await db
+			.insert(notifications)
+			.values({
+				tenantId,
+				customerId: customer.id,
+				type: 'no_show_warning',
+				channel: 'push',
+				status: 'pending',
+				body: `${title}: ${body}`
+			})
+			.returning();
+
+		// Create SMS notification record
+		const [smsRecord] = await db
+			.insert(notifications)
+			.values({
+				tenantId,
+				customerId: customer.id,
+				type: 'no_show_warning',
+				channel: 'sms',
+				status: 'pending',
+				body
+			})
+			.returning();
+
+		console.log(`[notifications] Created no-show warning for customer ${customerId}`);
+
+		// Dispatch push (fire-and-forget)
+		if (customer.pushToken) {
+			sendPush(customer.pushToken, title, body, {})
+				.then(async (result) => {
+					await db
+						.update(notifications)
+						.set({
+							status: result.success ? 'sent' : 'failed',
+							sentAt: result.success ? new Date() : undefined,
+							failureReason: result.success
+								? undefined
+								: result.staleToken
+									? 'stale_push_token'
+									: result.error
+						})
+						.where(eq(notifications.id, pushRecord.id));
+				})
+				.catch(async (err) => {
+					console.error(`[notifications] Push dispatch error: ${err.message}`);
+					await db
+						.update(notifications)
+						.set({ status: 'failed', failureReason: err.message })
+						.where(eq(notifications.id, pushRecord.id));
+				});
+		} else {
+			await db
+				.update(notifications)
+				.set({ status: 'failed', failureReason: 'no_push_token' })
+				.where(eq(notifications.id, pushRecord.id));
+		}
+
+		// Dispatch SMS (fire-and-forget)
+		sendSms(customer.phone, body)
+			.then(async (result) => {
+				await db
+					.update(notifications)
+					.set({
+						status: result.success ? 'sent' : 'failed',
+						sentAt: result.success ? new Date() : undefined,
+						failureReason: result.success ? undefined : result.error
+					})
+					.where(eq(notifications.id, smsRecord.id));
+			})
+			.catch(async (err) => {
+				console.error(`[notifications] SMS dispatch error: ${err.message}`);
+				await db
+					.update(notifications)
+					.set({ status: 'failed', failureReason: err.message })
+					.where(eq(notifications.id, smsRecord.id));
+			});
+	} catch (err) {
+		const message = err instanceof Error ? err.message : String(err);
+		console.error(
+			`[notifications] Error creating no-show warning for customer ${customerId}: ${message}`
+		);
+	}
+}
