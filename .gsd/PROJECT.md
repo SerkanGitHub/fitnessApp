@@ -10,7 +10,7 @@ A customer can book, reschedule, or cancel a hair appointment in seconds through
 
 ## Current State
 
-M001 (Core Booking Engine) and M002 (Conversational AI & Customer App) are complete. The full booking flow from customer mobile app to database is functional:
+M001 (Core Booking Engine), M002 (Conversational AI & Customer App), and M003 (Notifications, Payments & Launch Readiness) are complete. The app is feature-complete for a single-tenant salon booking system. All business logic — AI chat booking, scheduling, notifications, payments, no-show reputation — is wired and builds clean. Next step is UAT with real credentials and app store submission:
 
 - **Database**: PostgreSQL with Drizzle ORM in shared `@repo/db` package. Multi-tenant schema with 12 tables (tenants, services, staff, staffCapabilities, appointments, studioHours, holidays, staffShifts, customers, chatSessions, chatMessages + relations). Structural tenant isolation via `tenantDb()` wrapper.
 - **APIs**: 18 server route handlers — M001's 14 CRUD/scheduling routes plus `/api/chat` (streaming AI), `/api/auth/request-otp`, `/api/auth/verify-otp`, `/api/auth/me`.
