@@ -6,7 +6,10 @@
 	import ScissorsIcon from '@lucide/svelte/icons/scissors';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import ClockIcon from '@lucide/svelte/icons/clock';
+<<<<<<< HEAD
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
+=======
+>>>>>>> gsd/M001/S05
 	import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
 
 	let { data, children } = $props();
@@ -35,12 +38,15 @@
 			label: m.admin_nav_hours(),
 			icon: ClockIcon,
 			exact: false
+<<<<<<< HEAD
 		},
 		{
 			href: '/admin/appointments',
 			label: m.admin_nav_appointments(),
 			icon: CalendarDaysIcon,
 			exact: false
+=======
+>>>>>>> gsd/M001/S05
 		}
 	]);
 

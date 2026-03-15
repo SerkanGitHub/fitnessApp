@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Re-export from the client-accessible location for backward compatibility.
 // All schemas live in $lib/validation/schemas.ts (outside the server boundary).
 export * from '$lib/validation/schemas';
@@ -161,3 +162,8 @@ export const rescheduleAppointmentSchema = z.object({
  */
 export const uuidParamSchema = z.uuid();
 >>>>>>> gsd/M001/S02
+=======
+// Re-export from the client-accessible location for backward compatibility.
+// All schemas live in $lib/validation/schemas.ts (outside the server boundary).
+export * from '$lib/validation/schemas';
+>>>>>>> gsd/M001/S05
