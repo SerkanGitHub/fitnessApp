@@ -1,5 +1,8 @@
 {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M001/S06
   "app_title": "My App",
   "app_description": "A modern web application",
   "admin_brand_name": "CUTTIME Admin",
@@ -159,6 +162,7 @@
   "admin_appointments_cancel_action": "Cancel Appointment",
   "admin_appointments_cancel_success": "Appointment cancelled successfully",
   "admin_appointments_cancel_not_found": "The appointment was not found. It may have already been deleted."
+<<<<<<< HEAD
 =======
 	"app_title": "My App",
 	"app_description": "A modern web application",
@@ -271,4 +275,6 @@
 	"admin_holidays_delete_confirm_title": "Delete holiday?",
 	"admin_holidays_delete_confirm": "The holiday \"{name}\" will be permanently deleted."
 >>>>>>> gsd/M001/S05
+=======
+>>>>>>> gsd/M001/S06
 }

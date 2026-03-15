@@ -1,5 +1,8 @@
 {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M001/S06
   "app_title": "Meine App",
   "app_description": "Eine moderne Webanwendung",
   "admin_brand_name": "CUTTIME Admin",
@@ -159,6 +162,7 @@
   "admin_appointments_cancel_action": "Stornieren",
   "admin_appointments_cancel_success": "Termin erfolgreich storniert",
   "admin_appointments_cancel_not_found": "Der Termin wurde nicht gefunden. Möglicherweise wurde er bereits gelöscht."
+<<<<<<< HEAD
 =======
 	"app_title": "Meine App",
 	"app_description": "Eine moderne Webanwendung",
@@ -271,4 +275,6 @@
 	"admin_holidays_delete_confirm_title": "Feiertag löschen?",
 	"admin_holidays_delete_confirm": "Der Feiertag \"{name}\" wird unwiderruflich gelöscht."
 >>>>>>> gsd/M001/S05
+=======
+>>>>>>> gsd/M001/S06
 }
