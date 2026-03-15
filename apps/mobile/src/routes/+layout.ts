@@ -1,4 +1,5 @@
 import type { LayoutLoad } from './$types';
+<<<<<<< HEAD
 import { resolveTenant, mobileFetch, SEED_TENANT_SLUG } from '$lib/api';
 import { loadDeviceToken, clearAuthStorage } from '$lib/auth';
 import type { CustomerProfile, CustomerPreferences } from '$lib/auth';
@@ -75,4 +76,29 @@ export const load: LayoutLoad = async () => {
 		deviceToken,
 		preferences
 	};
+=======
+import { resolveTenant, SEED_TENANT_SLUG } from '$lib/api';
+
+export const ssr = false;
+
+export const load: LayoutLoad = async () => {
+	try {
+		const tenant = await resolveTenant(SEED_TENANT_SLUG);
+
+		return {
+			tenant,
+			tenantError: null as string | null
+		};
+	} catch (err) {
+		const message =
+			err instanceof Error ? err.message : 'Failed to connect to API';
+
+		console.error('[mobile] Tenant resolution failed:', message);
+
+		return {
+			tenant: null as import('$lib/api').TenantInfo | null,
+			tenantError: message
+		};
+	}
+>>>>>>> gsd/M002/S01
 };

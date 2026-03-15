@@ -28,6 +28,7 @@ export type StreamEvent =
 	| { type: 'tool_result'; name: string; result: unknown }
 	| { type: 'done' }
 	| { type: 'error'; message: string; code?: string };
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------------------
 // Calendar slot picker types (S04)
@@ -79,3 +80,5 @@ export interface CalendarBookParams {
 	startTime: string; // ISO datetime
 	endTime: string; // ISO datetime
 }
+=======
+>>>>>>> gsd/M002/S01

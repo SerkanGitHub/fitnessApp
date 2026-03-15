@@ -11,6 +11,7 @@ import {
 	listServicesParams,
 	listStaffParams,
 	checkAvailabilityParams,
+<<<<<<< HEAD
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
@@ -18,16 +19,24 @@ import {
 	showCalendarParams
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
+=======
+	createAppointmentParams
+} from './tool-schemas';
+>>>>>>> gsd/M002/S01
 import { getServices, getServiceById } from '../services/index';
 import { getStaff, getStaffForService, getStaffById } from '../staff/index';
 import { getAvailableSlots } from '../scheduling/index';
 import {
 	createAppointment,
+<<<<<<< HEAD
 	getAppointments,
 	rescheduleAppointment,
 	cancelAppointment,
 	SlotConflictError,
 	AppointmentNotFoundError
+=======
+	SlotConflictError
+>>>>>>> gsd/M002/S01
 } from '../appointments/index';
 
 // ---------------------------------------------------------------------------
@@ -63,6 +72,7 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Book an appointment. Requires staffId, serviceId, start/end times, and customerName. Always confirm details with the customer before calling this.',
 			parameters: createAppointmentParams
+<<<<<<< HEAD
 		}),
 		zodFunction({
 			name: 'list_my_appointments',
@@ -87,6 +97,8 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Show an interactive calendar with available time slots. Call when the customer asks to see the calendar, says "show me available times", or when the conversation hasn\'t converged on a specific slot after 2-3 turns. Pre-filters by service/staff if known from the conversation.',
 			parameters: showCalendarParams
+=======
+>>>>>>> gsd/M002/S01
 		})
 	];
 }
@@ -114,8 +126,12 @@ export async function executeToolCall(
 	db: Database,
 	tenantId: string,
 	toolName: string,
+<<<<<<< HEAD
 	args: Record<string, unknown>,
 	customerContext?: CustomerContext
+=======
+	args: Record<string, unknown>
+>>>>>>> gsd/M002/S01
 ): Promise<ToolResult> {
 	try {
 		switch (toolName) {
@@ -141,6 +157,7 @@ export async function executeToolCall(
 						customerName: string;
 						customerPhone?: string;
 						bufferMinutes?: number;
+<<<<<<< HEAD
 					},
 					customerContext
 				);
@@ -171,6 +188,9 @@ export async function executeToolCall(
 					db,
 					tenantId,
 					args as { serviceId?: string | null; staffId?: string | null; date?: string | null }
+=======
+					}
+>>>>>>> gsd/M002/S01
 				);
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
@@ -280,6 +300,7 @@ async function handleCreateAppointment(
 		customerName: string;
 		customerPhone?: string | null;
 		bufferMinutes?: number | null;
+<<<<<<< HEAD
 	},
 	customerContext?: CustomerContext
 ): Promise<ToolResult> {
@@ -289,15 +310,26 @@ async function handleCreateAppointment(
 		const effectivePhone = customerContext?.phone ?? args.customerPhone ?? undefined;
 		const effectiveCustomerId = customerContext?.customerId ?? undefined;
 
+=======
+	}
+): Promise<ToolResult> {
+	try {
+>>>>>>> gsd/M002/S01
 		const appointment = await createAppointment(db, tenantId, {
 			staffId: args.staffId,
 			serviceId: args.serviceId,
 			startTime: new Date(args.startTime),
 			endTime: new Date(args.endTime),
+<<<<<<< HEAD
 			customerName: effectiveName,
 			customerPhone: effectivePhone,
 			bufferMinutes: args.bufferMinutes ?? 0,
 			customerId: effectiveCustomerId
+=======
+			customerName: args.customerName,
+			customerPhone: args.customerPhone ?? undefined,
+			bufferMinutes: args.bufferMinutes ?? 0
+>>>>>>> gsd/M002/S01
 		});
 
 		// Enrich with human-readable names
@@ -331,6 +363,7 @@ async function handleCreateAppointment(
 		throw err; // Re-throw unexpected errors for the outer catch
 	}
 }
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------------------
 // Reschedule & Cancel handlers (S03)
@@ -645,3 +678,5 @@ async function handleShowCalendar(
 		}
 	};
 }
+=======
+>>>>>>> gsd/M002/S01

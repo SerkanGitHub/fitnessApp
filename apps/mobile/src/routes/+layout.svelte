@@ -5,6 +5,7 @@
 	import { m } from '$lib/paraglide/messages';
 	import type { TenantInfo } from '$lib/api';
 	import { TENANT_CONTEXT_KEY } from '$lib/tenant-context';
+<<<<<<< HEAD
 	import {
 		setCustomerContext,
 		createAuthenticatedContext,
@@ -47,6 +48,12 @@
 		// Flip the reactive gate
 		isAuthenticated = true;
 	}
+=======
+
+	let { data, children } = $props();
+
+	setContext<TenantInfo | null>(TENANT_CONTEXT_KEY, data.tenant);
+>>>>>>> gsd/M002/S01
 </script>
 
 <ModeWatcher />
@@ -62,6 +69,7 @@
 			</p>
 		</div>
 	</div>
+<<<<<<< HEAD
 {:else if !isAuthenticated}
 	<!-- Auth gate: user has no valid device token, show OTP flow -->
 	<div class="bg-background flex h-dvh flex-col overflow-hidden">
@@ -73,6 +81,8 @@
 			<AuthGate onAuthenticated={handleAuthenticated} />
 		</div>
 	</div>
+=======
+>>>>>>> gsd/M002/S01
 {:else}
 	<div class="bg-background flex h-dvh flex-col overflow-hidden">
 		{@render children()}

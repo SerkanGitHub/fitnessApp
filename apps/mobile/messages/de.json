@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "app_description": "Ihr intelligenter Buchungsassistent",
   "app_title": "CUTTIME",
   "auth_error_generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
@@ -44,4 +45,19 @@
   "chat_tool_reschedule_appointment": "Verschiebe Termin...",
   "chat_tool_show_calendar": "Lade Kalender...",
   "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
+=======
+	"app_title": "CUTTIME",
+	"app_description": "Ihr intelligenter Buchungsassistent",
+	"chat_input_placeholder": "Nachricht eingeben...",
+	"chat_send_aria_label": "Nachricht senden",
+	"chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
+	"chat_tool_list_services": "Lade Services...",
+	"chat_tool_list_staff": "Lade Mitarbeiter...",
+	"chat_tool_check_availability": "Prüfe Verfügbarkeit...",
+	"chat_tool_create_appointment": "Erstelle Termin...",
+	"chat_error_generic": "Es tut mir leid, es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+	"chat_error_connection": "Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+	"chat_connection_error_title": "Verbindungsfehler",
+	"chat_messages_aria_label": "Chat-Nachrichten"
+>>>>>>> gsd/M002/S01
 }

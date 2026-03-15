@@ -23,21 +23,34 @@ import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { getDb } from '@repo/db/client';
+<<<<<<< HEAD
 import { eq, and, sql as drizzleSql } from 'drizzle-orm';
 import { tenants, appointments as appointmentsTable } from '@repo/db/schema';
 import { requireTenantId, validateBody, validateUuid } from '$lib/server/api/utils';
 import { handleChatTurn } from '$lib/server/ai/index';
 import type { ChatStreamEvent } from '$lib/server/ai/types';
 import type { CustomerContext } from '$lib/server/ai/system-prompt';
+=======
+import { eq } from 'drizzle-orm';
+import { tenants } from '@repo/db/schema';
+import { requireTenantId, validateBody } from '$lib/server/api/utils';
+import { handleChatTurn } from '$lib/server/ai/index';
+import type { ChatStreamEvent } from '$lib/server/ai/types';
+>>>>>>> gsd/M002/S01
 import type { ChatCompletionMessageParam } from 'openai/resources/chat/completions';
 import {
 	getOrCreateSession,
 	getSessionMessages,
 	saveUserMessage,
+<<<<<<< HEAD
 	saveAssistantMessage,
 	linkSessionToCustomer
 } from '$lib/server/ai/session';
 import { getByDeviceToken, getCustomerPreferences } from '$lib/server/customers/index';
+=======
+	saveAssistantMessage
+} from '$lib/server/ai/session';
+>>>>>>> gsd/M002/S01
 
 // ---------------------------------------------------------------------------
 // Request Schema (zod v4)
@@ -96,6 +109,7 @@ export const POST: RequestHandler = async (event) => {
 		return json({ error: 'Tenant not found' }, { status: 404 });
 	}
 
+<<<<<<< HEAD
 	// 3b. Resolve authenticated customer from device token (optional — anonymous chat still works)
 	let customerContext: CustomerContext | undefined;
 	const deviceToken = event.request.headers.get('x-device-token');
@@ -140,6 +154,8 @@ export const POST: RequestHandler = async (event) => {
 		}
 	}
 
+=======
+>>>>>>> gsd/M002/S01
 	// 4. Session management
 	let session;
 	try {
@@ -149,6 +165,7 @@ export const POST: RequestHandler = async (event) => {
 		return json({ error: 'Failed to create chat session' }, { status: 500 });
 	}
 
+<<<<<<< HEAD
 	// 4b. Link session to customer if authenticated and not yet linked
 	if (customerContext?.customerId && !session.customerId) {
 		try {
@@ -159,6 +176,8 @@ export const POST: RequestHandler = async (event) => {
 		}
 	}
 
+=======
+>>>>>>> gsd/M002/S01
 	// 5. Load conversation history
 	const dbMessages = await getSessionMessages(db, session.id);
 	const history = toOpenAIMessages(dbMessages);
@@ -198,8 +217,12 @@ export const POST: RequestHandler = async (event) => {
 					tenantId,
 					history,
 					tenant.name,
+<<<<<<< HEAD
 					data.locale,
 					customerContext
+=======
+					data.locale
+>>>>>>> gsd/M002/S01
 				);
 
 				for await (const event of generator) {

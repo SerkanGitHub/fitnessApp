@@ -30,8 +30,13 @@ const handleCors: Handle = async ({ event, resolve }) => {
       status: 204,
       headers: {
         ...(allowed && origin ? { "Access-Control-Allow-Origin": origin } : {}),
+<<<<<<< HEAD
         "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
         "Access-Control-Allow-Headers": "content-type, x-tenant-id, x-device-token",
+=======
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "content-type, x-tenant-id",
+>>>>>>> gsd/M002/S01
         "Access-Control-Max-Age": "86400",
       },
     });
@@ -41,8 +46,13 @@ const handleCors: Handle = async ({ event, resolve }) => {
 
   if (allowed && origin) {
     response.headers.set("Access-Control-Allow-Origin", origin);
+<<<<<<< HEAD
     response.headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
     response.headers.set("Access-Control-Allow-Headers", "content-type, x-tenant-id, x-device-token");
+=======
+    response.headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    response.headers.set("Access-Control-Allow-Headers", "content-type, x-tenant-id");
+>>>>>>> gsd/M002/S01
   }
 
   return response;

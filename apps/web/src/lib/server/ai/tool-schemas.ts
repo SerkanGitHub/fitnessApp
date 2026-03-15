@@ -83,6 +83,7 @@ export const createAppointmentParams = z.object({
 		.optional()
 		.describe('Buffer time after appointment in minutes. Defaults to 0.')
 });
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------------------
 // list_my_appointments — no parameters (customerId comes from context)
@@ -148,3 +149,5 @@ export const showCalendarParams = z.object({
 		.optional()
 		.describe('Initial date to show in YYYY-MM-DD format. Defaults to today if omitted or null.')
 });
+=======
+>>>>>>> gsd/M002/S01

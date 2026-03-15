@@ -32,6 +32,7 @@
 		"bits-ui": "^2.16.3",
 >>>>>>> gsd/M001/S06
 		"drizzle-orm": "^0.44.7",
+		"openai": "^6.27.0",
 		"sveltekit-superforms": "^2.30.0",
 >>>>>>> gsd/M001/S05
 		"zod": "^4.3.6"

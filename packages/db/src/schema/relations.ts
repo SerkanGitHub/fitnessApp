@@ -5,7 +5,10 @@ import { staff, staffCapabilities } from './staff';
 import { appointments } from './appointments';
 import { studioHours, holidays, staffShifts } from './hours';
 import { chatSessions, chatMessages } from './chat';
+<<<<<<< HEAD
 import { customers } from './customers';
+=======
+>>>>>>> gsd/M002/S01
 
 // --- Tenants ---
 export const tenantsRelations = relations(tenants, ({ many }) => ({
@@ -17,8 +20,12 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 	staffShifts: many(staffShifts),
 	staffCapabilities: many(staffCapabilities),
 	chatSessions: many(chatSessions),
+<<<<<<< HEAD
 	chatMessages: many(chatMessages),
 	customers: many(customers)
+=======
+	chatMessages: many(chatMessages)
+>>>>>>> gsd/M002/S01
 }));
 
 // --- Services ---
@@ -112,10 +119,13 @@ export const chatSessionsRelations = relations(chatSessions, ({ one, many }) => 
 		fields: [chatSessions.tenantId],
 		references: [tenants.id]
 	}),
+<<<<<<< HEAD
 	customer: one(customers, {
 		fields: [chatSessions.customerId],
 		references: [customers.id]
 	}),
+=======
+>>>>>>> gsd/M002/S01
 	messages: many(chatMessages)
 }));
 
@@ -130,6 +140,7 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
 		references: [tenants.id]
 	})
 }));
+<<<<<<< HEAD
 
 // --- Customers ---
 export const customersRelations = relations(customers, ({ one, many }) => ({
@@ -148,3 +159,5 @@ export const customersRelations = relations(customers, ({ one, many }) => ({
 	appointments: many(appointments),
 	chatSessions: many(chatSessions)
 }));
+=======
+>>>>>>> gsd/M002/S01
