@@ -1,5 +1,6 @@
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
  * API contract tests — verify the return shapes of service, staff, scheduling,
  * and appointment layer functions.
  *
@@ -13,16 +14,27 @@
  *
  * Will fail with import errors until T02/T03 create the service and staff layers.
 >>>>>>> gsd/M001/S02
+=======
+ * API contract tests — verify the return shapes of service, staff, scheduling,
+ * and appointment layer functions.
+ *
+ * These tests ensure that the functions return objects with all expected fields,
+ * validating the contract that API routes and UI consumers depend on.
+>>>>>>> gsd/M001/S04
  */
 import { describe, test, expect, beforeAll, afterAll } from 'vitest';
 import { db, cleanDb, closeDb } from './setup';
 import { tenants, services } from '../schema/index';
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // Service & Staff imports
 =======
 // These imports will fail until T02/T03
 >>>>>>> gsd/M001/S02
+=======
+// Service & Staff imports
+>>>>>>> gsd/M001/S04
 import {
 	createService,
 	getServiceById
@@ -34,6 +46,9 @@ import {
 } from '../../../../apps/web/src/lib/server/staff/index';
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M001/S04
 // Scheduling engine
 import {
 	getAvailableSlots
@@ -49,8 +64,11 @@ import {
 	AppointmentNotFoundError
 } from '../../../../apps/web/src/lib/server/appointments/index';
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M001/S02
+=======
+>>>>>>> gsd/M001/S04
 let tenantId: string;
 
 beforeAll(async () => {
@@ -155,6 +173,9 @@ describe('createStaff return shape', () => {
 });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M001/S04
 describe('appointment-api contract', () => {
 	let apptTenantId: string;
 	let apptStaffId: string;
@@ -343,8 +364,11 @@ describe('appointment-api contract', () => {
 	});
 });
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M001/S02
+=======
+>>>>>>> gsd/M001/S04
 describe('getCapabilitiesForStaff return shape', () => {
 	test('returns array with service details attached', async () => {
 		// Create a service + staff + capability

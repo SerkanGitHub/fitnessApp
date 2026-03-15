@@ -109,6 +109,50 @@ export const staffShiftSchema = z.object({
 export const setStaffShiftsSchema = z.array(staffShiftSchema).min(0);
 
 // ---------------------------------------------------------------------------
+// Availability Query Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for querying available appointment slots.
+ * `date` is required (YYYY-MM-DD), `serviceId` and `staffId` are optional filters.
+ */
+export const availabilityQuerySchema = z.object({
+	date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+	serviceId: z.uuid().optional(),
+	staffId: z.uuid().optional()
+});
+
+// ---------------------------------------------------------------------------
+// Appointment Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for creating a new appointment.
+ * `startTime` and `endTime` are ISO-8601 datetime strings.
+ */
+export const createAppointmentSchema = z.object({
+	staffId: z.uuid(),
+	serviceId: z.uuid(),
+	customerName: z.string().min(1),
+	customerPhone: z.string().optional(),
+	startTime: z.string().min(1),
+	endTime: z.string().min(1),
+	bufferMinutes: z.int().min(0).optional(),
+	isWalkIn: z.boolean().optional(),
+	notes: z.string().optional()
+});
+
+/**
+ * Schema for rescheduling an appointment.
+ * New time window is required; staffId is optional (defaults to original).
+ */
+export const rescheduleAppointmentSchema = z.object({
+	startTime: z.string().min(1),
+	endTime: z.string().min(1),
+	staffId: z.uuid().optional()
+});
+
+// ---------------------------------------------------------------------------
 // Param Schemas
 // ---------------------------------------------------------------------------
 
