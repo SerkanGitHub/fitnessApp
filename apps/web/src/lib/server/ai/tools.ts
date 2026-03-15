@@ -11,65 +11,38 @@ import {
 	listServicesParams,
 	listStaffParams,
 	checkAvailabilityParams,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
 	cancelAppointmentParams,
 	showCalendarParams
-=======
-	createAppointmentParams,
-	listMyAppointmentsParams,
-	rescheduleAppointmentParams,
-<<<<<<< HEAD
-	cancelAppointmentParams
->>>>>>> gsd/M002/S03
-=======
-	cancelAppointmentParams,
-	showCalendarParams
->>>>>>> gsd/M002/S04
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
-=======
-	createAppointmentParams
-} from './tool-schemas';
-<<<<<<< HEAD
->>>>>>> gsd/M002/S01
-=======
-import type { CustomerContext } from './system-prompt';
->>>>>>> gsd/M002/S02
 import { getServices, getServiceById } from '../services/index';
 import { getStaff, getStaffForService, getStaffById } from '../staff/index';
 import { getAvailableSlots } from '../scheduling/index';
 import {
 	createAppointment,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
 	getAppointments,
 	rescheduleAppointment,
 	cancelAppointment,
 	SlotConflictError,
 	AppointmentNotFoundError
-<<<<<<< HEAD
-=======
-	SlotConflictError
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S03
+
 } from '../appointments/index';
 import { eq, and } from 'drizzle-orm';
-import { customers } from '@repo/db';
+import { customers, tenants, deposits } from '@repo/db';
 import {
 	notifyBookingConfirmation,
 	notifyStaffNewBooking,
 	scheduleReminders,
 	cancelReminders,
 	notifyReschedule,
-	notifyCancellation
+	notifyCancellation,
+	notifyDepositRefunded,
+	notifyDepositForfeited
 } from '../notifications/index';
+import { createDepositIntent, refundDeposit, forfeitDeposit, canCancelFree } from '../payments/index';
 
 // ---------------------------------------------------------------------------
 // Tool Definitions
@@ -104,10 +77,6 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Book an appointment. Requires staffId, serviceId, start/end times, and customerName. Always confirm details with the customer before calling this.',
 			parameters: createAppointmentParams
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
 		}),
 		zodFunction({
 			name: 'list_my_appointments',
@@ -126,23 +95,13 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
 			parameters: cancelAppointmentParams
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
 		}),
 		zodFunction({
 			name: 'show_calendar',
 			description:
 				'Show an interactive calendar with available time slots. Call when the customer asks to see the calendar, says "show me available times", or when the conversation hasn\'t converged on a specific slot after 2-3 turns. Pre-filters by service/staff if known from the conversation.',
 			parameters: showCalendarParams
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
+
 		})
 	];
 }
@@ -170,17 +129,8 @@ export async function executeToolCall(
 	db: Database,
 	tenantId: string,
 	toolName: string,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	args: Record<string, unknown>,
 	customerContext?: CustomerContext
-=======
-	args: Record<string, unknown>
->>>>>>> gsd/M002/S01
-=======
-	args: Record<string, unknown>,
-	customerContext?: CustomerContext
->>>>>>> gsd/M002/S02
 ): Promise<ToolResult> {
 	try {
 		switch (toolName) {
@@ -206,8 +156,6 @@ export async function executeToolCall(
 						customerName: string;
 						customerPhone?: string;
 						bufferMinutes?: number;
-<<<<<<< HEAD
-<<<<<<< HEAD
 					},
 					customerContext
 				);
@@ -233,29 +181,12 @@ export async function executeToolCall(
 					args as { appointmentId: string },
 					customerContext
 				);
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
 			case 'show_calendar':
 				return await handleShowCalendar(
 					db,
 					tenantId,
 					args as { serviceId?: string | null; staffId?: string | null; date?: string | null }
-<<<<<<< HEAD
-=======
-					}
->>>>>>> gsd/M002/S01
-=======
-					},
-					customerContext
->>>>>>> gsd/M002/S02
 				);
-=======
->>>>>>> gsd/M002/S03
-=======
-				);
->>>>>>> gsd/M002/S04
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
 		}
@@ -364,8 +295,6 @@ async function handleCreateAppointment(
 		customerName: string;
 		customerPhone?: string | null;
 		bufferMinutes?: number | null;
-<<<<<<< HEAD
-<<<<<<< HEAD
 	},
 	customerContext?: CustomerContext
 ): Promise<ToolResult> {
@@ -375,43 +304,16 @@ async function handleCreateAppointment(
 		const effectivePhone = customerContext?.phone ?? args.customerPhone ?? undefined;
 		const effectiveCustomerId = customerContext?.customerId ?? undefined;
 
-=======
-	}
-): Promise<ToolResult> {
-	try {
->>>>>>> gsd/M002/S01
-=======
-	},
-	customerContext?: CustomerContext
-): Promise<ToolResult> {
-	try {
-		// When customer is authenticated, auto-populate name and phone from their profile
-		const effectiveName = customerContext?.name ?? args.customerName;
-		const effectivePhone = customerContext?.phone ?? args.customerPhone ?? undefined;
-		const effectiveCustomerId = customerContext?.customerId ?? undefined;
-
->>>>>>> gsd/M002/S02
 		const appointment = await createAppointment(db, tenantId, {
 			staffId: args.staffId,
 			serviceId: args.serviceId,
 			startTime: new Date(args.startTime),
 			endTime: new Date(args.endTime),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S02
 			customerName: effectiveName,
 			customerPhone: effectivePhone,
 			bufferMinutes: args.bufferMinutes ?? 0,
 			customerId: effectiveCustomerId
-<<<<<<< HEAD
-=======
-			customerName: args.customerName,
-			customerPhone: args.customerPhone ?? undefined,
-			bufferMinutes: args.bufferMinutes ?? 0
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S02
+
 		});
 
 		// Enrich with human-readable names
@@ -498,6 +400,59 @@ async function handleCreateAppointment(
 				);
 		}
 
+		// --- S02: Deposit intent creation (when tenant requires deposit) ---
+		let depositData: {
+			depositRequired: true;
+			clientSecret: string;
+			depositAmount: number;
+			depositCurrency: string;
+			depositId: string;
+		} | null = null;
+
+		if (effectiveCustomerId) {
+			try {
+				const [tenantRow] = await db
+					.select({
+						depositRequired: tenants.depositRequired,
+						depositAmountCents: tenants.depositAmountCents
+					})
+					.from(tenants)
+					.where(eq(tenants.id, tenantId))
+					.limit(1);
+
+				if (tenantRow?.depositRequired && tenantRow.depositAmountCents >= 50) {
+					const depositResult = await createDepositIntent(
+						db,
+						tenantId,
+						effectiveCustomerId,
+						appointment.id,
+						tenantRow.depositAmountCents,
+						'eur'
+					);
+
+					if (depositResult.success) {
+						depositData = {
+							depositRequired: true,
+							clientSecret: depositResult.clientSecret,
+							depositAmount: tenantRow.depositAmountCents,
+							depositCurrency: 'eur',
+							depositId: depositResult.depositId
+						};
+						console.log(
+							`[payments] Deposit intent for appointment: apptId=${appointment.id} depositId=${depositResult.depositId} amount=${tenantRow.depositAmountCents}`
+						);
+					} else {
+						console.error(
+							`[payments] Deposit intent failed for appointment=${appointment.id}: ${depositResult.error}`
+						);
+					}
+				}
+			} catch (err) {
+				console.error('[payments] Deposit check failed:', err);
+				// Non-fatal — appointment still created, just no deposit required
+			}
+		}
+
 		return {
 			success: true,
 			data: {
@@ -509,7 +464,8 @@ async function handleCreateAppointment(
 					endTime: appointment.endTime.toISOString(),
 					status: appointment.status,
 					customerName: appointment.customerName
-				}
+				},
+				...(depositData ?? {})
 			}
 		};
 	} catch (err) {
@@ -523,10 +479,6 @@ async function handleCreateAppointment(
 		throw err; // Re-throw unexpected errors for the outer catch
 	}
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
 
 // ---------------------------------------------------------------------------
 // Reschedule & Cancel handlers (S03)
@@ -782,6 +734,100 @@ async function handleCancelAppointment(
 			};
 		}
 
+		// --- S02: Deposit policy enforcement ---
+		let depositOutcome: {
+			depositRefunded?: boolean;
+			depositForfeited?: boolean;
+			depositAmountCents?: number;
+			depositCurrency?: string;
+		} = {};
+
+		try {
+			// Query for a captured deposit on this appointment
+			const [capturedDeposit] = await db
+				.select()
+				.from(deposits)
+				.where(
+					and(
+						eq(deposits.appointmentId, args.appointmentId),
+						eq(deposits.tenantId, tenantId),
+						eq(deposits.status, 'captured')
+					)
+				)
+				.limit(1);
+
+			if (capturedDeposit) {
+				// Load tenant cancellation settings
+				const [tenantRow] = await db
+					.select({
+						cancellationCutoffHours: tenants.cancellationCutoffHours
+					})
+					.from(tenants)
+					.where(eq(tenants.id, tenantId))
+					.limit(1);
+
+				const cutoffHours = tenantRow?.cancellationCutoffHours ?? 24;
+				const isFree = canCancelFree(appt.startTime, cutoffHours);
+
+				if (isFree) {
+					// Before cutoff → refund deposit
+					const refundResult = await refundDeposit(db, capturedDeposit.id);
+					if (refundResult.success) {
+						depositOutcome = {
+							depositRefunded: true,
+							depositAmountCents: capturedDeposit.amount,
+							depositCurrency: capturedDeposit.currency
+						};
+						console.log(
+							`[payments] Deposit refund on cancel: depositId=${capturedDeposit.id} appointmentId=${args.appointmentId}`
+						);
+					} else {
+						console.error(
+							`[payments] Deposit refund failed on cancel: depositId=${capturedDeposit.id} — ${refundResult.error}`
+						);
+					}
+				} else {
+					// After cutoff → forfeit deposit
+					const forfeitResult = await forfeitDeposit(db, capturedDeposit.id);
+					if (forfeitResult.success) {
+						depositOutcome = {
+							depositForfeited: true,
+							depositAmountCents: capturedDeposit.amount,
+							depositCurrency: capturedDeposit.currency
+						};
+						console.log(
+							`[payments] Deposit forfeit on cancel: depositId=${capturedDeposit.id} appointmentId=${args.appointmentId}`
+						);
+					} else {
+						console.error(
+							`[payments] Deposit forfeit failed on cancel: depositId=${capturedDeposit.id} — ${forfeitResult.error}`
+						);
+					}
+				}
+
+				// Fire deposit notification (fire-and-forget)
+				if (depositOutcome.depositRefunded || depositOutcome.depositForfeited) {
+					const depositNotifFn = depositOutcome.depositRefunded
+						? notifyDepositRefunded
+						: notifyDepositForfeited;
+					Promise.resolve()
+						.then(async () => {
+							await depositNotifFn(db, tenantId, capturedDeposit.id);
+						})
+						.catch((err) =>
+							console.error('[notifications] deposit notification error:', err)
+						);
+				}
+			} else {
+				console.log(
+					`[payments] No captured deposit for appointment=${args.appointmentId}`
+				);
+			}
+		} catch (err) {
+			// Deposit policy enforcement is non-fatal — cancellation still proceeds
+			console.error('[payments] Deposit policy check failed:', err);
+		}
+
 		const cancelled = await cancelAppointment(db, tenantId, args.appointmentId);
 
 		// Enrich with human-readable names
@@ -852,7 +898,8 @@ async function handleCancelAppointment(
 					endTime: cancelled.endTime.toISOString(),
 					status: cancelled.status,
 					customerName: cancelled.customerName
-				}
+				},
+				...depositOutcome
 			}
 		};
 	} catch (err) {
@@ -866,10 +913,6 @@ async function handleCancelAppointment(
 		throw err;
 	}
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
 
 // ---------------------------------------------------------------------------
 // Calendar fallback handler (S04)
@@ -951,10 +994,4 @@ async function handleShowCalendar(
 		}
 	};
 }
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
+

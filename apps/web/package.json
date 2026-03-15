@@ -13,30 +13,15 @@
 		"paraglide:compile": "paraglide-js compile --outdir src/lib/paraglide"
 	},
 	"dependencies": {
-<<<<<<< HEAD
-<<<<<<< HEAD
 		"@internationalized/date": "^3.12.0",
 		"@repo/db": "workspace:*",
-<<<<<<< HEAD
 		"bits-ui": "^2.16.3",
 		"drizzle-orm": "^0.44.7",
 		"firebase-admin": "^13.7.0",
 		"openai": "^6.27.0",
 		"pg-boss": "^12.14.0",
+		"stripe": "^20.4.1",
 		"sveltekit-superforms": "^2.30.0",
-=======
-		"@repo/db": "workspace:*",
->>>>>>> gsd/M001/S02
-=======
-=======
-		"@internationalized/date": "^3.12.0",
-		"@repo/db": "workspace:*",
-		"bits-ui": "^2.16.3",
->>>>>>> gsd/M001/S06
-		"drizzle-orm": "^0.44.7",
-		"openai": "^6.27.0",
-		"sveltekit-superforms": "^2.30.0",
->>>>>>> gsd/M001/S05
 		"zod": "^4.3.6"
 	},
 	"devDependencies": {

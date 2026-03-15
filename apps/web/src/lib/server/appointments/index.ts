@@ -54,14 +54,7 @@ export type CreateAppointmentInput = {
 	serviceId: string;
 	customerName: string;
 	customerPhone?: string;
-<<<<<<< HEAD
-<<<<<<< HEAD
 	customerId?: string;
-=======
->>>>>>> gsd/M001/S04
-=======
-	customerId?: string;
->>>>>>> gsd/M002/S02
 	startTime: Date;
 	endTime: Date;
 	bufferMinutes?: number;
@@ -80,14 +73,7 @@ export type GetAppointmentsOpts = {
 	to?: Date;
 	staffId?: string;
 	status?: string;
-<<<<<<< HEAD
-<<<<<<< HEAD
 	customerId?: string;
-=======
->>>>>>> gsd/M001/S04
-=======
-	customerId?: string;
->>>>>>> gsd/M002/S03
 };
 
 type AppointmentRow = typeof appointments.$inferSelect;
@@ -155,14 +141,7 @@ export async function createAppointment(
 		serviceId,
 		customerName,
 		customerPhone,
-<<<<<<< HEAD
-<<<<<<< HEAD
 		customerId,
-=======
->>>>>>> gsd/M001/S04
-=======
-		customerId,
->>>>>>> gsd/M002/S02
 		startTime,
 		endTime,
 		bufferMinutes = 0,
@@ -244,14 +223,7 @@ export async function createAppointment(
 				serviceId,
 				customerName,
 				customerPhone: customerPhone ?? null,
-<<<<<<< HEAD
-<<<<<<< HEAD
 				customerId: customerId ?? null,
-=======
->>>>>>> gsd/M001/S04
-=======
-				customerId: customerId ?? null,
->>>>>>> gsd/M002/S02
 				startTime,
 				endTime,
 				status: 'scheduled',
@@ -349,14 +321,7 @@ export async function rescheduleAppointment(
 				serviceId: oldAppt.serviceId,
 				customerName: oldAppt.customerName,
 				customerPhone: oldAppt.customerPhone,
-<<<<<<< HEAD
-<<<<<<< HEAD
 				customerId: oldAppt.customerId,
-=======
->>>>>>> gsd/M001/S04
-=======
-				customerId: oldAppt.customerId,
->>>>>>> gsd/M002/S03
 				startTime: newSlot.startTime,
 				endTime: newSlot.endTime,
 				status: 'scheduled',
@@ -424,18 +389,9 @@ export async function getAppointments(
 	if (opts.status) {
 		conditions.push(eq(appointments.status, opts.status));
 	}
-<<<<<<< HEAD
-<<<<<<< HEAD
 	if (opts.customerId) {
 		conditions.push(eq(appointments.customerId, opts.customerId));
 	}
-=======
->>>>>>> gsd/M001/S04
-=======
-	if (opts.customerId) {
-		conditions.push(eq(appointments.customerId, opts.customerId));
-	}
->>>>>>> gsd/M002/S03
 
 	const rows = await db
 		.select()

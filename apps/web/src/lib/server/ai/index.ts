@@ -11,41 +11,17 @@ import type { ChatCompletionMessageParam } from 'openai/resources/chat/completio
 import { zodFunction } from 'openai/helpers/zod';
 import type { Database } from '@repo/db/client';
 import { getOpenAIClient, CHAT_MODEL } from './client';
-<<<<<<< HEAD
-<<<<<<< HEAD
 import { buildSystemPrompt, type CustomerContext } from './system-prompt';
-=======
-import { buildSystemPrompt } from './system-prompt';
->>>>>>> gsd/M002/S01
-=======
-import { buildSystemPrompt, type CustomerContext } from './system-prompt';
->>>>>>> gsd/M002/S02
 import { executeToolCall } from './tools';
 import {
 	listServicesParams,
 	listStaffParams,
 	checkAvailabilityParams,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
 	cancelAppointmentParams,
 	showCalendarParams
-=======
-	createAppointmentParams
->>>>>>> gsd/M002/S01
-=======
-	createAppointmentParams,
-	listMyAppointmentsParams,
-	rescheduleAppointmentParams,
-<<<<<<< HEAD
-	cancelAppointmentParams
->>>>>>> gsd/M002/S03
-=======
-	cancelAppointmentParams,
-	showCalendarParams
->>>>>>> gsd/M002/S04
 } from './tool-schemas';
 import type { ChatStreamEvent } from './types';
 
@@ -90,15 +66,7 @@ function applySlidingWindow(
  * The function must return a string (serialized JSON) — this is what the SDK
  * feeds back to the model as the tool result.
  */
-<<<<<<< HEAD
-<<<<<<< HEAD
 function buildRunnableTools(db: Database, tenantId: string, customerContext?: CustomerContext) {
-=======
-function buildRunnableTools(db: Database, tenantId: string) {
->>>>>>> gsd/M002/S01
-=======
-function buildRunnableTools(db: Database, tenantId: string, customerContext?: CustomerContext) {
->>>>>>> gsd/M002/S02
 	return [
 		zodFunction({
 			name: 'list_services',
@@ -144,8 +112,6 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 				customerPhone?: string | null;
 				bufferMinutes?: number | null;
 			}) => {
-<<<<<<< HEAD
-<<<<<<< HEAD
 				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
 			}
@@ -185,10 +151,6 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 				const result = await executeToolCall(db, tenantId, 'cancel_appointment', args, customerContext);
 				return JSON.stringify({ ...result, _toolName: 'cancel_appointment' });
 			}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
 		}),
 		zodFunction({
 			name: 'show_calendar',
@@ -199,19 +161,6 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
 				const result = await executeToolCall(db, tenantId, 'show_calendar', args);
 				return JSON.stringify({ ...result, _toolName: 'show_calendar' });
 			}
-<<<<<<< HEAD
-=======
-				const result = await executeToolCall(db, tenantId, 'create_appointment', args);
-=======
-				const result = await executeToolCall(db, tenantId, 'create_appointment', args, customerContext);
->>>>>>> gsd/M002/S02
-				return JSON.stringify({ ...result, _toolName: 'create_appointment' });
-			}
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
 		})
 	];
 }
@@ -235,22 +184,13 @@ function buildRunnableTools(db: Database, tenantId: string, customerContext?: Cu
  * @param messages - Conversation history (user + assistant messages, no system prompt)
  * @param tenantName - Business name for the system prompt
  * @param locale - Optional locale hint
-<<<<<<< HEAD
-<<<<<<< HEAD
  * @param customerContext - Optional authenticated customer data for personalization
-=======
->>>>>>> gsd/M002/S01
-=======
- * @param customerContext - Optional authenticated customer data for personalization
->>>>>>> gsd/M002/S02
  */
 export async function* handleChatTurn(
 	db: Database,
 	tenantId: string,
 	messages: ChatCompletionMessageParam[],
 	tenantName: string,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	locale?: string,
 	customerContext?: CustomerContext
 ): AsyncGenerator<ChatStreamEvent> {
@@ -258,23 +198,6 @@ export async function* handleChatTurn(
 
 	// Build system prompt (with customer context if authenticated)
 	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale, customerContext);
-=======
-	locale?: string
-): AsyncGenerator<ChatStreamEvent> {
-	const currentDate = new Date().toISOString().slice(0, 10);
-
-	// Build system prompt
-	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale);
->>>>>>> gsd/M002/S01
-=======
-	locale?: string,
-	customerContext?: CustomerContext
-): AsyncGenerator<ChatStreamEvent> {
-	const currentDate = new Date().toISOString().slice(0, 10);
-
-	// Build system prompt (with customer context if authenticated)
-	const systemPrompt = buildSystemPrompt(tenantName, currentDate, locale, customerContext);
->>>>>>> gsd/M002/S02
 	const systemMessage: ChatCompletionMessageParam = {
 		role: 'system',
 		content: systemPrompt
@@ -284,18 +207,8 @@ export async function* handleChatTurn(
 	const allMessages = [systemMessage, ...messages];
 	const windowedMessages = applySlidingWindow(allMessages);
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 	// Build tools with function implementations (including customer context for appointment auto-population)
 	const tools = buildRunnableTools(db, tenantId, customerContext);
-=======
-	// Build tools with function implementations
-	const tools = buildRunnableTools(db, tenantId);
->>>>>>> gsd/M002/S01
-=======
-	// Build tools with function implementations (including customer context for appointment auto-population)
-	const tools = buildRunnableTools(db, tenantId, customerContext);
->>>>>>> gsd/M002/S02
 
 	// Get OpenAI client
 	let client;

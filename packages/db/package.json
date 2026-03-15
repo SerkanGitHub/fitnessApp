@@ -24,6 +24,7 @@
 	},
 	"devDependencies": {
 		"@repo/typescript-config": "workspace:*",
+		"@types/node": "^25.5.0",
 		"drizzle-kit": "^0.31.1",
 		"pg-boss": "^12.14.0",
 		"tsx": "^4.19.4",

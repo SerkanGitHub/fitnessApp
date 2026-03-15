@@ -154,10 +154,6 @@ export const rescheduleAppointmentSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S02
 // Auth Schemas
 // ---------------------------------------------------------------------------
 
@@ -179,11 +175,7 @@ export const verifyOtpSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M001/S05
-=======
->>>>>>> gsd/M002/S02
+
 // Param Schemas
 // ---------------------------------------------------------------------------
 
@@ -191,3 +183,27 @@ export const verifyOtpSchema = z.object({
  * Validates a single UUID string (for path parameters).
  */
 export const uuidParamSchema = z.uuid();
+
+// ---------------------------------------------------------------------------
+// Deposit Schemas
+// ---------------------------------------------------------------------------
+
+/**
+ * Schema for deposit settings (tenant configuration).
+ * depositAmountCents must be at least 50 (Stripe EUR minimum).
+ * cancellationCutoffHours must be at least 1.
+ */
+export const depositSettingsSchema = z.object({
+	depositAmountCents: z.int().min(50),
+	cancellationCutoffHours: z.int().min(1),
+	depositRequired: z.boolean()
+});
+
+/**
+ * Schema for creating a deposit intent.
+ * Requires a valid appointment UUID.
+ */
+export const createIntentSchema = z.object({
+	appointmentId: z.uuid()
+});
+

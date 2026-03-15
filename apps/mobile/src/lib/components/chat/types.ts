@@ -28,10 +28,29 @@ export type StreamEvent =
 	| { type: 'tool_result'; name: string; result: unknown }
 	| { type: 'done' }
 	| { type: 'error'; message: string; code?: string };
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
+
+// ---------------------------------------------------------------------------
+// Payment / deposit types (S02)
+// ---------------------------------------------------------------------------
+
+/** State of the inline payment form in the chat. */
+export type PaymentState = 'idle' | 'processing' | 'success' | 'error';
+
+/** Deposit payment info extracted from a create_appointment tool result. */
+export interface DepositPaymentInfo {
+	depositRequired: boolean;
+	clientSecret: string;
+	amount: number;
+	currency: string;
+	depositId: string;
+}
+
+/** A chat entry representing an inline payment form. */
+export interface PaymentEntry {
+	id: string;
+	depositInfo: DepositPaymentInfo;
+	state: PaymentState;
+}
 
 // ---------------------------------------------------------------------------
 // Calendar slot picker types (S04)
@@ -83,8 +102,4 @@ export interface CalendarBookParams {
 	startTime: string; // ISO datetime
 	endTime: string; // ISO datetime
 }
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S04
+

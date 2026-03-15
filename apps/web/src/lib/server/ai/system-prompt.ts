@@ -56,10 +56,6 @@ function formatDate(d: Date): string {
 }
 
 // ---------------------------------------------------------------------------
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S02
 // Customer context type for authenticated customers
 // ---------------------------------------------------------------------------
 
@@ -110,11 +106,7 @@ function buildCustomerSection(ctx: CustomerContext): string {
 }
 
 // ---------------------------------------------------------------------------
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S02
+
 // System prompt builder
 // ---------------------------------------------------------------------------
 
@@ -124,29 +116,13 @@ function buildCustomerSection(ctx: CustomerContext): string {
  * @param tenantName - Name of the salon/business
  * @param currentDate - Current date in YYYY-MM-DD format (for date resolution context)
  * @param locale - Optional locale hint (e.g., 'de', 'en'). If omitted, AI auto-detects.
-<<<<<<< HEAD
-<<<<<<< HEAD
  * @param customerContext - Optional authenticated customer data for personalization
-=======
->>>>>>> gsd/M002/S01
-=======
- * @param customerContext - Optional authenticated customer data for personalization
->>>>>>> gsd/M002/S02
  */
 export function buildSystemPrompt(
 	tenantName: string,
 	currentDate: string,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	locale?: string,
 	customerContext?: CustomerContext
-=======
-	locale?: string
->>>>>>> gsd/M002/S01
-=======
-	locale?: string,
-	customerContext?: CustomerContext
->>>>>>> gsd/M002/S02
 ): string {
 	const localeHint = locale
 		? `The customer's preferred language is ${locale === 'de' ? 'German' : locale === 'en' ? 'English' : locale === 'fr' ? 'French' : locale === 'es' ? 'Spanish' : locale === 'it' ? 'Italian' : locale}. Respond in that language.`
@@ -170,8 +146,6 @@ When the customer mentions a relative date, calculate the specific YYYY-MM-DD da
 - If you don't have information, call the appropriate tool or ask the customer.
 - NEVER confirm a booking without actually calling create_appointment and receiving a successful result.
 - If a tool call fails, explain the error honestly to the customer.
-<<<<<<< HEAD
-<<<<<<< HEAD
 ${customerContext ? buildCustomerSection(customerContext) : ''}
 ## Conversation Flow
 Guide the customer through booking step by step:
@@ -181,25 +155,6 @@ Guide the customer through booking step by step:
 4. **Confirm**: Present the specific slot (staff name, time, service) and ask for confirmation.
 5. **Customer name**: ${customerContext ? `Already known: ${customerContext.name}. Do NOT ask for their name again.` : 'Before booking, you MUST collect the customer\'s full name. Ask if not provided.'}
 6. **Book**: Only after explicit confirmation, call create_appointment.${customerContext ? ` Use the customer's known name and phone — do not ask for these.` : ''}
-=======
-
-=======
-${customerContext ? buildCustomerSection(customerContext) : ''}
->>>>>>> gsd/M002/S02
-## Conversation Flow
-Guide the customer through booking step by step:
-1. **Service**: What service do they need? If unclear, call list_services and present options.${customerContext?.preferredServiceName ? ` If they say "the usual" or similar, suggest ${customerContext.preferredServiceName}.` : ''}
-2. **Staff preference**: Any preferred stylist? Optional — skip if the customer has no preference.${customerContext?.preferredStaffName ? ` You may suggest ${customerContext.preferredStaffName} since that's who they usually book with.` : ''}
-3. **When**: What date/time? Resolve relative dates, then call check_availability.
-4. **Confirm**: Present the specific slot (staff name, time, service) and ask for confirmation.
-<<<<<<< HEAD
-5. **Customer name**: Before booking, you MUST collect the customer's full name. Ask if not provided.
-6. **Book**: Only after explicit confirmation, call create_appointment.
->>>>>>> gsd/M002/S01
-=======
-5. **Customer name**: ${customerContext ? `Already known: ${customerContext.name}. Do NOT ask for their name again.` : 'Before booking, you MUST collect the customer\'s full name. Ask if not provided.'}
-6. **Book**: Only after explicit confirmation, call create_appointment.${customerContext ? ` Use the customer's known name and phone — do not ask for these.` : ''}
->>>>>>> gsd/M002/S02
 
 ## Behavior
 - Be conversational but efficient. Don't overwhelm with too many options at once.
@@ -207,10 +162,6 @@ Guide the customer through booking step by step:
 - If no slots are available, suggest the next day or ask if another date works.
 - Keep responses concise. Customers are on mobile.
 - Phone number is optional — only ask if the customer volunteers it or if you need it for confirmation.
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
 - Always include the customer's name in the booking confirmation message.
 
 ## Reschedule & Cancel (authenticated customers only)
@@ -221,11 +172,16 @@ If the customer wants to reschedule or cancel:
 4. For cancel: confirm the appointment details and ask for explicit confirmation before calling cancel_appointment.
 5. NEVER reschedule or cancel without explicit customer confirmation.
 6. If the customer is not authenticated, tell them to verify their phone number first.
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
 7. Past, completed, or cancelled appointments cannot be modified.
+
+## Deposit & Cancellation Policy
+When a customer cancels an appointment that has a deposit:
+- The cancel_appointment result may include \`depositRefunded: true\` or \`depositForfeited: true\`.
+- If \`depositRefunded: true\`: the deposit has been refunded. Inform the customer: "Your deposit of {amount} EUR has been refunded."
+- If \`depositForfeited: true\`: the deposit was forfeited due to late cancellation. Inform the customer: "Your deposit of {amount} EUR has been forfeited because the cancellation was within the cutoff period."
+- The \`depositAmountCents\` field contains the amount in cents — divide by 100 to get EUR.
+- If neither flag is present, there was no deposit on the appointment — handle as a normal cancellation.
+- ALWAYS be transparent about the deposit outcome.
 
 ## Calendar Fallback
 Call \`show_calendar\` to display an interactive visual calendar when:
@@ -234,13 +190,4 @@ Call \`show_calendar\` to display an interactive visual calendar when:
 3. The customer expresses constraints that are better served by visual selection (e.g. "I need something between Tuesday and Thursday, not too early, not too late").
 Pass any known serviceId and/or staffId from the conversation context so the calendar pre-filters results. Omit the date parameter to default to today, or pass a specific date if the customer mentioned one.
 After calling show_calendar, briefly tell the customer they can pick a slot from the calendar that appeared.`;
-<<<<<<< HEAD
-=======
-- Always include the customer's name in the booking confirmation message.`;
->>>>>>> gsd/M002/S01
-=======
-7. Past, completed, or cancelled appointments cannot be modified.`;
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
 }

@@ -1,6 +1,6 @@
 import { and, eq, type SQL } from 'drizzle-orm';
 import type { PgTable, TableConfig } from 'drizzle-orm/pg-core';
-import type { Database } from './client';
+import type { Database } from './client.js';
 
 /**
  * A table that has a tenant_id column.
@@ -54,7 +54,7 @@ export function tenantDb(db: Database, tenantId: string) {
 					? and(tenantCondition, ...conditions)!
 					: tenantCondition;
 
-			return db.select().from(table).where(allConditions);
+			return db.select().from(table as any).where(allConditions);
 		},
 
 		/**

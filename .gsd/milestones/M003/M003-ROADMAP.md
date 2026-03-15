@@ -61,7 +61,7 @@ This milestone is complete only when all are true:
 - [x] **S01: Push & SMS Notifications with Scheduled Reminders** `risk:high` `depends:[]`
   > After this: A customer who books via chat receives a push notification and SMS confirmation on their real device. A stylist receives a push notification for new bookings. Scheduled reminders fire 24h and 1h before appointments via pg-boss. All notification infrastructure (push token storage, FCM sending, SMS via Twilio, job scheduler) is operational and reusable by downstream slices. Verified on a real iOS device via Capacitor.
 
-- [ ] **S02: Stripe Deposits & Cancellation Policy** `risk:medium` `depends:[S01]`
+- [x] **S02: Stripe Deposits & Cancellation Policy** `risk:medium` `depends:[S01]`
   > After this: A studio can configure deposit requirements. A customer booking an appointment with a deposit-required service sees a Stripe payment form in the mobile app, pays a deposit, and receives a payment confirmation notification. Cancelling before the cutoff triggers an automatic Stripe refund. Cancelling after the cutoff forfeits the deposit. Stripe webhooks update payment status in the database. The AI chat cancellation tool enforces the cancellation policy. Verified with real Stripe test-mode payments on a real device.
 
 - [ ] **S03: No-Show Reputation & Deposit Escalation** `risk:low` `depends:[S01, S02]`

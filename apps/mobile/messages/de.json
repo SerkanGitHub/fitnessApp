@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
   "app_description": "Ihr intelligenter Buchungsassistent",
   "app_title": "CUTTIME",
   "auth_error_generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
@@ -19,10 +15,9 @@
   "auth_phone_submit": "Code anfordern",
   "auth_phone_submitting": "Code wird gesendet...",
   "auth_phone_title": "Willkommen bei CUTTIME",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
+  "cancel_deposit_cutoff_info": "Kostenlose Stornierung bis {hours} Stunden vor dem Termin. Danach wird die Anzahlung einbehalten.",
+  "cancel_deposit_forfeited": "Die Anzahlung von {amount} wurde aufgrund verspäteter Stornierung einbehalten.",
+  "cancel_deposit_refunded": "Die Anzahlung von {amount} wurde erstattet.",
   "calendar_auth_required": "Bitte melden Sie sich an, um einen Termin zu buchen",
   "calendar_booking_message": "Bitte buche: {serviceName} bei {staffName} am {date} um {time}",
   "calendar_description": "Wählen Sie ein Datum und eine Uhrzeit",
@@ -35,11 +30,6 @@
   "calendar_select_staff": "Mitarbeiter wählen",
   "calendar_slots_error": "Fehler beim Laden der Verfügbarkeit. Bitte versuchen Sie es erneut.",
   "calendar_title": "Termin buchen",
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Bitte melden Sie sich mit Ihrer Telefonnummer an, um fortzufahren.",
   "chat_auth_required_title": "Anmeldung erforderlich",
   "chat_connection_error_title": "Verbindungsfehler",
@@ -55,53 +45,12 @@
   "chat_tool_list_services": "Lade Services...",
   "chat_tool_list_staff": "Lade Mitarbeiter...",
   "chat_tool_reschedule_appointment": "Verschiebe Termin...",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Lade Kalender...",
-<<<<<<< HEAD
-  "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
-=======
-	"app_title": "CUTTIME",
-	"app_description": "Ihr intelligenter Buchungsassistent",
-	"auth_phone_title": "Willkommen bei CUTTIME",
-	"auth_phone_description": "Geben Sie Ihre Telefonnummer ein, um sich anzumelden.",
-	"auth_phone_placeholder": "+49 151 12345678",
-	"auth_phone_submit": "Code anfordern",
-	"auth_phone_submitting": "Code wird gesendet...",
-	"auth_otp_title": "Code eingeben",
-	"auth_otp_description": "Wir haben einen 6-stelligen Code an {phone} gesendet.",
-	"auth_otp_resend": "Code erneut senden",
-	"auth_otp_resend_countdown": "Erneut senden in {seconds} Sekunden",
-	"auth_otp_back": "Andere Nummer verwenden",
-	"auth_otp_verifying": "Code wird geprüft...",
-	"auth_error_rate_limited": "Zu viele Versuche. Bitte warten Sie {seconds} Sekunden.",
-	"auth_error_invalid_code": "Ungültiger Code. Bitte versuchen Sie es erneut.",
-	"auth_error_generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
-	"chat_input_placeholder": "Nachricht eingeben...",
-	"chat_send_aria_label": "Nachricht senden",
-	"chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
-	"chat_tool_list_services": "Lade Services...",
-	"chat_tool_list_staff": "Lade Mitarbeiter...",
-	"chat_tool_check_availability": "Prüfe Verfügbarkeit...",
-	"chat_tool_create_appointment": "Erstelle Termin...",
-	"chat_error_generic": "Es tut mir leid, es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
-	"chat_error_connection": "Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
-	"chat_connection_error_title": "Verbindungsfehler",
-<<<<<<< HEAD
-	"chat_messages_aria_label": "Chat-Nachrichten"
->>>>>>> gsd/M002/S01
-=======
-	"chat_messages_aria_label": "Chat-Nachrichten",
-	"chat_auth_required_title": "Anmeldung erforderlich",
-	"chat_auth_required_description": "Bitte melden Sie sich mit Ihrer Telefonnummer an, um fortzufahren."
->>>>>>> gsd/M002/S02
-=======
-  "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
->>>>>>> gsd/M002/S03
-=======
   "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
+  "deposit_status_captured": "Eingezogen",
+  "deposit_status_forfeited": "Einbehalten",
+  "deposit_status_pending": "Ausstehend",
+  "deposit_status_refunded": "Erstattet",
   "notification_booking_confirmed_body": "Dein Termin für {serviceName} bei {staffName} am {date} um {time} ist bestätigt.",
   "notification_booking_confirmed_title": "Buchungsbestätigung",
   "notification_cancelled_body": "Dein Termin für {serviceName} am {date} um {time} wurde storniert.",
@@ -112,7 +61,15 @@
   "notification_reminder_24h_title": "Terminerinnerung",
   "notification_rescheduled_body": "Dein Termin für {serviceName} wurde auf den {date} um {time} verschoben.",
   "notification_rescheduled_title": "Termin verschoben",
+  "pay_deposit_amount": "Anzahlung: {amount}",
+  "pay_deposit_button": "{amount} bezahlen",
+  "pay_deposit_dev_bypass": "Dev-Zahlung ({amount})",
+  "pay_deposit_dev_info": "Entwicklungsmodus — keine echte Zahlung",
+  "pay_deposit_error": "Zahlung fehlgeschlagen",
+  "pay_deposit_processing": "Zahlung wird verarbeitet...",
+  "pay_deposit_retry": "Erneut versuchen",
+  "pay_deposit_success": "Zahlung erfolgreich",
+  "pay_deposit_title": "Anzahlung erforderlich",
   "push_permission_description": "Erhalte Erinnerungen und Benachrichtigungen zu deinen Terminen.",
   "push_permission_title": "Benachrichtigungen aktivieren"
->>>>>>> gsd/M003/S01
 }

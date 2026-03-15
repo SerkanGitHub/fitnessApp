@@ -16,7 +16,10 @@ export type NotificationType =
 	| 'reminder_1h'
 	| 'cancellation'
 	| 'reschedule'
-	| 'new_booking_staff';
+	| 'new_booking_staff'
+	| 'deposit_confirmation'
+	| 'deposit_refunded'
+	| 'deposit_forfeited';
 
 export type NotificationParams = {
 	serviceName: string;
@@ -24,6 +27,7 @@ export type NotificationParams = {
 	customerName: string;
 	date: string;
 	time: string;
+	amount?: string;
 };
 
 type TemplateEntry = {
@@ -58,6 +62,18 @@ const templates: Record<string, LocaleTemplates> = {
 		new_booking_staff: {
 			title: 'Neue Buchung',
 			body: '{customerName} hat einen Termin für {serviceName} am {date} um {time} gebucht.'
+		},
+		deposit_confirmation: {
+			title: 'Anzahlung bestätigt',
+			body: 'Deine Anzahlung von {amount} für {serviceName} wurde bestätigt.'
+		},
+		deposit_refunded: {
+			title: 'Anzahlung erstattet',
+			body: 'Deine Anzahlung von {amount} für {serviceName} wurde erstattet.'
+		},
+		deposit_forfeited: {
+			title: 'Anzahlung einbehalten',
+			body: 'Deine Anzahlung von {amount} für {serviceName} wurde aufgrund einer verspäteten Stornierung einbehalten.'
 		}
 	},
 	en: {
@@ -84,6 +100,18 @@ const templates: Record<string, LocaleTemplates> = {
 		new_booking_staff: {
 			title: 'New Booking',
 			body: '{customerName} booked an appointment for {serviceName} on {date} at {time}.'
+		},
+		deposit_confirmation: {
+			title: 'Deposit Confirmed',
+			body: 'Your deposit of {amount} for {serviceName} has been confirmed.'
+		},
+		deposit_refunded: {
+			title: 'Deposit Refunded',
+			body: 'Your deposit of {amount} for {serviceName} has been refunded.'
+		},
+		deposit_forfeited: {
+			title: 'Deposit Forfeited',
+			body: 'Your deposit of {amount} for {serviceName} was forfeited due to late cancellation.'
 		}
 	}
 };
@@ -94,7 +122,8 @@ function interpolate(template: string, params: NotificationParams): string {
 		.replace(/\{staffName\}/g, params.staffName)
 		.replace(/\{customerName\}/g, params.customerName)
 		.replace(/\{date\}/g, params.date)
-		.replace(/\{time\}/g, params.time);
+		.replace(/\{time\}/g, params.time)
+		.replace(/\{amount\}/g, params.amount ?? '');
 }
 
 /**

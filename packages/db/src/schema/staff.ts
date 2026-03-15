@@ -8,8 +8,8 @@ import {
 	uniqueIndex,
 	uuid
 } from 'drizzle-orm/pg-core';
-import { tenants } from './tenants';
-import { services } from './services';
+import { tenants } from './tenants.js';
+import { services } from './services.js';
 
 export const staff = pgTable(
 	'staff',

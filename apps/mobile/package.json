@@ -52,6 +52,7 @@
 	"dependencies": {
 		"@capacitor/push-notifications": "^8.0.2",
 		"@internationalized/date": "^3.12.0",
+		"@stripe/stripe-js": "^8.9.0",
 		"bits-ui": "^2.16.3"
 	}
 }

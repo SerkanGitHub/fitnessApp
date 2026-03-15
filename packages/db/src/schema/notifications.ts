@@ -1,8 +1,8 @@
 import { index, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
-import { tenants } from './tenants';
-import { customers } from './customers';
-import { staff } from './staff';
-import { appointments } from './appointments';
+import { tenants } from './tenants.js';
+import { customers } from './customers.js';
+import { staff } from './staff.js';
+import { appointments } from './appointments.js';
 
 export const notifications = pgTable(
 	'notifications',

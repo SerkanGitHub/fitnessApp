@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
   "app_description": "Tu asistente de reservas inteligente",
   "app_title": "CUTTIME",
   "auth_error_generic": "Se ha producido un error. Por favor, inténtelo de nuevo.",
@@ -19,10 +15,9 @@
   "auth_phone_submit": "Solicitar código",
   "auth_phone_submitting": "Enviando código...",
   "auth_phone_title": "Bienvenido a CUTTIME",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
+  "cancel_deposit_cutoff_info": "Cancelación gratuita hasta {hours} horas antes de la cita. Después, se retendrá el depósito.",
+  "cancel_deposit_forfeited": "El depósito de {amount} ha sido retenido por cancelación tardía.",
+  "cancel_deposit_refunded": "El depósito de {amount} ha sido reembolsado.",
   "calendar_auth_required": "Inicie sesión para reservar una cita",
   "calendar_booking_message": "Por favor, reserva: {serviceName} con {staffName} el {date} a las {time}",
   "calendar_description": "Elija una fecha y hora",
@@ -35,11 +30,6 @@
   "calendar_select_staff": "Seleccionar personal",
   "calendar_slots_error": "Error al cargar la disponibilidad. Por favor, inténtelo de nuevo.",
   "calendar_title": "Reservar cita",
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Por favor, inicie sesión con su número de teléfono para continuar.",
   "chat_auth_required_title": "Inicio de sesión necesario",
   "chat_connection_error_title": "Error de conexión",
@@ -55,53 +45,12 @@
   "chat_tool_list_services": "Cargando servicios...",
   "chat_tool_list_staff": "Cargando personal...",
   "chat_tool_reschedule_appointment": "Reprogramando cita...",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Cargando calendario...",
-<<<<<<< HEAD
-  "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente."
-=======
-	"app_title": "CUTTIME",
-	"app_description": "Tu asistente de reservas inteligente",
-	"auth_phone_title": "Bienvenido a CUTTIME",
-	"auth_phone_description": "Introduzca su número de teléfono para iniciar sesión.",
-	"auth_phone_placeholder": "+49 151 12345678",
-	"auth_phone_submit": "Solicitar código",
-	"auth_phone_submitting": "Enviando código...",
-	"auth_otp_title": "Introducir código",
-	"auth_otp_description": "Hemos enviado un código de 6 dígitos a {phone}.",
-	"auth_otp_resend": "Reenviar código",
-	"auth_otp_resend_countdown": "Reenviar en {seconds} segundos",
-	"auth_otp_back": "Usar otro número",
-	"auth_otp_verifying": "Verificando código...",
-	"auth_error_rate_limited": "Demasiados intentos. Por favor, espere {seconds} segundos.",
-	"auth_error_invalid_code": "Código no válido. Por favor, inténtelo de nuevo.",
-	"auth_error_generic": "Se ha producido un error. Por favor, inténtelo de nuevo.",
-	"chat_input_placeholder": "Escribe un mensaje...",
-	"chat_send_aria_label": "Enviar mensaje",
-	"chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente.",
-	"chat_tool_list_services": "Cargando servicios...",
-	"chat_tool_list_staff": "Cargando personal...",
-	"chat_tool_check_availability": "Comprobando disponibilidad...",
-	"chat_tool_create_appointment": "Creando cita...",
-	"chat_error_generic": "Lo siento, se ha producido un error. Por favor, inténtelo de nuevo.",
-	"chat_error_connection": "Error de conexión. Por favor, compruebe su conexión a internet e inténtelo de nuevo.",
-	"chat_connection_error_title": "Error de conexión",
-<<<<<<< HEAD
-	"chat_messages_aria_label": "Mensajes del chat"
->>>>>>> gsd/M002/S01
-=======
-	"chat_messages_aria_label": "Mensajes del chat",
-	"chat_auth_required_title": "Inicio de sesión necesario",
-	"chat_auth_required_description": "Por favor, inicie sesión con su número de teléfono para continuar."
->>>>>>> gsd/M002/S02
-=======
-  "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente."
->>>>>>> gsd/M002/S03
-=======
   "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente.",
+  "deposit_status_captured": "Cobrado",
+  "deposit_status_forfeited": "Retenido",
+  "deposit_status_pending": "Pendiente",
+  "deposit_status_refunded": "Reembolsado",
   "notification_booking_confirmed_body": "Tu cita de {serviceName} con {staffName} el {date} a las {time} está confirmada.",
   "notification_booking_confirmed_title": "Reserva confirmada",
   "notification_cancelled_body": "Tu cita de {serviceName} el {date} a las {time} ha sido cancelada.",
@@ -112,7 +61,15 @@
   "notification_reminder_24h_title": "Recordatorio de cita",
   "notification_rescheduled_body": "Tu cita de {serviceName} se ha reprogramado para el {date} a las {time}.",
   "notification_rescheduled_title": "Cita reprogramada",
+  "pay_deposit_amount": "Depósito: {amount}",
+  "pay_deposit_button": "Pagar {amount}",
+  "pay_deposit_dev_bypass": "Pago de prueba ({amount})",
+  "pay_deposit_dev_info": "Modo de desarrollo — sin pago real",
+  "pay_deposit_error": "El pago ha fallado",
+  "pay_deposit_processing": "Procesando pago...",
+  "pay_deposit_retry": "Intentar de nuevo",
+  "pay_deposit_success": "Pago realizado con éxito",
+  "pay_deposit_title": "Depósito requerido",
   "push_permission_description": "Recibe recordatorios y novedades sobre tus citas.",
   "push_permission_title": "Activar notificaciones"
->>>>>>> gsd/M003/S01
 }

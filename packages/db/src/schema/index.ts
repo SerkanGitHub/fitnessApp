@@ -1,24 +1,16 @@
 // Schema barrel — re-exports all tables, relations, and enums.
 
 // Tables
-export { tenants } from './tenants';
-export { services } from './services';
-export { staff, staffCapabilities } from './staff';
-export { appointmentStatusEnum, appointments } from './appointments';
-export { studioHours, holidays, staffShifts } from './hours';
-export { chatSessions, chatMessages } from './chat';
-<<<<<<< HEAD
-<<<<<<< HEAD
-export { customers } from './customers';
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
-export { customers } from './customers';
->>>>>>> gsd/M002/S02
-=======
-export { notifications } from './notifications';
->>>>>>> gsd/M003/S01
+export { tenants } from './tenants.js';
+export { services } from './services.js';
+export { staff, staffCapabilities } from './staff.js';
+export { appointmentStatusEnum, appointments } from './appointments.js';
+export { studioHours, holidays, staffShifts } from './hours.js';
+export { chatSessions, chatMessages } from './chat.js';
+export { customers } from './customers.js';
+export { notifications } from './notifications.js';
+export { deposits } from './deposits.js';
+
 
 // Relations
 export {
@@ -31,20 +23,8 @@ export {
 	holidaysRelations,
 	staffShiftsRelations,
 	chatSessionsRelations,
-<<<<<<< HEAD
-<<<<<<< HEAD
 	chatMessagesRelations,
-<<<<<<< HEAD
-	customersRelations
-=======
-	chatMessagesRelations
->>>>>>> gsd/M002/S01
-=======
-	chatMessagesRelations,
-	customersRelations
->>>>>>> gsd/M002/S02
-=======
 	customersRelations,
-	notificationsRelations
->>>>>>> gsd/M003/S01
-} from './relations';
+	notificationsRelations,
+	depositsRelations
+} from './relations.js';

@@ -1,6 +1,6 @@
 import { boolean, date, index, integer, pgTable, text, time, uuid } from 'drizzle-orm/pg-core';
-import { tenants } from './tenants';
-import { staff } from './staff';
+import { tenants } from './tenants.js';
+import { staff } from './staff.js';
 
 export const studioHours = pgTable(
 	'studio_hours',

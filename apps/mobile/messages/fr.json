@@ -1,8 +1,4 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
   "app_description": "Votre assistant de réservation intelligent",
   "app_title": "CUTTIME",
   "auth_error_generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -19,10 +15,9 @@
   "auth_phone_submit": "Demander le code",
   "auth_phone_submitting": "Envoi du code...",
   "auth_phone_title": "Bienvenue chez CUTTIME",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
+  "cancel_deposit_cutoff_info": "Annulation gratuite jusqu'à {hours} heures avant le rendez-vous. Passé ce délai, l'acompte sera conservé.",
+  "cancel_deposit_forfeited": "L'acompte de {amount} a été conservé en raison d'une annulation tardive.",
+  "cancel_deposit_refunded": "L'acompte de {amount} a été remboursé.",
   "calendar_auth_required": "Veuillez vous connecter pour réserver un rendez-vous",
   "calendar_booking_message": "Veuillez réserver : {serviceName} avec {staffName} le {date} à {time}",
   "calendar_description": "Choisissez une date et une heure",
@@ -35,11 +30,6 @@
   "calendar_select_staff": "Choisir un membre",
   "calendar_slots_error": "Erreur lors du chargement des disponibilités. Veuillez réessayer.",
   "calendar_title": "Prendre rendez-vous",
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S03
-=======
->>>>>>> gsd/M002/S04
   "chat_auth_required_description": "Veuillez vous connecter avec votre numéro de téléphone pour continuer.",
   "chat_auth_required_title": "Connexion requise",
   "chat_connection_error_title": "Erreur de connexion",
@@ -55,53 +45,12 @@
   "chat_tool_list_services": "Chargement des services...",
   "chat_tool_list_staff": "Chargement du personnel...",
   "chat_tool_reschedule_appointment": "Reprogrammation du rendez-vous...",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Chargement du calendrier...",
-<<<<<<< HEAD
-  "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement."
-=======
-	"app_title": "CUTTIME",
-	"app_description": "Votre assistant de réservation intelligent",
-	"auth_phone_title": "Bienvenue chez CUTTIME",
-	"auth_phone_description": "Entrez votre numéro de téléphone pour vous connecter.",
-	"auth_phone_placeholder": "+49 151 12345678",
-	"auth_phone_submit": "Demander le code",
-	"auth_phone_submitting": "Envoi du code...",
-	"auth_otp_title": "Entrer le code",
-	"auth_otp_description": "Nous avons envoyé un code à 6 chiffres au {phone}.",
-	"auth_otp_resend": "Renvoyer le code",
-	"auth_otp_resend_countdown": "Renvoyer dans {seconds} secondes",
-	"auth_otp_back": "Utiliser un autre numéro",
-	"auth_otp_verifying": "Vérification du code...",
-	"auth_error_rate_limited": "Trop de tentatives. Veuillez patienter {seconds} secondes.",
-	"auth_error_invalid_code": "Code invalide. Veuillez réessayer.",
-	"auth_error_generic": "Une erreur s'est produite. Veuillez réessayer.",
-	"chat_input_placeholder": "Saisissez un message...",
-	"chat_send_aria_label": "Envoyer le message",
-	"chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement.",
-	"chat_tool_list_services": "Chargement des services...",
-	"chat_tool_list_staff": "Chargement du personnel...",
-	"chat_tool_check_availability": "Vérification de la disponibilité...",
-	"chat_tool_create_appointment": "Création du rendez-vous...",
-	"chat_error_generic": "Je suis désolé, une erreur s'est produite. Veuillez réessayer.",
-	"chat_error_connection": "Erreur de connexion. Veuillez vérifier votre connexion internet et réessayer.",
-	"chat_connection_error_title": "Erreur de connexion",
-<<<<<<< HEAD
-	"chat_messages_aria_label": "Messages du chat"
->>>>>>> gsd/M002/S01
-=======
-	"chat_messages_aria_label": "Messages du chat",
-	"chat_auth_required_title": "Connexion requise",
-	"chat_auth_required_description": "Veuillez vous connecter avec votre numéro de téléphone pour continuer."
->>>>>>> gsd/M002/S02
-=======
-  "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement."
->>>>>>> gsd/M002/S03
-=======
   "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement.",
+  "deposit_status_captured": "Encaissé",
+  "deposit_status_forfeited": "Conservé",
+  "deposit_status_pending": "En attente",
+  "deposit_status_refunded": "Remboursé",
   "notification_booking_confirmed_body": "Votre rendez-vous pour {serviceName} avec {staffName} le {date} à {time} est confirmé.",
   "notification_booking_confirmed_title": "Réservation confirmée",
   "notification_cancelled_body": "Votre rendez-vous pour {serviceName} le {date} à {time} a été annulé.",
@@ -112,7 +61,15 @@
   "notification_reminder_24h_title": "Rappel de rendez-vous",
   "notification_rescheduled_body": "Votre rendez-vous pour {serviceName} a été déplacé au {date} à {time}.",
   "notification_rescheduled_title": "Rendez-vous déplacé",
+  "pay_deposit_amount": "Acompte : {amount}",
+  "pay_deposit_button": "Payer {amount}",
+  "pay_deposit_dev_bypass": "Paiement test ({amount})",
+  "pay_deposit_dev_info": "Mode développement — aucun paiement réel",
+  "pay_deposit_error": "Le paiement a échoué",
+  "pay_deposit_processing": "Traitement du paiement...",
+  "pay_deposit_retry": "Réessayer",
+  "pay_deposit_success": "Paiement réussi",
+  "pay_deposit_title": "Acompte requis",
   "push_permission_description": "Recevez des rappels et des informations sur vos rendez-vous.",
   "push_permission_title": "Activer les notifications"
->>>>>>> gsd/M003/S01
 }

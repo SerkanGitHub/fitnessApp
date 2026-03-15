@@ -1,8 +1,8 @@
 import { boolean, index, integer, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
-import { tenants } from './tenants';
-import { staff } from './staff';
-import { services } from './services';
-import { customers } from './customers';
+import { tenants } from './tenants.js';
+import { staff } from './staff.js';
+import { services } from './services.js';
+import { customers } from './customers.js';
 
 export const appointmentStatusEnum = pgEnum('appointment_status', [
 	'scheduled',

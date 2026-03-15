@@ -1,22 +1,14 @@
 import { relations } from 'drizzle-orm';
-import { tenants } from './tenants';
-import { services } from './services';
-import { staff, staffCapabilities } from './staff';
-import { appointments } from './appointments';
-import { studioHours, holidays, staffShifts } from './hours';
-import { chatSessions, chatMessages } from './chat';
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { customers } from './customers';
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
-import { customers } from './customers';
->>>>>>> gsd/M002/S02
-=======
-import { notifications } from './notifications';
->>>>>>> gsd/M003/S01
+import { tenants } from './tenants.js';
+import { services } from './services.js';
+import { staff, staffCapabilities } from './staff.js';
+import { appointments } from './appointments.js';
+import { studioHours, holidays, staffShifts } from './hours.js';
+import { chatSessions, chatMessages } from './chat.js';
+import { customers } from './customers.js';
+import { notifications } from './notifications.js';
+import { deposits } from './deposits.js';
+
 
 // --- Tenants ---
 export const tenantsRelations = relations(tenants, ({ many }) => ({
@@ -28,22 +20,9 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 	staffShifts: many(staffShifts),
 	staffCapabilities: many(staffCapabilities),
 	chatSessions: many(chatSessions),
-<<<<<<< HEAD
-<<<<<<< HEAD
 	chatMessages: many(chatMessages),
-<<<<<<< HEAD
-	customers: many(customers)
-=======
-	chatMessages: many(chatMessages)
->>>>>>> gsd/M002/S01
-=======
-	chatMessages: many(chatMessages),
-	customers: many(customers)
->>>>>>> gsd/M002/S02
-=======
 	customers: many(customers),
-	notifications: many(notifications)
->>>>>>> gsd/M003/S01
+	deposits: many(deposits)
 }));
 
 // --- Services ---
@@ -102,7 +81,8 @@ export const appointmentsRelations = relations(appointments, ({ one, many }) => 
 		fields: [appointments.customerId],
 		references: [customers.id]
 	}),
-	notifications: many(notifications)
+	notifications: many(notifications),
+	deposits: many(deposits)
 }));
 
 // --- Studio Hours ---
@@ -139,19 +119,11 @@ export const chatSessionsRelations = relations(chatSessions, ({ one, many }) => 
 		fields: [chatSessions.tenantId],
 		references: [tenants.id]
 	}),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S02
 	customer: one(customers, {
 		fields: [chatSessions.customerId],
 		references: [customers.id]
 	}),
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S02
+
 	messages: many(chatMessages)
 }));
 
@@ -166,10 +138,6 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
 		references: [tenants.id]
 	})
 }));
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S02
 
 // --- Customers ---
 export const customersRelations = relations(customers, ({ one, many }) => ({
@@ -187,7 +155,8 @@ export const customersRelations = relations(customers, ({ one, many }) => ({
 	}),
 	appointments: many(appointments),
 	chatSessions: many(chatSessions),
-	notifications: many(notifications)
+	notifications: many(notifications),
+	deposits: many(deposits)
 }));
 
 // --- Notifications ---
@@ -209,8 +178,20 @@ export const notificationsRelations = relations(notifications, ({ one }) => ({
 		references: [appointments.id]
 	})
 }));
-<<<<<<< HEAD
-=======
->>>>>>> gsd/M002/S01
-=======
->>>>>>> gsd/M002/S02
+
+// --- Deposits ---
+export const depositsRelations = relations(deposits, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [deposits.tenantId],
+		references: [tenants.id]
+	}),
+	customer: one(customers, {
+		fields: [deposits.customerId],
+		references: [customers.id]
+	}),
+	appointment: one(appointments, {
+		fields: [deposits.appointmentId],
+		references: [appointments.id]
+	})
+}));
+

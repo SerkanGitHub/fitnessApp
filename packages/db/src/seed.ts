@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { createDb } from './client';
+import { createDb } from './client.js';
 import {
 	tenants,
 	services,
@@ -9,7 +9,7 @@ import {
 	holidays,
 	staffShifts,
 	appointments
-} from './schema/index';
+} from './schema/index.js';
 
 const DATABASE_URL =
 	process.env.DATABASE_URL ?? 'postgresql://cuttime:cuttime@localhost:5432/cuttime';

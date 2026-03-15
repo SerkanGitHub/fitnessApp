@@ -1,7 +1,7 @@
 import { index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
-import { tenants } from './tenants';
-import { staff } from './staff';
-import { services } from './services';
+import { tenants } from './tenants.js';
+import { staff } from './staff.js';
+import { services } from './services.js';
 
 export const customers = pgTable(
 	'customers',
@@ -17,6 +17,7 @@ export const customers = pgTable(
 		preferredStaffId: uuid('preferred_staff_id').references(() => staff.id),
 		preferredServiceId: uuid('preferred_service_id').references(() => services.id),
 		locale: text(),
+		stripeCustomerId: text('stripe_customer_id'),
 		createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 		updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()
 	},
