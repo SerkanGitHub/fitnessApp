@@ -1,0 +1,72 @@
+# Fastfile — CUTTIME build and deployment lanes
+# https://docs.fastlane.tools/
+
+default_platform(:ios)
+
+before_all do
+  UI.message("CUTTIME Fastlane")
+  UI.message("Version: #{lane_context[SharedValues::VERSION_NUMBER] rescue 'N/A'}")
+  UI.message("Build:   #{lane_context[SharedValues::BUILD_NUMBER] rescue 'N/A'}")
+end
+
+# ---------------------------------------------------------------------------
+# iOS
+# ---------------------------------------------------------------------------
+platform :ios do
+  desc "Build and upload to TestFlight"
+  lane :beta do
+    # Fetch or create signing certificates and provisioning profiles
+    match(type: "appstore")
+
+    # Auto-increment the build number (CFBundleVersion)
+    increment_build_number(
+      xcodeproj: "ios/App/App.xcodeproj"
+    )
+
+    # Build the archive
+    build_app(
+      project: "ios/App/App.xcodeproj",
+      scheme: "App",
+      export_method: "app-store",
+      output_directory: "./build",
+      output_name: "CUTTIME.ipa"
+    )
+
+    # Upload to TestFlight — skip waiting so CI doesn't block
+    upload_to_testflight(
+      skip_waiting_for_build_processing: true
+    )
+  end
+
+  desc "Capture screenshots for App Store"
+  lane :screenshots do
+    capture_screenshots
+  end
+end
+
+# ---------------------------------------------------------------------------
+# Android
+# ---------------------------------------------------------------------------
+platform :android do
+  desc "Build release AAB and upload to Play Store internal track"
+  lane :beta do
+    # Build the release Android App Bundle
+    gradle(
+      project_dir: "android",
+      task: "bundle",
+      build_type: "Release"
+    )
+
+    # Upload AAB to Google Play internal testing track
+    # NOTE: The very first upload MUST be done manually via Play Console web UI.
+    # See SUBMISSION-GUIDE.md for details.
+    upload_to_play_store(
+      track: "internal",
+      aab: "android/app/build/outputs/bundle/release/app-release.aab",
+      skip_upload_metadata: true,
+      skip_upload_changelogs: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

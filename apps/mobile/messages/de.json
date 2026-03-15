@@ -74,5 +74,8 @@
 	"push_permission_title": "Benachrichtigungen aktivieren",
 	"no_show_deposit_notice": "Aufgrund früherer Nichterscheinungen ist für diese Buchung eine Anzahlung erforderlich.",
 	"no_show_deposit_explanation": "Um Ihren Termin zu sichern, bitten wir Sie um eine Anzahlung. Bei Erscheinen wird der Betrag verrechnet.",
-	"no_show_warning_title": "Hinweis zur Anzahlung"
+	"no_show_warning_title": "Hinweis zur Anzahlung",
+	"legal_section_title": "Rechtliches",
+	"privacy_policy_link": "Datenschutzrichtlinie",
+	"terms_of_service_link": "Nutzungsbedingungen"
 }

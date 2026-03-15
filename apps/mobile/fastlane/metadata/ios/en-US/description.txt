@@ -1,0 +1,17 @@
+CUTTIME is the intelligent booking platform for hair salons, barbershops, and beauty studios. Book your next appointment in seconds -- through a natural conversation with our AI assistant.
+
+Features:
+
+- Conversational Booking: Simply describe what you want, and the AI assistant finds the perfect appointment for you. No clicking through calendars or filling out forms.
+
+- Smart Scheduling: CUTTIME knows the availability, skills, and schedules of every team member. You always get a matching appointment with the right stylist.
+
+- Push Reminders: Never miss an appointment again. You receive timely reminders before your visit.
+
+- Deposit Management: Secure your appointment with a convenient online deposit directly in the app.
+
+- Appointment Overview: Keep track of all your upcoming and past appointments at a glance.
+
+CUTTIME saves time for you and your salon. No waiting on hold, no missed appointments, no miscommunication. Simply describe, book, go.
+
+Your privacy comes first. Your data is processed in full compliance with GDPR and is never shared with unrelated third parties.

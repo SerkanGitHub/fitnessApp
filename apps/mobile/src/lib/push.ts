@@ -17,6 +17,27 @@ const PUSH_FCM_TOKEN_KEY = 'pushFcmToken';
 let listenerHandles: Array<{ remove: () => Promise<void> }> = [];
 
 /**
+ * Create the default Android notification channel.
+ * Required for Android 8+ (API 26+) — notifications are silently dropped without a channel.
+ * No-op on iOS (Capacitor guards internally).
+ */
+async function createDefaultChannel(): Promise<void> {
+	if (Capacitor.getPlatform() !== 'android') return;
+
+	try {
+		await PushNotifications.createChannel({
+			id: 'default',
+			name: 'Allgemein',
+			importance: 5,
+			description: 'Terminbenachrichtigungen'
+		});
+		console.log('[push] Created default Android channel');
+	} catch (err) {
+		console.error('[push] Channel creation error:', err);
+	}
+}
+
+/**
  * Initialize push notifications: request permissions, register with APNs/FCM,
  * and forward the token to our API on every launch.
  *
@@ -32,6 +53,9 @@ export async function initPushNotifications(
 		console.log('[push] Skipping push init — not a native platform');
 		return;
 	}
+
+	// Create Android notification channel (required for Android 8+)
+	await createDefaultChannel();
 
 	try {
 		// Request permission

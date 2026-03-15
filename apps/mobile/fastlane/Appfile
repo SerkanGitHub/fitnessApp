@@ -1,0 +1,22 @@
+# App identifier — matches capacitor.config.ts appId
+app_identifier("com.cuttime.app")
+
+# ---------------------------------------------------------------------------
+# Apple (iOS)
+# ---------------------------------------------------------------------------
+# TODO: Replace with your Apple ID email used for App Store Connect
+# apple_id("your@apple-id.com")
+
+# TODO: Replace with your Apple Developer Team ID
+# (Find at https://developer.apple.com/account → Membership Details)
+# team_id("XXXXXXXXXX")
+
+# TODO: Replace with your App Store Connect team ID (for itc_team_id)
+# itc_team_id("XXXXXXXXXX")
+
+# ---------------------------------------------------------------------------
+# Google Play (Android)
+# ---------------------------------------------------------------------------
+# TODO: Create a Google Play service account and download the JSON key file.
+# See SUBMISSION-GUIDE.md for step-by-step instructions.
+# json_key_file("path/to/google-play-service-account.json")

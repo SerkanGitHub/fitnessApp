@@ -1,0 +1,1 @@
+Initial release of CUTTIME. Book salon and barbershop appointments through AI-powered conversation. Includes smart scheduling, push reminders, and secure deposit payments.

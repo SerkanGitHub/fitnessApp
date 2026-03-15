@@ -74,5 +74,8 @@
 	"push_permission_title": "Activer les notifications",
 	"no_show_deposit_notice": "En raison d'absences précédentes, un acompte est requis pour cette réservation.",
 	"no_show_deposit_explanation": "Pour sécuriser votre rendez-vous, nous vous demandons un acompte. Le montant sera déduit de votre prestation à votre arrivée.",
-	"no_show_warning_title": "Avis de dépôt"
+	"no_show_warning_title": "Avis de dépôt",
+	"legal_section_title": "Mentions légales",
+	"privacy_policy_link": "Politique de confidentialité",
+	"terms_of_service_link": "Conditions d'utilisation"
 }

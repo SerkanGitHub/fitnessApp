@@ -10,6 +10,9 @@ const config: CapacitorConfig = {
 			showSpinner: true,
 			backgroundColor: '#ffffff'
 		},
+		PushNotifications: {
+			presentationOptions: ['badge', 'sound', 'alert']
+		},
 		CapacitorUpdater: {
 			// Configure your OTA update server URLs here
 			// updateUrl: 'https://ota.example.com/updates',

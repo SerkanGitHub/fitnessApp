@@ -74,5 +74,8 @@
 	"push_permission_title": "Activar notificaciones",
 	"no_show_deposit_notice": "Debido a ausencias anteriores, se requiere un depósito para esta reserva.",
 	"no_show_deposit_explanation": "Para asegurar su cita, le pedimos un depósito. El monto se aplicará a su servicio al llegar.",
-	"no_show_warning_title": "Aviso de depósito"
+	"no_show_warning_title": "Aviso de depósito",
+	"legal_section_title": "Legal",
+	"privacy_policy_link": "Política de privacidad",
+	"terms_of_service_link": "Términos de servicio"
 }

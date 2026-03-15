@@ -67,7 +67,7 @@ This milestone is complete only when all are true:
 - [x] **S03: No-Show Reputation & Deposit Escalation** `risk:low` `depends:[S01, S02]`
   > After this: When a stylist marks an appointment as no-show, the customer's no-show counter increments. After 3 no-shows, the customer is automatically required to pay a deposit on their next booking (even for services that don't normally require one). Admin dashboard shows per-customer no-show history and reputation status. The AI booking flow checks reputation and routes to the deposit payment flow when required. Verified by contract tests and admin UI inspection.
 
-- [ ] **S04: App Store Submission & Launch Polish** `risk:low` `depends:[S01, S02, S03]`
+- [x] **S04: App Store Submission & Launch Polish** `risk:low` `depends:[S01, S02, S03]`
   > After this: The app is submitted to the App Store and Google Play with complete metadata (name, description, screenshots, privacy policy, app icons, splash screens). Android project is scaffolded via Capacitor. Fastlane is configured for both platforms. A branding/polish pass ensures premium aesthetic throughout. The app is installable from TestFlight (iOS) and internal testing track (Android). Verified by successful store submission and TestFlight/internal track installation on real devices.
 
 ## Boundary Map

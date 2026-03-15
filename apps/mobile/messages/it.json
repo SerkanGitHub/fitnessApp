@@ -74,5 +74,8 @@
 	"push_permission_title": "Attiva le notifiche",
 	"no_show_deposit_notice": "A causa di assenze precedenti, è richiesto un deposito per questa prenotazione.",
 	"no_show_deposit_explanation": "Per garantire il suo appuntamento, le chiediamo un deposito. L'importo sarà detratto dal servizio al suo arrivo.",
-	"no_show_warning_title": "Avviso deposito"
+	"no_show_warning_title": "Avviso deposito",
+	"legal_section_title": "Note legali",
+	"privacy_policy_link": "Informativa sulla privacy",
+	"terms_of_service_link": "Termini di servizio"
 }

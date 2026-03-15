@@ -1,0 +1,1 @@
+salon,barbershop,booking,appointment,AI,haircut,beauty,scheduling,stylist,hairdresser

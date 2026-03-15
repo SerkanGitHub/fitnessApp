@@ -74,5 +74,8 @@
 	"push_permission_title": "Enable Notifications",
 	"no_show_deposit_notice": "Due to previous no-shows, a deposit is required for this booking.",
 	"no_show_deposit_explanation": "To secure your appointment, we ask for a deposit. The amount will be applied to your service upon arrival.",
-	"no_show_warning_title": "Deposit Notice"
+	"no_show_warning_title": "Deposit Notice",
+	"legal_section_title": "Legal",
+	"privacy_policy_link": "Privacy Policy",
+	"terms_of_service_link": "Terms of Service"
 }
