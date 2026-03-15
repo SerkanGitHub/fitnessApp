@@ -60,6 +60,7 @@
 =======
 >>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Cargando calendario...",
+<<<<<<< HEAD
   "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente."
 =======
 	"app_title": "CUTTIME",
@@ -99,4 +100,19 @@
 =======
   "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente."
 >>>>>>> gsd/M002/S03
+=======
+  "chat_welcome_greeting": "¡Hola! ¿Cómo puedo ayudarle? Puede preguntarme sobre nuestros servicios o reservar una cita directamente.",
+  "notification_booking_confirmed_body": "Tu cita de {serviceName} con {staffName} el {date} a las {time} está confirmada.",
+  "notification_booking_confirmed_title": "Reserva confirmada",
+  "notification_cancelled_body": "Tu cita de {serviceName} el {date} a las {time} ha sido cancelada.",
+  "notification_cancelled_title": "Cita cancelada",
+  "notification_reminder_1h_body": "En una hora: {serviceName} con {staffName} a las {time}.",
+  "notification_reminder_1h_title": "Cita en 1 hora",
+  "notification_reminder_24h_body": "Recordatorio: Mañana a las {time} tienes una cita de {serviceName} con {staffName}.",
+  "notification_reminder_24h_title": "Recordatorio de cita",
+  "notification_rescheduled_body": "Tu cita de {serviceName} se ha reprogramado para el {date} a las {time}.",
+  "notification_rescheduled_title": "Cita reprogramada",
+  "push_permission_description": "Recibe recordatorios y novedades sobre tus citas.",
+  "push_permission_title": "Activar notificaciones"
+>>>>>>> gsd/M003/S01
 }

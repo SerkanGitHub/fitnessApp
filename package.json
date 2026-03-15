@@ -8,7 +8,10 @@
 		"lint": "turbo run lint",
 		"paraglide:compile": "turbo run paraglide:compile",
 		"format": "prettier --write .",
-		"check": "turbo run check"
+		"check": "turbo run check",
+		"gsd": "node --max-old-space-size=8192 $(which gsd)"
+		,
+		"gsd:mem": "node gsd-memory-logger.js"
 	},
 	"devDependencies": {
 		"prettier": "^3.7.4",

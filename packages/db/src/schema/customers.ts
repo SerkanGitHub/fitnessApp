@@ -13,6 +13,7 @@ export const customers = pgTable(
 		phone: text().notNull(),
 		name: text().notNull(),
 		deviceToken: uuid('device_token'),
+		pushToken: text('push_token'),
 		preferredStaffId: uuid('preferred_staff_id').references(() => staff.id),
 		preferredServiceId: uuid('preferred_service_id').references(() => services.id),
 		locale: text(),

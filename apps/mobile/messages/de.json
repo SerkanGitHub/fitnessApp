@@ -60,6 +60,7 @@
 =======
 >>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Lade Kalender...",
+<<<<<<< HEAD
   "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
 =======
 	"app_title": "CUTTIME",
@@ -99,4 +100,19 @@
 =======
   "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
 >>>>>>> gsd/M002/S03
+=======
+  "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen.",
+  "notification_booking_confirmed_body": "Dein Termin für {serviceName} bei {staffName} am {date} um {time} ist bestätigt.",
+  "notification_booking_confirmed_title": "Buchungsbestätigung",
+  "notification_cancelled_body": "Dein Termin für {serviceName} am {date} um {time} wurde storniert.",
+  "notification_cancelled_title": "Termin storniert",
+  "notification_reminder_1h_body": "In einer Stunde: {serviceName} bei {staffName} um {time}.",
+  "notification_reminder_1h_title": "Termin in 1 Stunde",
+  "notification_reminder_24h_body": "Erinnerung: Morgen um {time} hast du einen Termin für {serviceName} bei {staffName}.",
+  "notification_reminder_24h_title": "Terminerinnerung",
+  "notification_rescheduled_body": "Dein Termin für {serviceName} wurde auf den {date} um {time} verschoben.",
+  "notification_rescheduled_title": "Termin verschoben",
+  "push_permission_description": "Erhalte Erinnerungen und Benachrichtigungen zu deinen Terminen.",
+  "push_permission_title": "Benachrichtigungen aktivieren"
+>>>>>>> gsd/M003/S01
 }

@@ -17,6 +17,10 @@
 	import type { CustomerProfile, CustomerPreferences } from '$lib/auth';
 	import AuthGate from '$lib/components/auth/AuthGate.svelte';
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+	import { initPushNotifications } from '$lib/push';
+>>>>>>> gsd/M003/S01
 
 	let { data, children } = $props();
 
@@ -33,6 +37,11 @@
 		? createAuthenticatedContext(data.customer!, data.deviceToken!, data.preferences)
 		: createUnauthenticatedContext();
 	setCustomerContext(customerCtx);
+
+	// D082: Re-register push token on every app launch (tokens rotate)
+	if (isAuthenticated && data.tenant) {
+		initPushNotifications(data.tenant.id, data.deviceToken!);
+	}
 
 	/**
 	 * Called when the user completes OTP verification.
@@ -51,6 +60,11 @@
 
 		// Flip the reactive gate
 		isAuthenticated = true;
+
+		// Register push notifications after fresh auth (D082)
+		if (data.tenant) {
+			initPushNotifications(data.tenant.id, deviceToken);
+		}
 	}
 =======
 =======

@@ -58,7 +58,7 @@ This milestone is complete only when all are true:
 
 ## Slices
 
-- [ ] **S01: Push & SMS Notifications with Scheduled Reminders** `risk:high` `depends:[]`
+- [x] **S01: Push & SMS Notifications with Scheduled Reminders** `risk:high` `depends:[]`
   > After this: A customer who books via chat receives a push notification and SMS confirmation on their real device. A stylist receives a push notification for new bookings. Scheduled reminders fire 24h and 1h before appointments via pg-boss. All notification infrastructure (push token storage, FCM sending, SMS via Twilio, job scheduler) is operational and reusable by downstream slices. Verified on a real iOS device via Capacitor.
 
 - [ ] **S02: Stripe Deposits & Cancellation Policy** `risk:medium` `depends:[S01]`

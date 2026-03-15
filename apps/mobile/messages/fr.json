@@ -60,6 +60,7 @@
 =======
 >>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Chargement du calendrier...",
+<<<<<<< HEAD
   "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement."
 =======
 	"app_title": "CUTTIME",
@@ -99,4 +100,19 @@
 =======
   "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement."
 >>>>>>> gsd/M002/S03
+=======
+  "chat_welcome_greeting": "Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur nos services ou réserver un rendez-vous directement.",
+  "notification_booking_confirmed_body": "Votre rendez-vous pour {serviceName} avec {staffName} le {date} à {time} est confirmé.",
+  "notification_booking_confirmed_title": "Réservation confirmée",
+  "notification_cancelled_body": "Votre rendez-vous pour {serviceName} le {date} à {time} a été annulé.",
+  "notification_cancelled_title": "Rendez-vous annulé",
+  "notification_reminder_1h_body": "Dans une heure : {serviceName} avec {staffName} à {time}.",
+  "notification_reminder_1h_title": "Rendez-vous dans 1 heure",
+  "notification_reminder_24h_body": "Rappel : Demain à {time}, vous avez un rendez-vous pour {serviceName} avec {staffName}.",
+  "notification_reminder_24h_title": "Rappel de rendez-vous",
+  "notification_rescheduled_body": "Votre rendez-vous pour {serviceName} a été déplacé au {date} à {time}.",
+  "notification_rescheduled_title": "Rendez-vous déplacé",
+  "push_permission_description": "Recevez des rappels et des informations sur vos rendez-vous.",
+  "push_permission_title": "Activer les notifications"
+>>>>>>> gsd/M003/S01
 }

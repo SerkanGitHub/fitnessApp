@@ -1,6 +1,7 @@
 import type { Handle } from "@sveltejs/kit";
 import { sequence } from "@sveltejs/kit/hooks";
 import { paraglideMiddleware } from "$lib/paraglide/server";
+import { startBoss } from "$lib/server/jobs/boss";
 
 const ALLOWED_ORIGINS = [
   "capacitor://localhost",
@@ -84,4 +85,19 @@ const handleParaglide: Handle = ({ event, resolve }) =>
     });
   });
 
-export const handle: Handle = sequence(handleCors, handleTenant, handleParaglide);
+let pgBossInitialized = false;
+
+const handleInit: Handle = async ({ event, resolve }) => {
+  if (!pgBossInitialized) {
+    pgBossInitialized = true;
+    try {
+      await startBoss();
+    } catch (err) {
+      // pg-boss failure must not prevent SvelteKit from serving requests
+      console.error('[pg-boss] Startup failed:', err instanceof Error ? err.message : err);
+    }
+  }
+  return resolve(event);
+};
+
+export const handle: Handle = sequence(handleInit, handleCors, handleTenant, handleParaglide);

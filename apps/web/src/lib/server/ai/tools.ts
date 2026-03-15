@@ -60,6 +60,16 @@ import {
 =======
 >>>>>>> gsd/M002/S03
 } from '../appointments/index';
+import { eq, and } from 'drizzle-orm';
+import { customers } from '@repo/db';
+import {
+	notifyBookingConfirmation,
+	notifyStaffNewBooking,
+	scheduleReminders,
+	cancelReminders,
+	notifyReschedule,
+	notifyCancellation
+} from '../notifications/index';
 
 // ---------------------------------------------------------------------------
 // Tool Definitions
@@ -410,6 +420,84 @@ async function handleCreateAppointment(
 			getServiceById(db, tenantId, appointment.serviceId)
 		]);
 
+		// --- Notification triggers (fire-and-forget, D084) ---
+		const notifAppointment = {
+			id: appointment.id,
+			startTime: appointment.startTime,
+			customerName: appointment.customerName,
+			customerPhone: appointment.customerPhone ?? null
+		};
+		const notifStaff = { id: appointment.staffId, name: staffMember?.name ?? 'Unknown' };
+		const notifService = { name: service?.name ?? 'Unknown' };
+
+		if (effectiveCustomerId) {
+			// Load full customer row for locale + pushToken
+			const [customerRow] = await db
+				.select()
+				.from(customers)
+				.where(
+					and(eq(customers.id, effectiveCustomerId), eq(customers.tenantId, tenantId))
+				)
+				.limit(1);
+
+			if (customerRow) {
+				const notifCustomer = {
+					id: customerRow.id,
+					phone: customerRow.phone,
+					name: customerRow.name,
+					locale: customerRow.locale,
+					pushToken: customerRow.pushToken
+				};
+				Promise.resolve()
+					.then(async () => {
+						await notifyBookingConfirmation(
+							db,
+							tenantId,
+							notifAppointment,
+							notifCustomer,
+							notifStaff,
+							notifService
+						);
+						await notifyStaffNewBooking(
+							db,
+							tenantId,
+							notifAppointment,
+							notifStaff,
+							notifService,
+							notifCustomer
+						);
+						await scheduleReminders(db, tenantId, notifAppointment, notifCustomer);
+					})
+					.catch((err) =>
+						console.error('[notifications] trigger error:', err)
+					);
+			}
+		} else {
+			// Anonymous booking — still notify staff
+			Promise.resolve()
+				.then(async () => {
+					// Create a minimal customer stand-in for staff notification
+					const anonCustomer = {
+						id: '',
+						phone: appointment.customerPhone ?? '',
+						name: appointment.customerName,
+						locale: null,
+						pushToken: null
+					};
+					await notifyStaffNewBooking(
+						db,
+						tenantId,
+						notifAppointment,
+						notifStaff,
+						notifService,
+						anonCustomer
+					);
+				})
+				.catch((err) =>
+					console.error('[notifications] trigger error:', err)
+				);
+		}
+
 		return {
 			success: true,
 			data: {
@@ -568,6 +656,61 @@ async function handleRescheduleAppointment(
 			getServiceById(db, tenantId, rescheduled.serviceId)
 		]);
 
+		// --- Notification triggers (fire-and-forget, D084) ---
+		if (customerContext?.customerId) {
+			const [customerRow] = await db
+				.select()
+				.from(customers)
+				.where(
+					and(
+						eq(customers.id, customerContext.customerId),
+						eq(customers.tenantId, tenantId)
+					)
+				)
+				.limit(1);
+
+			if (customerRow) {
+				const notifAppointment = {
+					id: rescheduled.id,
+					startTime: rescheduled.startTime,
+					customerName: rescheduled.customerName,
+					customerPhone: rescheduled.customerPhone ?? null
+				};
+				const notifCustomer = {
+					id: customerRow.id,
+					phone: customerRow.phone,
+					name: customerRow.name,
+					locale: customerRow.locale,
+					pushToken: customerRow.pushToken
+				};
+				const notifStaff = {
+					id: rescheduled.staffId,
+					name: staffMember?.name ?? 'Unknown'
+				};
+				const notifService = { name: service?.name ?? 'Unknown' };
+
+				Promise.resolve()
+					.then(async () => {
+						// Cancel old reminders first
+						await cancelReminders(db, tenantId, args.appointmentId);
+						// Send reschedule notification
+						await notifyReschedule(
+							db,
+							tenantId,
+							notifAppointment,
+							notifCustomer,
+							notifStaff,
+							notifService
+						);
+						// Schedule new reminders
+						await scheduleReminders(db, tenantId, notifAppointment, notifCustomer);
+					})
+					.catch((err) =>
+						console.error('[notifications] trigger error:', err)
+					);
+			}
+		}
+
 		return {
 			success: true,
 			data: {
@@ -646,6 +789,57 @@ async function handleCancelAppointment(
 			getStaffById(db, tenantId, cancelled.staffId),
 			getServiceById(db, tenantId, cancelled.serviceId)
 		]);
+
+		// --- Notification triggers (fire-and-forget, D084) ---
+		if (customerContext?.customerId) {
+			const [customerRow] = await db
+				.select()
+				.from(customers)
+				.where(
+					and(
+						eq(customers.id, customerContext.customerId),
+						eq(customers.tenantId, tenantId)
+					)
+				)
+				.limit(1);
+
+			if (customerRow) {
+				const notifAppointment = {
+					id: cancelled.id,
+					startTime: cancelled.startTime,
+					customerName: cancelled.customerName,
+					customerPhone: cancelled.customerPhone ?? null
+				};
+				const notifCustomer = {
+					id: customerRow.id,
+					phone: customerRow.phone,
+					name: customerRow.name,
+					locale: customerRow.locale,
+					pushToken: customerRow.pushToken
+				};
+				const notifStaff = {
+					id: cancelled.staffId,
+					name: staffMember?.name ?? 'Unknown'
+				};
+				const notifService = { name: service?.name ?? 'Unknown' };
+
+				Promise.resolve()
+					.then(async () => {
+						await cancelReminders(db, tenantId, args.appointmentId);
+						await notifyCancellation(
+							db,
+							tenantId,
+							notifAppointment,
+							notifCustomer,
+							notifStaff,
+							notifService
+						);
+					})
+					.catch((err) =>
+						console.error('[notifications] trigger error:', err)
+					);
+			}
+		}
 
 		return {
 			success: true,

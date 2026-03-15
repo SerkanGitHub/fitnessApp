@@ -60,6 +60,7 @@
 =======
 >>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Loading calendar...",
+<<<<<<< HEAD
   "chat_welcome_greeting": "Hello! How can I help you? You can ask me about our services or book an appointment directly."
 =======
 	"app_title": "CUTTIME",
@@ -99,4 +100,19 @@
 =======
   "chat_welcome_greeting": "Hello! How can I help you? You can ask me about our services or book an appointment directly."
 >>>>>>> gsd/M002/S03
+=======
+  "chat_welcome_greeting": "Hello! How can I help you? You can ask me about our services or book an appointment directly.",
+  "notification_booking_confirmed_body": "Your appointment for {serviceName} with {staffName} on {date} at {time} is confirmed.",
+  "notification_booking_confirmed_title": "Booking Confirmed",
+  "notification_cancelled_body": "Your appointment for {serviceName} on {date} at {time} has been cancelled.",
+  "notification_cancelled_title": "Appointment Cancelled",
+  "notification_reminder_1h_body": "In one hour: {serviceName} with {staffName} at {time}.",
+  "notification_reminder_1h_title": "Appointment in 1 Hour",
+  "notification_reminder_24h_body": "Reminder: Tomorrow at {time} you have an appointment for {serviceName} with {staffName}.",
+  "notification_reminder_24h_title": "Appointment Reminder",
+  "notification_rescheduled_body": "Your appointment for {serviceName} has been rescheduled to {date} at {time}.",
+  "notification_rescheduled_title": "Appointment Rescheduled",
+  "push_permission_description": "Receive reminders and updates about your appointments.",
+  "push_permission_title": "Enable Notifications"
+>>>>>>> gsd/M003/S01
 }

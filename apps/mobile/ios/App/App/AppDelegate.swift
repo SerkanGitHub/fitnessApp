@@ -1,5 +1,7 @@
 import UIKit
 import Capacitor
+import FirebaseCore
+import FirebaseMessaging
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -7,7 +9,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Initialize Firebase SDK for push notification support (FCM)
+        FirebaseApp.configure()
         return true
     }
 
@@ -46,4 +49,28 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+    // MARK: - Remote Notifications (Firebase + Capacitor)
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        // Forward the APNs device token to Firebase Messaging SDK
+        Messaging.messaging().apnsToken = deviceToken
+
+        // Also forward to Capacitor's ApplicationDelegateProxy so @capacitor/push-notifications
+        // can receive the token and fire the 'registration' event
+        NotificationCenter.default.post(
+            name: .capacitorDidRegisterForRemoteNotifications,
+            object: deviceToken
+        )
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        // Log APNs registration failure — expected on simulator (no APNs support)
+        print("[push] Failed to register for remote notifications: \(error.localizedDescription)")
+
+        // Forward failure to Capacitor's ApplicationDelegateProxy
+        NotificationCenter.default.post(
+            name: .capacitorDidFailToRegisterForRemoteNotifications,
+            object: error
+        )
+    }
 }

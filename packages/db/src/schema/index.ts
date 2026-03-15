@@ -10,11 +10,15 @@ export { chatSessions, chatMessages } from './chat';
 <<<<<<< HEAD
 <<<<<<< HEAD
 export { customers } from './customers';
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
 =======
 export { customers } from './customers';
 >>>>>>> gsd/M002/S02
+=======
+export { notifications } from './notifications';
+>>>>>>> gsd/M003/S01
 
 // Relations
 export {
@@ -30,6 +34,7 @@ export {
 <<<<<<< HEAD
 <<<<<<< HEAD
 	chatMessagesRelations,
+<<<<<<< HEAD
 	customersRelations
 =======
 	chatMessagesRelations
@@ -38,4 +43,8 @@ export {
 	chatMessagesRelations,
 	customersRelations
 >>>>>>> gsd/M002/S02
+=======
+	customersRelations,
+	notificationsRelations
+>>>>>>> gsd/M003/S01
 } from './relations';

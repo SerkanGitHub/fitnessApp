@@ -161,6 +161,7 @@
   "admin_appointments_cancel_confirm": "The appointment for \"{customerName}\" on {date} at {time} will be cancelled. This action cannot be undone.",
   "admin_appointments_cancel_action": "Cancel Appointment",
   "admin_appointments_cancel_success": "Appointment cancelled successfully",
+<<<<<<< HEAD
   "admin_appointments_cancel_not_found": "The appointment was not found. It may have already been deleted."
 <<<<<<< HEAD
 =======
@@ -277,4 +278,19 @@
 >>>>>>> gsd/M001/S05
 =======
 >>>>>>> gsd/M001/S06
+=======
+  "admin_appointments_cancel_not_found": "The appointment was not found. It may have already been deleted.",
+  "notification_booking_confirmed_title": "Booking Confirmed",
+  "notification_booking_confirmed_body": "Your appointment for {serviceName} with {staffName} on {date} at {time} is confirmed.",
+  "notification_reminder_24h_title": "Appointment Reminder",
+  "notification_reminder_24h_body": "Reminder: Tomorrow at {time} you have an appointment for {serviceName} with {staffName}.",
+  "notification_reminder_1h_title": "Appointment in 1 Hour",
+  "notification_reminder_1h_body": "In one hour: {serviceName} with {staffName} at {time}.",
+  "notification_cancelled_title": "Appointment Cancelled",
+  "notification_cancelled_body": "Your appointment for {serviceName} on {date} at {time} has been cancelled.",
+  "notification_rescheduled_title": "Appointment Rescheduled",
+  "notification_rescheduled_body": "Your appointment for {serviceName} has been rescheduled to {date} at {time}.",
+  "notification_staff_new_booking_title": "New Booking",
+  "notification_staff_new_booking_body": "{customerName} booked an appointment for {serviceName} on {date} at {time}."
+>>>>>>> gsd/M003/S01
 }

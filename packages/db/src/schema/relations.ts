@@ -8,11 +8,15 @@ import { chatSessions, chatMessages } from './chat';
 <<<<<<< HEAD
 <<<<<<< HEAD
 import { customers } from './customers';
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M002/S01
 =======
 import { customers } from './customers';
 >>>>>>> gsd/M002/S02
+=======
+import { notifications } from './notifications';
+>>>>>>> gsd/M003/S01
 
 // --- Tenants ---
 export const tenantsRelations = relations(tenants, ({ many }) => ({
@@ -27,6 +31,7 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 <<<<<<< HEAD
 <<<<<<< HEAD
 	chatMessages: many(chatMessages),
+<<<<<<< HEAD
 	customers: many(customers)
 =======
 	chatMessages: many(chatMessages)
@@ -35,6 +40,10 @@ export const tenantsRelations = relations(tenants, ({ many }) => ({
 	chatMessages: many(chatMessages),
 	customers: many(customers)
 >>>>>>> gsd/M002/S02
+=======
+	customers: many(customers),
+	notifications: many(notifications)
+>>>>>>> gsd/M003/S01
 }));
 
 // --- Services ---
@@ -55,7 +64,8 @@ export const staffRelations = relations(staff, ({ one, many }) => ({
 	}),
 	capabilities: many(staffCapabilities),
 	appointments: many(appointments),
-	shifts: many(staffShifts)
+	shifts: many(staffShifts),
+	notifications: many(notifications)
 }));
 
 // --- Staff Capabilities ---
@@ -75,7 +85,7 @@ export const staffCapabilitiesRelations = relations(staffCapabilities, ({ one })
 }));
 
 // --- Appointments ---
-export const appointmentsRelations = relations(appointments, ({ one }) => ({
+export const appointmentsRelations = relations(appointments, ({ one, many }) => ({
 	tenant: one(tenants, {
 		fields: [appointments.tenantId],
 		references: [tenants.id]
@@ -91,7 +101,8 @@ export const appointmentsRelations = relations(appointments, ({ one }) => ({
 	customer: one(customers, {
 		fields: [appointments.customerId],
 		references: [customers.id]
-	})
+	}),
+	notifications: many(notifications)
 }));
 
 // --- Studio Hours ---
@@ -175,7 +186,28 @@ export const customersRelations = relations(customers, ({ one, many }) => ({
 		references: [services.id]
 	}),
 	appointments: many(appointments),
-	chatSessions: many(chatSessions)
+	chatSessions: many(chatSessions),
+	notifications: many(notifications)
+}));
+
+// --- Notifications ---
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+	tenant: one(tenants, {
+		fields: [notifications.tenantId],
+		references: [tenants.id]
+	}),
+	customer: one(customers, {
+		fields: [notifications.customerId],
+		references: [customers.id]
+	}),
+	staff: one(staff, {
+		fields: [notifications.staffId],
+		references: [staff.id]
+	}),
+	appointment: one(appointments, {
+		fields: [notifications.appointmentId],
+		references: [appointments.id]
+	})
 }));
 <<<<<<< HEAD
 =======

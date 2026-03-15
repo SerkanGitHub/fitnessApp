@@ -60,6 +60,7 @@
 =======
 >>>>>>> gsd/M002/S04
   "chat_tool_show_calendar": "Caricamento calendario...",
+<<<<<<< HEAD
   "chat_welcome_greeting": "Ciao! Come posso aiutarla? Può chiedermi informazioni sui nostri servizi o prenotare un appuntamento direttamente."
 =======
 	"app_title": "CUTTIME",
@@ -99,4 +100,19 @@
 =======
   "chat_welcome_greeting": "Ciao! Come posso aiutarla? Può chiedermi informazioni sui nostri servizi o prenotare un appuntamento direttamente."
 >>>>>>> gsd/M002/S03
+=======
+  "chat_welcome_greeting": "Ciao! Come posso aiutarla? Può chiedermi informazioni sui nostri servizi o prenotare un appuntamento direttamente.",
+  "notification_booking_confirmed_body": "Il tuo appuntamento per {serviceName} con {staffName} il {date} alle {time} è confermato.",
+  "notification_booking_confirmed_title": "Prenotazione confermata",
+  "notification_cancelled_body": "Il tuo appuntamento per {serviceName} il {date} alle {time} è stato annullato.",
+  "notification_cancelled_title": "Appuntamento annullato",
+  "notification_reminder_1h_body": "Tra un'ora: {serviceName} con {staffName} alle {time}.",
+  "notification_reminder_1h_title": "Appuntamento tra 1 ora",
+  "notification_reminder_24h_body": "Promemoria: Domani alle {time} hai un appuntamento per {serviceName} con {staffName}.",
+  "notification_reminder_24h_title": "Promemoria appuntamento",
+  "notification_rescheduled_body": "Il tuo appuntamento per {serviceName} è stato spostato al {date} alle {time}.",
+  "notification_rescheduled_title": "Appuntamento spostato",
+  "push_permission_description": "Ricevi promemoria e aggiornamenti sui tuoi appuntamenti.",
+  "push_permission_title": "Attiva le notifiche"
+>>>>>>> gsd/M003/S01
 }

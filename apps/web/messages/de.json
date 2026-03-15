@@ -161,6 +161,7 @@
   "admin_appointments_cancel_confirm": "Der Termin von \"{customerName}\" am {date} um {time} wird storniert. Diese Aktion kann nicht rückgängig gemacht werden.",
   "admin_appointments_cancel_action": "Stornieren",
   "admin_appointments_cancel_success": "Termin erfolgreich storniert",
+<<<<<<< HEAD
   "admin_appointments_cancel_not_found": "Der Termin wurde nicht gefunden. Möglicherweise wurde er bereits gelöscht."
 <<<<<<< HEAD
 =======
@@ -277,4 +278,19 @@
 >>>>>>> gsd/M001/S05
 =======
 >>>>>>> gsd/M001/S06
+=======
+  "admin_appointments_cancel_not_found": "Der Termin wurde nicht gefunden. Möglicherweise wurde er bereits gelöscht.",
+  "notification_booking_confirmed_title": "Buchungsbestätigung",
+  "notification_booking_confirmed_body": "Dein Termin für {serviceName} bei {staffName} am {date} um {time} ist bestätigt.",
+  "notification_reminder_24h_title": "Terminerinnerung",
+  "notification_reminder_24h_body": "Erinnerung: Morgen um {time} hast du einen Termin für {serviceName} bei {staffName}.",
+  "notification_reminder_1h_title": "Termin in 1 Stunde",
+  "notification_reminder_1h_body": "In einer Stunde: {serviceName} bei {staffName} um {time}.",
+  "notification_cancelled_title": "Termin storniert",
+  "notification_cancelled_body": "Dein Termin für {serviceName} am {date} um {time} wurde storniert.",
+  "notification_rescheduled_title": "Termin verschoben",
+  "notification_rescheduled_body": "Dein Termin für {serviceName} wurde auf den {date} um {time} verschoben.",
+  "notification_staff_new_booking_title": "Neue Buchung",
+  "notification_staff_new_booking_body": "{customerName} hat einen Termin für {serviceName} am {date} um {time} gebucht."
+>>>>>>> gsd/M003/S01
 }
