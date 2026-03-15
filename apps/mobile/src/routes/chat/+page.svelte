@@ -23,6 +23,7 @@
 =======
 	import { mobileFetchStream } from '$lib/api';
 	import { getTenantContext } from '$lib/tenant-context';
+	import { getCustomerContext } from '$lib/customer-context';
 	import { m } from '$lib/paraglide/messages';
 	import ChatMessage from '$lib/components/chat/ChatMessage.svelte';
 	import ChatInput from '$lib/components/chat/ChatInput.svelte';
@@ -30,7 +31,11 @@
 	import type { ChatMessageData, StreamEvent } from '$lib/components/chat/types';
 
 	const tenant = getTenantContext();
+<<<<<<< HEAD
 >>>>>>> gsd/M002/S01
+=======
+	const customerCtx = getCustomerContext();
+>>>>>>> gsd/M002/S03
 
 	let messages = $state<ChatMessageData[]>([]);
 	let isLoading = $state(false);
@@ -223,10 +228,14 @@
 					locale: 'de'
 				})
 <<<<<<< HEAD
+<<<<<<< HEAD
 			}, customerCtx.deviceToken);
 =======
 			});
 >>>>>>> gsd/M002/S01
+=======
+			}, customerCtx.deviceToken);
+>>>>>>> gsd/M002/S03
 
 			for await (const event of stream) {
 				switch (event.type) {

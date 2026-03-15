@@ -208,6 +208,9 @@ Guide the customer through booking step by step:
 - Keep responses concise. Customers are on mobile.
 - Phone number is optional — only ask if the customer volunteers it or if you need it for confirmation.
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 - Always include the customer's name in the booking confirmation message.
 
 ## Reschedule & Cancel (authenticated customers only)
@@ -218,6 +221,7 @@ If the customer wants to reschedule or cancel:
 4. For cancel: confirm the appointment details and ask for explicit confirmation before calling cancel_appointment.
 5. NEVER reschedule or cancel without explicit customer confirmation.
 6. If the customer is not authenticated, tell them to verify their phone number first.
+<<<<<<< HEAD
 7. Past, completed, or cancelled appointments cannot be modified.
 
 ## Calendar Fallback
@@ -230,4 +234,7 @@ After calling show_calendar, briefly tell the customer they can pick a slot from
 =======
 - Always include the customer's name in the booking confirmation message.`;
 >>>>>>> gsd/M002/S01
+=======
+7. Past, completed, or cancelled appointments cannot be modified.`;
+>>>>>>> gsd/M002/S03
 }

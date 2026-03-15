@@ -18,6 +18,7 @@
 		list_staff: () => m.chat_tool_list_staff(),
 		check_availability: () => m.chat_tool_check_availability(),
 <<<<<<< HEAD
+<<<<<<< HEAD
 		create_appointment: () => m.chat_tool_create_appointment(),
 		list_my_appointments: () => m.chat_tool_list_my_appointments(),
 		reschedule_appointment: () => m.chat_tool_reschedule_appointment(),
@@ -26,6 +27,12 @@
 =======
 		create_appointment: () => m.chat_tool_create_appointment()
 >>>>>>> gsd/M002/S01
+=======
+		create_appointment: () => m.chat_tool_create_appointment(),
+		list_my_appointments: () => m.chat_tool_list_my_appointments(),
+		reschedule_appointment: () => m.chat_tool_reschedule_appointment(),
+		cancel_appointment: () => m.chat_tool_cancel_appointment()
+>>>>>>> gsd/M002/S03
 	};
 
 	const description = $derived(toolDescriptions[toolName]?.() ?? `${toolName}...`);

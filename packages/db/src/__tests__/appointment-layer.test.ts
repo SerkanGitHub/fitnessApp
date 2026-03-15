@@ -18,11 +18,16 @@ import {
 	staffCapabilities,
 	staffShifts,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	appointments,
 	customers
 =======
 	appointments
 >>>>>>> gsd/M001/S04
+=======
+	appointments,
+	customers
+>>>>>>> gsd/M002/S03
 } from '../schema/index';
 
 import {
@@ -47,10 +52,15 @@ let staffB: { id: string };
 let service30: { id: string };
 let service60: { id: string };
 <<<<<<< HEAD
+<<<<<<< HEAD
 let customerX: { id: string };
 let customerY: { id: string };
 =======
 >>>>>>> gsd/M001/S04
+=======
+let customerX: { id: string };
+let customerY: { id: string };
+>>>>>>> gsd/M002/S03
 
 // 2026-03-16 is a Monday (UTC day-of-week = 1)
 const MONDAY = '2026-03-16';
@@ -88,6 +98,9 @@ beforeAll(async () => {
 	staffB = sb;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 	// --- Customers (tenant A) ---
 	const [cx] = await db
 		.insert(customers)
@@ -100,8 +113,11 @@ beforeAll(async () => {
 	customerX = cx;
 	customerY = cy;
 
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M001/S04
+=======
+>>>>>>> gsd/M002/S03
 	// --- Staff (tenant B) — for isolation test ---
 	const [sbTenantB] = await db
 		.insert(staff)
@@ -498,6 +514,9 @@ describe('appointment helpers', () => {
 	});
 });
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 
 describe('rescheduleAppointment — customerId propagation', () => {
 	test('reschedule copies customerId from old appointment to new appointment', async () => {
@@ -633,5 +652,8 @@ describe('getAppointments — customerId filter', () => {
 		expect(all).toHaveLength(2);
 	});
 });
+<<<<<<< HEAD
 =======
 >>>>>>> gsd/M001/S04
+=======
+>>>>>>> gsd/M002/S03

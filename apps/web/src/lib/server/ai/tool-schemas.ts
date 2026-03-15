@@ -84,6 +84,9 @@ export const createAppointmentParams = z.object({
 		.describe('Buffer time after appointment in minutes. Defaults to 0.')
 });
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 
 // ---------------------------------------------------------------------------
 // list_my_appointments — no parameters (customerId comes from context)
@@ -124,6 +127,7 @@ export const rescheduleAppointmentParams = z.object({
 export const cancelAppointmentParams = z.object({
 	appointmentId: z.string().uuid().describe('ID of the appointment to cancel.')
 });
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------------------
 // show_calendar — visual calendar fallback with optional pre-filters
@@ -151,3 +155,5 @@ export const showCalendarParams = z.object({
 });
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S03

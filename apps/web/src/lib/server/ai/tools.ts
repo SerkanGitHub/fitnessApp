@@ -12,11 +12,18 @@ import {
 	listStaffParams,
 	checkAvailabilityParams,
 <<<<<<< HEAD
+<<<<<<< HEAD
 	createAppointmentParams,
 	listMyAppointmentsParams,
 	rescheduleAppointmentParams,
 	cancelAppointmentParams,
 	showCalendarParams
+=======
+	createAppointmentParams,
+	listMyAppointmentsParams,
+	rescheduleAppointmentParams,
+	cancelAppointmentParams
+>>>>>>> gsd/M002/S03
 } from './tool-schemas';
 import type { CustomerContext } from './system-prompt';
 =======
@@ -33,14 +40,20 @@ import { getAvailableSlots } from '../scheduling/index';
 import {
 	createAppointment,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 	getAppointments,
 	rescheduleAppointment,
 	cancelAppointment,
 	SlotConflictError,
 	AppointmentNotFoundError
+<<<<<<< HEAD
 =======
 	SlotConflictError
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S03
 } from '../appointments/index';
 
 // ---------------------------------------------------------------------------
@@ -77,6 +90,9 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 				'Book an appointment. Requires staffId, serviceId, start/end times, and customerName. Always confirm details with the customer before calling this.',
 			parameters: createAppointmentParams
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 		}),
 		zodFunction({
 			name: 'list_my_appointments',
@@ -95,6 +111,7 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			description:
 				'Cancel an existing appointment. Requires the appointmentId. Always confirm with the customer before calling this — cancellation cannot be undone.',
 			parameters: cancelAppointmentParams
+<<<<<<< HEAD
 		}),
 		zodFunction({
 			name: 'show_calendar',
@@ -103,6 +120,8 @@ export function getToolDefinitions(): AutoParseableTool<any, true>[] {
 			parameters: showCalendarParams
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S03
 		})
 	];
 }
@@ -193,6 +212,7 @@ export async function executeToolCall(
 					args as { appointmentId: string },
 					customerContext
 				);
+<<<<<<< HEAD
 			case 'show_calendar':
 				return await handleShowCalendar(
 					db,
@@ -206,6 +226,8 @@ export async function executeToolCall(
 					customerContext
 >>>>>>> gsd/M002/S02
 				);
+=======
+>>>>>>> gsd/M002/S03
 			default:
 				return { success: false, error: `Unknown tool: ${toolName}`, code: 'UNKNOWN_TOOL' };
 		}
@@ -396,6 +418,9 @@ async function handleCreateAppointment(
 	}
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
 
 // ---------------------------------------------------------------------------
 // Reschedule & Cancel handlers (S03)
@@ -629,6 +654,7 @@ async function handleCancelAppointment(
 		throw err;
 	}
 }
+<<<<<<< HEAD
 
 // ---------------------------------------------------------------------------
 // Calendar fallback handler (S04)
@@ -712,3 +738,5 @@ async function handleShowCalendar(
 }
 =======
 >>>>>>> gsd/M002/S01
+=======
+>>>>>>> gsd/M002/S03

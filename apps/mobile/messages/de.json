@@ -1,5 +1,8 @@
 {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> gsd/M002/S03
   "app_description": "Ihr intelligenter Buchungsassistent",
   "app_title": "CUTTIME",
   "auth_error_generic": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
@@ -16,6 +19,7 @@
   "auth_phone_submit": "Code anfordern",
   "auth_phone_submitting": "Code wird gesendet...",
   "auth_phone_title": "Willkommen bei CUTTIME",
+<<<<<<< HEAD
   "calendar_auth_required": "Bitte melden Sie sich an, um einen Termin zu buchen",
   "calendar_booking_message": "Bitte buche: {serviceName} bei {staffName} am {date} um {time}",
   "calendar_description": "Wählen Sie ein Datum und eine Uhrzeit",
@@ -28,6 +32,8 @@
   "calendar_select_staff": "Mitarbeiter wählen",
   "calendar_slots_error": "Fehler beim Laden der Verfügbarkeit. Bitte versuchen Sie es erneut.",
   "calendar_title": "Termin buchen",
+=======
+>>>>>>> gsd/M002/S03
   "chat_auth_required_description": "Bitte melden Sie sich mit Ihrer Telefonnummer an, um fortzufahren.",
   "chat_auth_required_title": "Anmeldung erforderlich",
   "chat_connection_error_title": "Verbindungsfehler",
@@ -43,6 +49,7 @@
   "chat_tool_list_services": "Lade Services...",
   "chat_tool_list_staff": "Lade Mitarbeiter...",
   "chat_tool_reschedule_appointment": "Verschiebe Termin...",
+<<<<<<< HEAD
   "chat_tool_show_calendar": "Lade Kalender...",
   "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
 =======
@@ -80,4 +87,7 @@
 	"chat_auth_required_title": "Anmeldung erforderlich",
 	"chat_auth_required_description": "Bitte melden Sie sich mit Ihrer Telefonnummer an, um fortzufahren."
 >>>>>>> gsd/M002/S02
+=======
+  "chat_welcome_greeting": "Hallo! Wie kann ich Ihnen helfen? Sie können mich nach unseren Services fragen oder direkt einen Termin buchen."
+>>>>>>> gsd/M002/S03
 }
