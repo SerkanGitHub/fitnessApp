@@ -1,5 +1,5 @@
 {
-	"name": "my-app",
+	"name": "cuttime",
 	"private": true,
 	"scripts": {
 		"build": "turbo run build",

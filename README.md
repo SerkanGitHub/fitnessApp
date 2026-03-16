@@ -1,6 +1,7 @@
-# Monorepo Template
 
-A production-ready monorepo template for building web + mobile applications with a shared design system.
+# CUTTIME Monorepo
+
+A production-ready monorepo template for building web + mobile applications with a shared design system, originally named fitnessApp, now renamed to CUTTIME.
 
 ## Tech Stack
 
@@ -58,6 +59,9 @@ A production-ready monorepo template for building web + mobile applications with
 ### 1. Clone and rename
 
 ```bash
+git clone <repo-url> CUTTIME
+cd CUTTIME
+```
 # Clone this template into your project directory
 cp -r <template-dir> my-project
 cd my-project
